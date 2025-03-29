@@ -1,16 +1,16 @@
 import { Geist, Geist_Mono } from "next/font/google";
+import "@/styles/scss/style.scss";
 import "./globals.css";
 import ScrollbarProgressModule from "./../components/layout/ScrollbarProgressModule";
 import Header from "./../components/layout/Header";
 import Footer from "./../components/layout/Footer";
-
 
 import "@/styles/css/plugins/bootstrap-grid.css";
 import "@/styles/css/plugins/swiper.min.css";
 import "@/styles/css/plugins/magnific-popup.css";
 
 import { register } from "swiper/element/bundle";
-import AppData from '@/../data';
+import AppData from "@/../data";
 // register Swiper custom elements
 register();
 
@@ -41,12 +41,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        <div className="relative overflow-hidden w-full h-auto">
-          <Header layout={"default"} />
-          <div id="content">
-            {children}
-            <Footer layout={"default"} />
-          </div>
+        <div className="mil-wrapper">
+          {/* <Header layout={"default"} />
+          <div id="content"> */}
+          {children}
+          {/* <Footer layout={"default"} />
+          </div> */}
 
           <ScrollbarProgressModule />
         </div>

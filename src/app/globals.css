@@ -4,7 +4,9 @@
 
 
 
-
+.mil-wrapper .swiper-container {
+    overflow: visible;
+}
 
 
 
