@@ -11,7 +11,7 @@ const AppData = {
   },
   header: {
     logo: {
-      image: "/img/logo/logo-light.png",
+      image: "/img/logo/swglogo-light-color.svg",
       alt: "Logo"
     },
     menu: [
@@ -110,7 +110,7 @@ const AppData = {
   },
   footer: {
     logo: {
-      image: "/img/logo/logo-light.png",
+      image: "/img/logo/swglogo-light.svg",
       alt: "Logo"
     },
     copy: "© 2023 Ruizarch. All rights reserved.",
