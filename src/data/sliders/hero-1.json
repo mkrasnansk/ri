@@ -7,15 +7,19 @@
     },
     "items": [
         {
-            "image": "/img/photoImages/1.jpg",
+            "image": "/img/photoImages/5.jpg",
             "alt": "image"
         },
         {
-            "image": "/img/photoImages/2.jpg",
+            "image": "/img/photoImages/6.jpg",
             "alt": "image"
         },
         {
-            "image": "/img/photoImages/3.jpg",
+            "image": "/img/photoImages/4.jpg",
+            "alt": "image"
+        },
+        {
+            "image": "/img/photoImages/6.jpg",
             "alt": "image"
         }
     ]

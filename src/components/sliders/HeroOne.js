@@ -1,36 +1,14 @@
 "use client";
 
+import { SliderProps } from "@/components/common/SliderProps";
 import { Swiper, SwiperSlide } from "swiper/react";
+import { Parallax, Navigation, Pagination, Autoplay } from "swiper/modules";
 
 import Data from "@/data/sliders/hero-1.json";
 import Link from "next/link";
 
 import { useEffect } from "react";
-import { SliderProps } from "./../common/SliderProps";
-import { ScrollAnimation } from "./../common/ScrollAnimation";
-
-// const Data = {
-//   title: 'Explore new <br><span class="mil-accent">design</span> in ridomy',
-//   subtitle: "Stavba domu na kluc",
-//   button: {
-//     link: "/projects",
-//     label: "Look More"
-//   },
-//   items: [
-//     {
-//       image: "/img/photoImages/6.jpg",
-//       alt: "image"
-//     },
-//     {
-//       image: "/img/photoImages/2.jpg",
-//       alt: "image"
-//     },
-//     {
-//       image: "/img/photoImages/3.jpg",
-//       alt: "image"
-//     }
-//   ]
-// };
+import { ScrollAnimation } from "@/components/common/ScrollAnimation";
 
 const HeroOneSlider = () => {
   useEffect(() => {
@@ -45,7 +23,7 @@ const HeroOneSlider = () => {
         data-value-1=".4"
         data-value-2="1.4"
       >
-        {Data.items.map((item, key) =>
+        {Data.items.map((item, key) => (
           <SwiperSlide
             className="swiper-slide"
             key={`hero-one-slider-item-${key}`}
@@ -59,10 +37,10 @@ const HeroOneSlider = () => {
               data-swiper-parallax-scale="1.3"
             />
           </SwiperSlide>
-        )}
+        ))}
       </Swiper>
 
-      <div className="mil-overlay " />
+      <div className="mil-overlay" />
 
       <div className="container">
         <div className="mil-background-grid mil-top-space" />
