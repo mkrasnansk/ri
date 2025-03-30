@@ -2,34 +2,35 @@
 
 import { Swiper, SwiperSlide } from "swiper/react";
 
+import Data from "@/data/sliders/hero-1.json";
 import Link from "next/link";
 
 import { useEffect } from "react";
 import { SliderProps } from "./../common/SliderProps";
 import { ScrollAnimation } from "./../common/ScrollAnimation";
 
-const Data = {
-  title: 'Explore new <br><span class="mil-accent">design</span> in ridomy',
-  subtitle: "Stavba domu na kluc",
-  button: {
-    link: "/projects",
-    label: "Look More"
-  },
-  items: [
-    {
-      image: "/img/photoImages/1.jpg",
-      alt: "image"
-    },
-    {
-      image: "/img/photoImages/2.jpg",
-      alt: "image"
-    },
-    {
-      image: "/img/photoImages/3.jpg",
-      alt: "image"
-    }
-  ]
-};
+// const Data = {
+//   title: 'Explore new <br><span class="mil-accent">design</span> in ridomy',
+//   subtitle: "Stavba domu na kluc",
+//   button: {
+//     link: "/projects",
+//     label: "Look More"
+//   },
+//   items: [
+//     {
+//       image: "/img/photoImages/6.jpg",
+//       alt: "image"
+//     },
+//     {
+//       image: "/img/photoImages/2.jpg",
+//       alt: "image"
+//     },
+//     {
+//       image: "/img/photoImages/3.jpg",
+//       alt: "image"
+//     }
+//   ]
+// };
 
 const HeroOneSlider = () => {
   useEffect(() => {
