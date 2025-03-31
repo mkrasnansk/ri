@@ -1,16 +1,16 @@
 {
-    "button": {
-        "label": "Find a Space",
-        "link": "/contact"
+  "button": {
+    "label": "Kontaktujte nás",
+    "link": "/contact"
+  },
+  "items": [
+    {
+      "label": "Emailova adresa",
+      "value": "ridomy.sk@gmail.com"
     },
-    "items": [
-        {
-            "label": "Email address",
-            "value": "projects@ruizarch.com"
-        },
-        {
-            "label": "Free Consultation",
-            "value": "1 800 847 7978"
-        }
-    ]
+    {
+      "label": "Konzultacie",
+      "value": "0901 721 501"
+    }
+  ]
 }

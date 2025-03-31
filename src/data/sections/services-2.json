@@ -1,21 +1,21 @@
 {
-    "title": "What We Do",
-    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    "title": "Čo robíme",
+    "description": "Pomáhame mladým rodinám získať ich vysnívané bývanie v moderných a zdravých drevodomoch, pričom zabezpečíme celý proces bez zbytočného stresu.",
     "items": [
         {
-            "title": "Architecture",
-            "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ultrices gravida.",
-            "link": "/services/service-1"
+            "title": "Drevodomy na kľúč",
+            "text": "Navrhneme a postavíme kvalitný montovaný drevodom – od úvodného návrhu až po odovzdanie kľúčov. Pri práci dbáme na efektivitu, ekologické hľadisko a precízne detaily, aby ste si mohli užívať svoj nový domov bez starostí.",
+            "link": "/sluzby/drevodomy-na-kluc"
         },
         {
-            "title": "Interior Design",
-            "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ultrices gravida.",
-            "link": "/services/service-2"
+            "title": "Hľadanie pozemku",
+            "text": "Ešte nemáte pozemok? Pomôžeme vám ho nájsť. Vďaka spolupráci s overenými partnermi a znalosti trhu vám poradíme, ako vybrať najlepšie miesto pre váš budúci domov.",
+            "link": "/sluzby/hladanie-pozemku"
         },
         {
-            "title": "Planning",
-            "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ultrices gravida.",
-            "link": "/services/service-3"
+            "title": "Pomoc s financovaním",
+            "text": "Zorientujeme vás v aktuálnych možnostiach financovania a odporučíme najvhodnejšie riešenia. Spolupracujeme s hypotekárnymi poradcami, ktorí dôverne poznajú podmienky dnešného trhu.",
+            "link": "/sluzby/financovanie"
         }
     ]
 }

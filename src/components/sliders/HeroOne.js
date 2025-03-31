@@ -1,6 +1,6 @@
 "use client";
 
-import { SliderProps } from "@/components/common/SliderProps";
+import { SliderPropsModules } from "@/components/common/SliderPropsModules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Parallax, Navigation, Pagination, Autoplay } from "swiper/modules";
 
@@ -18,7 +18,7 @@ const HeroOneSlider = () => {
   return (
     <section className="mil-banner">
       <Swiper
-        {...SliderProps.milBannerSlider}
+        {...SliderPropsModules.milBannerSlider}
         className="swiper-container mil-banner-slider mil-scale"
         data-value-1=".4"
         data-value-2="1.4"

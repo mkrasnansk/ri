@@ -19,17 +19,10 @@
       "alt": "image"
     },
     {
-      "image": "/img/visual/4.jpg",
-      "alt": "image"
-    },
-    {
       "image": "/img/visual/5.jpg",
       "alt": "image"
     },
-    {
-      "image": "/img/visual/6.jpg",
-      "alt": "image"
-    },
+
     {
       "image": "/img/visual/7.jpg",
       "alt": "image"
@@ -44,6 +37,10 @@
     },
     {
       "image": "/img/visual/10.jpg",
+      "alt": "image"
+    },
+    {
+      "image": "/img/visual/12.jpg",
       "alt": "image"
     }
   ]

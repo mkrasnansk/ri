@@ -1,13 +1,13 @@
 "use client";
 
-import { SliderProps } from "@common/sliderProps";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-import Data from '@data/sliders/testimonial';
-import Data2 from '@data/sliders/partners';
+import Data from '@/data/sliders/testimonial';
+import Data2 from '@/data/sliders/partners';
 
 import { useEffect } from "react";
-import { ScrollAnimation } from "@common/scrollAnims";
+import { SliderPropsModules } from "../common/SliderPropsModules";
+import { ScrollAnimation } from "../common/ScrollAnimation";
 
 const TestimonialSlider = ( { showPartners = 1 } ) => {
   useEffect(() => {
@@ -34,7 +34,7 @@ const TestimonialSlider = ( { showPartners = 1 } ) => {
                   <div className="col-lg-7 mil-mt-suptitle-offset">
 
                       <Swiper
-                        {...SliderProps.milReviewsSlider}
+                        {...SliderPropsModules.milReviewsSlider}
                         className="swiper-container mil-reviews-slider"
                       >
                             {Data.items.map((item, key) => (

@@ -5,10 +5,8 @@ export default function HomeLayout({ children }) {
   return (
     <div>
       <Header layout={"default"} />
-      <div id="content">
-        {children}
-        <Footer layout={"default"} />
-      </div>
+      <div id="content">{children}</div>
+      <Footer layout={"default"} />
     </div>
   );
 }

@@ -1,9 +1,9 @@
 "use client";
 
-import { SliderProps } from "@common/sliderProps";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-import Data from '@data/sliders/company';
+import Data from '@/data/sliders/company';
+import { SliderPropsModules } from "../common/SliderPropsModules";
 
 const CompanySlider = () => {
   return (
@@ -39,7 +39,7 @@ const CompanySlider = () => {
 
                     <div className="mil-illustration-slider-frame mil-up mil-mb-90">
                         <Swiper
-                            {...SliderProps.milIllustrationSlider}
+                            {...SliderPropsModules.milIllustrationSlider}
                             className="swiper-container mil-illustration-slider"
                         >
                                 {Data.items.map((item, key) => (

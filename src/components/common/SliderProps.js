@@ -1,10 +1,4 @@
-import SwiperCore from "swiper";
-
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
-
-import {
+import SwiperCore, {
   A11y,
   EffectCreative,
   EffectFade,
@@ -17,51 +11,36 @@ import {
   Thumbs,
   Virtual,
   FreeMode,
-  Parallax,
+  Pagination,
+} from "swiper";
+
+import { Parallax, Navigation, Autoplay } from "swiper/modules";
+
+SwiperCore.use([
+  Mousewheel,
   Pagination,
   Navigation,
+  EffectFade,
   Autoplay,
-} from "swiper/modules";
+  Grid,
+  EffectCreative,
+  Virtual,
+  HashNavigation,
+  History,
+  Thumbs,
+  Scrollbar,
+  Keyboard,
+  A11y,
+  Parallax,
+  FreeMode,
+]);
 
-// SwiperCore.use([
-//   Mousewheel,
-//   EffectFade,
-//   Grid,
-//   EffectCreative,
-//   Virtual,
-//   HashNavigation,
-//   History,
-//   Thumbs,
-//   Scrollbar,
-//   Keyboard,
-//   A11y,
-//   Parallax,
-//   FreeMode,
-//   Navigation,
-//   Pagination,
-//   Autoplay,
-// ]);
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
 
 export const SliderProps = {
   milInfiniteSlider: {
-    modules: [
-      A11y,
-      EffectCreative,
-      EffectFade,
-      Grid,
-      HashNavigation,
-      History,
-      Keyboard,
-      Mousewheel,
-      Scrollbar,
-      Thumbs,
-      Virtual,
-      FreeMode,
-      Parallax,
-      Pagination,
-      Navigation,
-      Autoplay,
-    ],
     slidesPerView: 1,
     spaceBetween: 0,
     speed: 4000,
@@ -81,24 +60,6 @@ export const SliderProps = {
     },
   },
   milBannerSlider: {
-    modules: [
-      A11y,
-      EffectCreative,
-      EffectFade,
-      Grid,
-      HashNavigation,
-      History,
-      Keyboard,
-      Mousewheel,
-      Scrollbar,
-      Thumbs,
-      Virtual,
-      FreeMode,
-      Parallax,
-      Pagination,
-      Navigation,
-      Autoplay,
-    ],
     slidesPerView: 1,
     spaceBetween: 30,
     speed: 800,
@@ -119,24 +80,6 @@ export const SliderProps = {
     },
   },
   milBannerSlider2: {
-     modules: [
-      A11y,
-      EffectCreative,
-      EffectFade,
-      Grid,
-      HashNavigation,
-      History,
-      Keyboard,
-      Mousewheel,
-      Scrollbar,
-      Thumbs,
-      Virtual,
-      FreeMode,
-      Parallax,
-      Pagination,
-      Navigation,
-      Autoplay,
-    ],
     slidesPerView: 1,
     spaceBetween: 30,
     speed: 800,
@@ -157,7 +100,6 @@ export const SliderProps = {
     },
   },
   milProcessSlider: {
-    
     slidesPerView: 1,
     spaceBetween: 30,
     speed: 800,

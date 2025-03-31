@@ -95,18 +95,18 @@ const AppData = {
       image: "/img/logo/swglogo-light.svg",
       alt: "Logo",
     },
-    copy: "© 2023 Ruizarch. All rights reserved.",
+    copy: "© 2025 RIDOMY. Všetky práva vyhradené.",
     menu: [
       {
-        label: "About",
+        label: "O nás",
         link: "/about",
       },
       {
-        label: "Services",
+        label: "Služby",
         link: "/services",
       },
       {
-        label: "Projects",
+        label: "Projekty",
         link: "/projects",
       },
       {
@@ -114,7 +114,7 @@ const AppData = {
         link: "/blog",
       },
       {
-        label: "Contact",
+        label: "Kontakt",
         link: "/contact",
       },
     ],
@@ -124,10 +124,10 @@ const AppData = {
       link: "https://facebook.com",
       title: "Facebook",
     },
-    {
-      link: "https://twitter.com",
-      title: "Twitter",
-    },
+    // {
+    //   link: "https://twitter.com",
+    //   title: "Twitter",
+    // },
     {
       link: "https://instagram.com",
       title: "Instagram",
