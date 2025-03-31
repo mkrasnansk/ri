@@ -1,39 +1,13 @@
-import SwiperCore, {
-  A11y,
-  EffectCreative,
-  EffectFade,
-  Grid,
-  HashNavigation,
-  History,
-  Keyboard,
-  Mousewheel,
-  Scrollbar,
-  Thumbs,
-  Virtual,
-  FreeMode,
-  Pagination,
-} from "swiper";
+// import SwiperCore, {
+// } from "swiper";
 
 import { Parallax, Navigation, Autoplay } from "swiper/modules";
 
-SwiperCore.use([
-  Mousewheel,
-  Pagination,
-  Navigation,
-  EffectFade,
-  Autoplay,
-  Grid,
-  EffectCreative,
-  Virtual,
-  HashNavigation,
-  History,
-  Thumbs,
-  Scrollbar,
-  Keyboard,
-  A11y,
-  Parallax,
-  FreeMode,
-]);
+// SwiperCore.use([
+//   Navigation,
+//   Autoplay,
+//   Parallax,
+// ]);
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -41,6 +15,7 @@ import "swiper/css/pagination";
 
 export const SliderProps = {
   milInfiniteSlider: {
+    modules: [Navigation, Autoplay, Parallax],
     slidesPerView: 1,
     spaceBetween: 0,
     speed: 4000,
@@ -60,6 +35,7 @@ export const SliderProps = {
     },
   },
   milBannerSlider: {
+    modules: [Navigation, Autoplay, Parallax],
     slidesPerView: 1,
     spaceBetween: 30,
     speed: 800,
@@ -80,6 +56,7 @@ export const SliderProps = {
     },
   },
   milBannerSlider2: {
+    modules: [Navigation, Autoplay, Parallax],
     slidesPerView: 1,
     spaceBetween: 30,
     speed: 800,
@@ -100,6 +77,7 @@ export const SliderProps = {
     },
   },
   milProcessSlider: {
+    modules: [Navigation, Autoplay, Parallax],
     slidesPerView: 1,
     spaceBetween: 30,
     speed: 800,
@@ -115,6 +93,7 @@ export const SliderProps = {
     },
   },
   milReviewsSlider: {
+    modules: [Navigation, Autoplay, Parallax],
     slidesPerView: 1,
     spaceBetween: 30,
     speed: 800,
@@ -131,6 +110,7 @@ export const SliderProps = {
     },
   },
   milIllustrationSlider: {
+    modules: [Navigation, Autoplay, Parallax],
     slidesPerView: 1,
     spaceBetween: 30,
     speed: 800,

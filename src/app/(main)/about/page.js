@@ -14,7 +14,7 @@ const page = async (params) => {
       <PageBanner
         pageTitle={"O nás"}
         breadTitle={"O nás"}
-        bgImage={"/img/photo/12.jpg"}
+        bgImage={"/img/other/bg.png"}
       />
       <ServicesTwoSection />
       <ContactInfoSection />
