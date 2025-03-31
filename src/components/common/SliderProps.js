@@ -23,25 +23,6 @@ import {
   Autoplay,
 } from "swiper/modules";
 
-const core = [
-  A11y,
-  EffectCreative,
-  EffectFade,
-  Grid,
-  HashNavigation,
-  History,
-  Keyboard,
-  Mousewheel,
-  Scrollbar,
-  Thumbs,
-  Virtual,
-  FreeMode,
-  Parallax,
-  Pagination,
-  Navigation,
-  Autoplay,
-];
-
 // SwiperCore.use([
 //   Mousewheel,
 //   EffectFade,
@@ -63,7 +44,24 @@ const core = [
 
 export const SliderProps = {
   milInfiniteSlider: {
-    modules: [...core],
+    modules: [
+      A11y,
+      EffectCreative,
+      EffectFade,
+      Grid,
+      HashNavigation,
+      History,
+      Keyboard,
+      Mousewheel,
+      Scrollbar,
+      Thumbs,
+      Virtual,
+      FreeMode,
+      Parallax,
+      Pagination,
+      Navigation,
+      Autoplay,
+    ],
     slidesPerView: 1,
     spaceBetween: 0,
     speed: 4000,
@@ -83,8 +81,24 @@ export const SliderProps = {
     },
   },
   milBannerSlider: {
-    modules: [...core],
-
+    modules: [
+      A11y,
+      EffectCreative,
+      EffectFade,
+      Grid,
+      HashNavigation,
+      History,
+      Keyboard,
+      Mousewheel,
+      Scrollbar,
+      Thumbs,
+      Virtual,
+      FreeMode,
+      Parallax,
+      Pagination,
+      Navigation,
+      Autoplay,
+    ],
     slidesPerView: 1,
     spaceBetween: 30,
     speed: 800,
@@ -105,8 +119,24 @@ export const SliderProps = {
     },
   },
   milBannerSlider2: {
-    modules: [...core],
-
+     modules: [
+      A11y,
+      EffectCreative,
+      EffectFade,
+      Grid,
+      HashNavigation,
+      History,
+      Keyboard,
+      Mousewheel,
+      Scrollbar,
+      Thumbs,
+      Virtual,
+      FreeMode,
+      Parallax,
+      Pagination,
+      Navigation,
+      Autoplay,
+    ],
     slidesPerView: 1,
     spaceBetween: 30,
     speed: 800,
@@ -127,7 +157,7 @@ export const SliderProps = {
     },
   },
   milProcessSlider: {
-    modules: [...core],
+    
     slidesPerView: 1,
     spaceBetween: 30,
     speed: 800,
@@ -143,7 +173,6 @@ export const SliderProps = {
     },
   },
   milReviewsSlider: {
-    modules: [...core],
     slidesPerView: 1,
     spaceBetween: 30,
     speed: 800,
@@ -160,7 +189,6 @@ export const SliderProps = {
     },
   },
   milIllustrationSlider: {
-    modules: [...core],
     slidesPerView: 1,
     spaceBetween: 30,
     speed: 800,
