@@ -1,48 +1,48 @@
 {
-    "title": "Our process",
-    "subtitle": "How it Works",
-    "slides": [
-        [
-            {
-                "title": "We Hear",
-                "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore aliqua."
-            },
-            {
-                "title": "We Give Ideas",
-                "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore aliqua."
-            },
-            {
-                "title": "We Plan the Bases",
-                "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore aliqua."
-            }
-        ],
-        [
-            {
-                "title": "We Hear",
-                "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore aliqua."
-            },
-            {
-                "title": "We Give Ideas",
-                "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore aliqua."
-            },
-            {
-                "title": "We Plan the Bases",
-                "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore aliqua."
-            }
-        ],
-        [
-            {
-                "title": "We Hear",
-                "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore aliqua."
-            },
-            {
-                "title": "We Give Ideas",
-                "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore aliqua."
-            },
-            {
-                "title": "We Plan the Bases",
-                "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore aliqua."
-            }
-        ]
+  "title": "Náš proces",
+  "subtitle": "Ako fungujeme",
+  "slides": [
+    [
+      {
+        "title": "Počúvame vás",
+        "text": "Na začiatku je rozhovor – zaujíma nás váš štýl života, potreby a predstavy o bývaní."
+      },
+      {
+        "title": "Pomáhame s pozemkom",
+        "text": "Ak ešte nemáte pozemok, pomôžeme vám ho nájsť podľa vašich predstáv a možností."
+      },
+      {
+        "title": "Spoločne tvoríme víziu",
+        "text": "Prichádzame s nápadmi a odporúčaniami, ktoré rešpektujú vašu predstavu aj rozpočet."
+      }
+    ],
+    [
+      {
+        "title": "Navrhujeme riešenie",
+        "text": "Pr berecne pripravíme projekt, ktorý je funkčný, moderný a šetrný k prírode."
+      },
+      {
+        "title": "Vybavujeme povolenia",
+        "text": "Postaráme sa o všetku dokumentáciu – stavebné povolenia, energetické certifikáty a iné náležitosti."
+      },
+      {
+        "title": "Zabezpečujeme výrobu",
+        "text": "Montované diely pripravujeme precízne v suchom prostredí – rýchlo, čisto, s dôrazom na kvalitu."
+      }
+    ],
+    [
+      {
+        "title": "Staviame s rešpektom",
+        "text": "Realizujeme stavbu rýchlo a spoľahlivo – s minimálnym dopadom na okolie a životné prostredie."
+      },
+      {
+        "title": "Odovzdávame kľúče",
+        "text": "Váš nový domov je pripravený. Vy sa môžete sťahovať a začať novú kapitolu života."
+      },
+      {
+        "title": "Zostávame na blízku",
+        "text": "Aj po odovzdaní domu sme tu pre vás – s poradenstvom, servisom a starostlivosťou."
+      }
     ]
+  ]
 }

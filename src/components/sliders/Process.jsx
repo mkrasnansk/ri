@@ -4,69 +4,14 @@ import { Swiper, SwiperSlide } from "swiper/react";
 
 import { SliderProps } from "./../common/SliderProps";
 
-const Data = {
-  title: "Our process",
-  subtitle: "How it Works",
-  slides: [
-    [
-      {
-        title: "We Hear",
-        text:
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore aliqua."
-      },
-      {
-        title: "We Give Ideas",
-        text:
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore aliqua."
-      },
-      {
-        title: "We Plan the Bases",
-        text:
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore aliqua."
-      }
-    ],
-    [
-      {
-        title: "We Hear",
-        text:
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore aliqua."
-      },
-      {
-        title: "We Give Ideas",
-        text:
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore aliqua."
-      },
-      {
-        title: "We Plan the Bases",
-        text:
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore aliqua."
-      }
-    ],
-    [
-      {
-        title: "We Hear",
-        text:
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore aliqua."
-      },
-      {
-        title: "We Give Ideas",
-        text:
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore aliqua."
-      },
-      {
-        title: "We Plan the Bases",
-        text:
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore aliqua."
-      }
-    ]
-  ]
-};
+import Data from "../../data/sliders/process.json"; //;src/data/sliders/process.json
 
 const ProcessSlider = ({ bgStyle = "default", paddingTop = "120" }) => {
   return (
     <section className={`mil-${bgStyle}-bg mil-relative`}>
-      {bgStyle == "soft" &&
-        <img src="/img/other/bg.svg" className="mil-bg-img" alt="image" />}
+      {bgStyle == "soft" && (
+        <img src="/img/other/bg.svg" className="mil-bg-img" alt="image" />
+      )}
 
       <div className={`container mil-p-${paddingTop}-60`}>
         <div className="row align-items-end">
@@ -97,14 +42,14 @@ const ProcessSlider = ({ bgStyle = "default", paddingTop = "120" }) => {
           className="swiper-container mil-process-slider"
         >
           <div className="swiper-wrapper">
-            {Data.slides.map((slide, slide_key) =>
+            {Data.slides.map((slide, slide_key) => (
               <SwiperSlide
                 className="swiper-slide"
                 key={`process-slider-item-${slide_key}`}
               >
                 <div className="swiper-slide">
                   <div className="row">
-                    {slide.map((item, key) =>
+                    {slide.map((item, key) => (
                       <div
                         className="col-lg-4"
                         key={`process-slider-item-${slide_key}-step-${key}`}
@@ -119,19 +64,15 @@ const ProcessSlider = ({ bgStyle = "default", paddingTop = "120" }) => {
                           <div className="mil-icon mil-icon-border mil-mb-30">
                             <img src="/img/icons/11.svg" alt="icon" />
                           </div>
-                          <h4 className="mil-upper mil-mb-30">
-                            {item.title}
-                          </h4>
-                          <p>
-                            {item.text}
-                          </p>
+                          <h4 className="mil-upper mil-mb-30">{item.title}</h4>
+                          <p>{item.text}</p>
                         </div>
                       </div>
-                    )}
+                    ))}
                   </div>
                 </div>
               </SwiperSlide>
-            )}
+            ))}
           </div>
         </Swiper>
       </div>
