@@ -1,195 +1,178 @@
 const AppData = {
   settings: {
-    siteName: "Ruizarch",
-    siteDescription: "Architecture React Next.JS Template",
+    siteName: "RIDOMY",
+    siteDescription: "React Next.JS Tailwind",
     formspreeURL: "https://formspree.io/f/your_api_key",
     mailchimp: {
       url: "",
-      key: ""
+      key: "",
     },
-    perPage: 6
+    perPage: 6,
   },
   header: {
     logo: {
       image: "/img/logo/swglogo-light-color.svg",
-      alt: "Logo"
+      alt: "Logo",
     },
     menu: [
       {
-        label: "Home",
+        label: "Domov",
         link: "/",
-        children: [
-          {
-            label: "Homepage 1",
-            link: "/"
-          },
-          {
-            label: "Homepage 2",
-            link: "/home-2"
-          },
-          {
-            label: "Homepage 3",
-            link: "/home-3"
-          }
-        ]
+        children: 0,
       },
       {
-        label: "Services",
-        link: "/services",
+        label: "Katalóg",
+        link: "/katalog",
         children: [
           {
-            label: "Services List",
-            link: "/services"
+            label: "Zoznam domov",
+            link: "/katalog",
           },
           {
-            label: "Single Service",
-            link: "/services/service-1"
-          }
-        ]
+            label: "Zoznam doplnkov",
+            link: "/katalog/accessories",
+          },
+        ],
       },
       {
-        label: "Projects",
+        label: "Projekty",
         link: "/projects",
         children: [
           {
-            label: "Projects Grid",
-            link: "/projects"
+            label: "Galeria projektov",
+            link: "/projects",
           },
           {
-            label: "Single Project",
-            link: "/projects/project-1"
-          }
-        ]
+            label: "Kalkulačka",
+            link: "/projects/calculator",
+          },
+        ],
       },
       {
-        label: "Blog",
-        link: "/blog",
+        label: "Novinky",
+        link: "/novinky",
         children: [
           {
-            label: "Blog list",
-            link: "/blog"
+            label: "Novinky",
+            link: "/novinky",
           },
           {
-            label: "Publication",
-            link: "/blog/the-infrastructure-that-powers-the-world"
-          }
-        ]
+            label: "Blog",
+            link: "/blog",
+          },
+        ],
       },
       {
-        label: "Contact Us",
+        label: "Kontakt",
         link: "/contact",
-        children: 0
+        children: 0,
       },
       {
-        label: "Other",
-        link: "/team",
+        label: "Ostatné",
+        link: "/others",
         children: [
           {
-            label: "About",
-            link: "/about"
+            label: "O nás",
+            link: "/about",
           },
           {
-            label: "Team",
-            link: "/team"
+            label: "Tím",
+            link: "/team",
           },
           {
-            label: "Team Member",
-            link: "/team/team-01"
+            label: "Čoskoro",
+            link: "/coming-soon",
           },
           {
-            label: "Coming Soon",
-            link: "/coming-soon"
+            label: "Často kladené otázky",
+            link: "/faq",
           },
-          {
-            label: "404",
-            link: "/404"
-          }
-        ]
-      }
-    ]
+        ],
+      },
+    ],
   },
   footer: {
     logo: {
       image: "/img/logo/swglogo-light.svg",
-      alt: "Logo"
+      alt: "Logo",
     },
     copy: "© 2023 Ruizarch. All rights reserved.",
     menu: [
       {
         label: "About",
-        link: "/about"
+        link: "/about",
       },
       {
         label: "Services",
-        link: "/services"
+        link: "/services",
       },
       {
         label: "Projects",
-        link: "/projects"
+        link: "/projects",
       },
       {
         label: "Blog",
-        link: "/blog"
+        link: "/blog",
       },
       {
         label: "Contact",
-        link: "/contact"
-      }
-    ]
+        link: "/contact",
+      },
+    ],
   },
   social: [
     {
       link: "https://facebook.com",
-      title: "Facebook"
+      title: "Facebook",
     },
     {
       link: "https://twitter.com",
-      title: "Twitter"
+      title: "Twitter",
     },
     {
       link: "https://instagram.com",
-      title: "Instagram"
+      title: "Instagram",
     },
     {
       link: "https://youtube.com",
-      title: "Youtube"
-    }
+      title: "Youtube",
+    },
   ],
   projects: {
     categories: [
       {
         name: "Architecture",
-        slug: "architecture"
+        slug: "architecture",
       },
       {
         name: "Interior",
-        slug: "interior"
+        slug: "interior",
       },
       {
         name: "Decor",
-        slug: "decor"
-      }
-    ]
+        slug: "decor",
+      },
+    ],
   },
   team: {
     categories: [
       {
         name: "Executive",
-        slug: "executive"
+        slug: "executive",
       },
       {
         name: "Data centers",
-        slug: "data-centers"
+        slug: "data-centers",
       },
       {
         name: "Education",
-        slug: "education"
+        slug: "education",
       },
       {
         name: "Workplace",
-        slug: "workplace"
-      }
-    ]
-  }
+        slug: "workplace",
+      },
+    ],
+  },
 };
 export default AppData;

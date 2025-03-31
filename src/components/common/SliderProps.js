@@ -23,27 +23,47 @@ import {
   Autoplay,
 } from "swiper/modules";
 
-SwiperCore.use([
-  Mousewheel,
+const core = [
+  A11y,
+  EffectCreative,
   EffectFade,
   Grid,
-  EffectCreative,
-  Virtual,
   HashNavigation,
   History,
-  Thumbs,
-  Scrollbar,
   Keyboard,
-  A11y,
-  Parallax,
+  Mousewheel,
+  Scrollbar,
+  Thumbs,
+  Virtual,
   FreeMode,
-  Navigation,
+  Parallax,
   Pagination,
+  Navigation,
   Autoplay,
-]);
+];
+
+// SwiperCore.use([
+//   Mousewheel,
+//   EffectFade,
+//   Grid,
+//   EffectCreative,
+//   Virtual,
+//   HashNavigation,
+//   History,
+//   Thumbs,
+//   Scrollbar,
+//   Keyboard,
+//   A11y,
+//   Parallax,
+//   FreeMode,
+//   Navigation,
+//   Pagination,
+//   Autoplay,
+// ]);
 
 export const SliderProps = {
   milInfiniteSlider: {
+    modules: [...core],
     slidesPerView: 1,
     spaceBetween: 0,
     speed: 4000,
@@ -63,6 +83,8 @@ export const SliderProps = {
     },
   },
   milBannerSlider: {
+    modules: [...core],
+
     slidesPerView: 1,
     spaceBetween: 30,
     speed: 800,
@@ -83,6 +105,8 @@ export const SliderProps = {
     },
   },
   milBannerSlider2: {
+    modules: [...core],
+
     slidesPerView: 1,
     spaceBetween: 30,
     speed: 800,
@@ -103,6 +127,7 @@ export const SliderProps = {
     },
   },
   milProcessSlider: {
+    modules: [...core],
     slidesPerView: 1,
     spaceBetween: 30,
     speed: 800,
@@ -118,6 +143,7 @@ export const SliderProps = {
     },
   },
   milReviewsSlider: {
+    modules: [...core],
     slidesPerView: 1,
     spaceBetween: 30,
     speed: 800,
@@ -134,6 +160,7 @@ export const SliderProps = {
     },
   },
   milIllustrationSlider: {
+    modules: [...core],
     slidesPerView: 1,
     spaceBetween: 30,
     speed: 800,

@@ -10,7 +10,7 @@ const Header = () => {
   const [activeSubMenu, setActiveSubMenu] = useState(null);
   const asPath = usePathname();
 
-  const isPathActive = path => {
+  const isPathActive = (path) => {
     return (asPath.indexOf(path) !== -1 && path !== "/") || asPath === path;
   };
 
@@ -19,13 +19,10 @@ const Header = () => {
     setActiveSubMenu(activeSubMenu === index ? null : index);
   };
 
-  useEffect(
-    () => {
-      // close mobile menu
-      setToggle(false);
-    },
-    [asPath]
-  );
+  useEffect(() => {
+    // close mobile menu
+    setToggle(false);
+  }, [asPath]);
 
   return (
     <div className="mil-top-panel">
@@ -42,42 +39,41 @@ const Header = () => {
           <div className={`mil-navigation ${toggle ? "mil-active" : ""}`}>
             <nav>
               <ul>
-                {AppData.header.menu.map((item, index) =>
+                {AppData.header.menu.map((item, index) => (
                   <li
-                    className={`mil-has-children ${isPathActive(item.link)
-                      ? "mil-active"
-                      : ""}`}
+                    className={`mil-has-children ${
+                      isPathActive(item.link) ? "mil-active" : ""
+                    }`}
                     key={`header-menu-item-${index}`}
                   >
                     <Link
                       href={item.link}
                       onClick={
                         item.children.length > 0
-                          ? e => handleSubMenuClick(index, e)
+                          ? (e) => handleSubMenuClick(index, e)
                           : null
                       }
                     >
                       {item.label}
                     </Link>
-                    {item.children.length > 0 &&
+                    {item.children.length > 0 && (
                       <ul
                         className={activeSubMenu === index ? "mil-active" : ""}
                       >
-                        {item.children.map((subitem, subIndex) =>
+                        {item.children.map((subitem, subIndex) => (
                           <li
                             key={`header-submenu-item-${subIndex}`}
                             className={
                               isPathActive(subitem.link) ? "mil-active" : ""
                             }
                           >
-                            <Link href={subitem.link}>
-                              {subitem.label}
-                            </Link>
+                            <Link href={subitem.link}>{subitem.label}</Link>
                           </li>
-                        )}
-                      </ul>}
+                        ))}
+                      </ul>
+                    )}
                   </li>
-                )}
+                ))}
               </ul>
             </nav>
           </div>
@@ -85,7 +81,7 @@ const Header = () => {
           {/* right buttons */}
           <div className="mil-top-panel-buttons">
             <Link href="/contact" className="mil-button mil-sm">
-              Start A Project
+              Štart Projekt
             </Link>
 
             <div
