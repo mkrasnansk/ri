@@ -80,8 +80,8 @@ const Header = () => {
 
           {/* right buttons */}
           <div className="mil-top-panel-buttons">
-            <Link href="/contact" className="mil-button mil-sm">
-              Štart Projekt
+            <Link href="/projects/calculator" className="mil-button mil-sm">
+              Začať projekt
             </Link>
 
             <div

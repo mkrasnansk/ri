@@ -1,8 +1,5 @@
 {
     "settings": {
-        "siteName": "Ruizarch",
-        "siteDescription": "Architecture React Next.JS Template",
-        "formspreeURL": "https://formspree.io/f/your_api_key",
         "mailchimp": {
             "url": "",
             "key": ""

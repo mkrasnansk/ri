@@ -1,0 +1,52 @@
+{
+  "title": "Objavte nový <br><span class=\"mil-accent\">dizajn</span> v ridomy",
+  "subtitle": "Pasívne montované drevodomy",
+  "button": {
+    "link": "/projects",
+    "label": "Pozriet projekt"
+  },
+  "items": [
+    {
+      "image": "/img/visual/1.jpg",
+      "alt": "image"
+    },
+    {
+      "image": "/img/visual/2.jpg",
+      "alt": "image"
+    },
+    {
+      "image": "/img/visual/4.jpg",
+      "alt": "image"
+    },
+
+    {
+      "image": "/img/visual/6.jpg",
+      "alt": "image"
+    },
+    
+    {
+      "image": "/img/photoImages/2.jpg",
+      "alt": "image"
+    },
+    {
+      "image": "/img/photoImages/6.jpg",
+      "alt": "image"
+    },
+    {
+      "image": "/img/photoImages/8.jpg",
+      "alt": "image"
+    },
+    {
+      "image": "/img/photoImages/9.jpg",
+      "alt": "image"
+    },
+    {
+      "image": "/img/photoImages/10.jpg",
+      "alt": "image"
+    },
+    {
+      "image": "/img/photoImages/11.jpg",
+      "alt": "image"
+    }
+  ]
+}

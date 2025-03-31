@@ -32,9 +32,8 @@ register();
 export const metadata = {
   title: {
     default: AppData.settings.siteName,
-    template: "%s | " + AppData.settings.siteName
   },
-  description: AppData.settings.siteDescription
+  description: AppData.settings.siteDescription,
 };
 
 export default function RootLayout({ children }) {

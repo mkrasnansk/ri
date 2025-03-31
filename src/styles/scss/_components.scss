@@ -252,6 +252,26 @@ slider navigation
                 content: '06';
             }
         }
+        &:nth-child(7) {
+            &:after {
+                content: '07';
+            }
+        }
+        &:nth-child(8) {
+            &:after {
+                content: '08';
+            }
+        }
+        &:nth-child(9) {
+            &:after {
+                content: '09';
+            }
+        }
+        &:nth-child(10) {
+            &:after {
+                content: '10';
+            }
+        }
     }
 }
 

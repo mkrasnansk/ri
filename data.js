@@ -1,8 +1,7 @@
 const AppData = {
   settings: {
     siteName: "RIDOMY",
-    siteDescription: "React Next.JS Tailwind",
-    formspreeURL: "https://formspree.io/f/your_api_key",
+    siteDescription: "",
     mailchimp: {
       url: "",
       key: "",

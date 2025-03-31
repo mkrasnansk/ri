@@ -4,7 +4,7 @@ import { SliderProps } from "@/components/common/SliderProps";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Parallax, Navigation, Pagination, Autoplay } from "swiper/modules";
 
-import Data from "@/data/sliders/hero-1.json";
+import Data from "@/data/sliders/hero-1_visual.json";
 import Link from "next/link";
 
 import { useEffect } from "react";
