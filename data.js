@@ -156,20 +156,24 @@ const AppData = {
   team: {
     categories: [
       {
-        name: "Executive",
-        slug: "executive",
+        name: "Konatelia",
+        slug: "konatelia",
       },
       {
-        name: "Data centers",
-        slug: "data-centers",
+        name: "Projektanti",
+        slug: "projektanti",
       },
       {
-        name: "Education",
-        slug: "education",
+        name: "špecialisti",
+        slug: "specialist",
       },
       {
-        name: "Workplace",
-        slug: "workplace",
+        name: "Podpora",
+        slug: "podpora",
+      },
+      {
+        name: "Marketing",
+        slug: "marketing",
       },
     ],
   },

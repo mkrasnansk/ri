@@ -15,7 +15,7 @@ const Data = {
   },
   avatar: {
     image: "/img/faces/team-member/5.jpg",
-    name: "Roman Illas",
+    name: "Roman ILLÁŠ",
     subname: "Projektový manažér",
   },
   items: [

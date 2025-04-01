@@ -74,14 +74,9 @@ const PageBanner = ({ pageTitle, breadTitle, bgImage }) => {
                     <Link href="/services">Services</Link>
                   </li>
                 )}
-                {asPath.indexOf("/about") != -1 && (
-                  <li>
-                    <Link href="/about">O nás</Link>
-                  </li>
-                )}
-                {/* <li>
+                <li>
                   <a dangerouslySetInnerHTML={{ __html: clearBreadTitle }} />
-                </li> */}
+                </li>
               </ul>
             </div>
           </div>

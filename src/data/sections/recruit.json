@@ -1,18 +1,18 @@
 {
-    "title": "Interested in Working Together?",
-    "subtitle": "Your Future",
-    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua quis ipsum suspendisse ultrices gravida.",
-    "button": {
-        "link": "/contact",
-        "label": "Sign up now"
-    },
-    "image": {
-        "url": "/img/photo/13.jpg",
-        "alt": "image"
-    },
-    "avatar": {
-        "image": "/img/faces/2.jpg",
-        "name": "Joe French",
-        "subname": "Recruit"
-    }
+  "title": "Máte záujem o spoluprácu?",
+  "subtitle": "Pridaj sa k nám",
+  "description": "„Radi vás privítame v našom tíme. Spoločne môžeme vytvárať moderné, kvalitné a udržateľné stavby, v ktorých sa ľudia cítia skutočne doma.“ ",
+  "button": {
+    "link": "/contact",
+    "label": "Sign up now"
+  },
+  "image": {
+    "url": "/img/photo/13.jpg",
+    "alt": "image"
+  },
+  "avatar": {
+    "image": "/img/faces/2.jpg",
+    "name": "Joe French",
+    "subname": "Recruit"
+  }
 }
