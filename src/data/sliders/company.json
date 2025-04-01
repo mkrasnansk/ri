@@ -1,38 +1,50 @@
 {
-    "title": "We provide services <span class=\"mil-marker\">and</span> solutions",
-    "subtitle": "Our Company",
-    "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
-    "signature": {
-        "name": "Jane Meldrum",
-        "subname": "CEO of Ruizarch",
-        "text": "J.meldrum"
+  "title": "Staviame s dôrazom na <span class=\"mil-marker\">kvalitu</span> a dlhú životnosť",
+  "subtitle": "Naša spoločnosť",
+  "description": "Stavbe drevodomov sa venujeme do hĺbky. Konštrukcie dodávame precízne opracované z 3D návrhu, vďaka čomu predchádzame chybám a šetríme čas aj náklady. Veríme v pridanú hodnotu – kvalitné izolácie zabraňujú prehrievaniu interiéru, pretože teplo sa v konštrukcii dostatočne dlho „zdrží“ a vráti sa späť von. Sme certifikovaný výrobca s tímom odborníkov a za sebou máme desiatky úspešných projektov, ktoré prinášajú rodinám spokojný a teplý domov.",
+  "signature": {
+    "name": "Roman ILLÁŠ",
+    "subname": "projektový manažér",
+    "text": "R.I."
+  },
+  "links": [
+    {
+      "title": "Morphological Thinking",
+      "link": "/services/service-1"
     },
-    "links": [
-        {
-            "title": "Morphological Thinking",
-            "link": "/services/service-1"
-        },
-        {
-            "title": "Creative Architectural",
-            "link": "/services/service-2"
-        },
-        {
-            "title": "Planning Designs",
-            "link": "/services/service-3"
-        }
-    ],
-    "items": [
-        {
-            "image": "/img/photo/2.jpg",
-            "alt": "image"
-        },
-        {
-            "image": "/img/photo/8.jpg",
-            "alt": "image"
-        },
-        {
-            "image": "/img/photo/7.jpg",
-            "alt": "image"
-        }
-    ]
+    {
+      "title": "Creative Architectural",
+      "link": "/services/service-2"
+    },
+    {
+      "title": "Planning Designs",
+      "link": "/services/service-3"
+    }
+  ],
+  "items": [
+    {
+      "image": "/img/build/1.jpg",
+      "alt": "image"
+    },
+    {
+      "image": "/img/build/2.jpg",
+      "alt": "image"
+    },
+    {
+      "image": "/img/build/3.jpg",
+      "alt": "image"
+    },
+    {
+      "image": "/img/build/4.jpg",
+      "alt": "image"
+    },
+    {
+      "image": "/img/build/5.jpg",
+      "alt": "image"
+    },
+    {
+      "image": "/img/build/6.jpg",
+      "alt": "image"
+    }
+  ]
 }
