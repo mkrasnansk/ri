@@ -3,8 +3,10 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { SliderProps } from "./../common/SliderProps";
 import Data from "@/data/sliders/partners.json";
+import IsoverLogo from "../logos/IsoverLogo";
 
 const PartnersSlider = ({ bgStyle }) => {
+
   return (
     <>
       {/* partners */}
@@ -31,7 +33,11 @@ const PartnersSlider = ({ bgStyle }) => {
                   className="mil-partner-frame"
                   style={{ width: "100px" }}
                 >
-                  <img src={item.image} alt={item.alt} />
+                  {item.alt === "isover" ? (
+                    <IsoverLogo />
+                  ) : (
+                    <img src={item.image} alt={item.alt} />
+                  )}
                 </a>
               </SwiperSlide>
             ))}
