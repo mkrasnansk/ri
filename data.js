@@ -21,15 +21,15 @@ const AppData = {
       },
       {
         label: "Katalóg",
-        link: "/katalog",
+        link: "/catalog",
         children: [
           {
             label: "Zoznam domov",
-            link: "/katalog",
+            link: "/catalog",
           },
           {
             label: "Zoznam doplnkov",
-            link: "/katalog/accessories",
+            link: "/catalog/accessories",
           },
         ],
       },
@@ -43,17 +43,17 @@ const AppData = {
           },
           {
             label: "Kalkulačka",
-            link: "/projects/calculator",
+            link: "/calculator",
           },
         ],
       },
       {
         label: "Novinky",
-        link: "/novinky",
+        link: "/news",
         children: [
           {
             label: "Novinky",
-            link: "/novinky",
+            link: "/news",
           },
           {
             label: "Blog",
@@ -77,6 +77,10 @@ const AppData = {
           {
             label: "Tím",
             link: "/team",
+          },
+          {
+            label: "Služby",
+            link: "/services",
           },
           {
             label: "Čoskoro",

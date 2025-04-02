@@ -14,6 +14,15 @@ import AppData from "@/../data";
 // register Swiper custom elements
 register();
 
+import { Sora } from "next/font/google";
+import Head from "next/head";
+
+const sora = Sora({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  // premenna, ak ju chcete použiť v CSS:
+  variable: "--font-sora",
+});
 // const geistSans = Geist({
 //   variable: "--font-geist-sans",
 //   subsets: ["latin"]
@@ -39,7 +48,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>
+      <body className={sora.className}>
         <div className="mil-wrapper">
           {/* <Header layout={"default"} />
           <div id="content"> */}

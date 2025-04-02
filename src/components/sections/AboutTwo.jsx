@@ -42,15 +42,22 @@ const AboutTwoSection = () => {
 
           <div className="row justify-content-between align-items-center flex-sm-row-reverse">
             <div className="col-lg-5">
-              <div className="mil-mb-90">
+              <div className="flex flex-col gap-4">
                 <span
                   className="mil-suptitle mil-upper mil-up mil-mb-30"
                   dangerouslySetInnerHTML={{ __html: Data.subtitle }}
                 />
-                <h2
-                  className="mil-upper mil-up mil-mb-30"
-                  dangerouslySetInnerHTML={{ __html: Data.title }}
-                />
+                <div className="mil-up">
+                  <div className="lg:mb-[30px]">
+                    <h2
+                      className="mil-upper   "
+                      dangerouslySetInnerHTML={{ __html: Data.title }}
+                    />
+                  </div>
+                  <div className="lg:hidden mb-[30px] uppercase font-semibold text-black">
+                    {Data.avatar.name}
+                  </div>
+                </div>
                 <p
                   className="mil-up mil-mb-30"
                   dangerouslySetInnerHTML={{ __html: Data.description }}
