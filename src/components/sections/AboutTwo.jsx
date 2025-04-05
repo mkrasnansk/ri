@@ -10,11 +10,11 @@ const Data = {
     label: "čítaj viac",
   },
   image: {
-    url: "/img/faces/team-member/3.jpg",
+    url: "/img/photo/1920_1280_light.png",
     alt: "image",
   },
   avatar: {
-    image: "/img/faces/team-member/5.jpg",
+    image: "/img/icons/8.svg",
     name: "Roman ILLÁŠ",
     subname: "Projektový manažér",
   },
@@ -98,7 +98,7 @@ const AboutTwoSection = () => {
             </div>
             <div className="col-lg-6">
               <div className="mil-illustration mil-up mil-mb-90">
-                <div className="mil-image-frame">
+                <div className="mil-image-frame bg-neutral-300">
                   <img
                     src={Data.image.url}
                     alt={Data.image.alt}

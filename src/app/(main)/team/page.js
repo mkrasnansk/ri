@@ -6,11 +6,11 @@ import TeamMasonry from "@/components/TeamMasonry";
 const team = [
   {
     id: "team-00",
-    image: "/img/faces/1.jpg",
+    image: "/img/icons/8.svg",
     name: "František Pavlík",
     role: "Majster",
     category_slug: "specialist",
-    fullImage: "/img/faces/team-member/1.jpg",
+    fullImage: "/img/icons/8.svg",
     description:
       " <p>It is a long established fact that a reader will be distracted by the readable content ...</p> ",
     info: [
@@ -28,11 +28,11 @@ const team = [
   },
   {
     id: "team-01",
-    image: "/img/faces/1.jpg",
+    image: "/img/icons/8.svg",
     name: "Ľubomír Horváth",
     role: "Projektový manažér",
     category_slug: "konatelia",
-    fullImage: "/img/faces/team-member/1.jpg",
+    fullImage: "/img/icons/8.svg",
     description:
       " <p>It is a long established fact that a reader will be distracted by the readable content ...</p> ",
     info: [
@@ -50,11 +50,11 @@ const team = [
   },
   {
     id: "team-02",
-    image: "/img/faces/2.jpg",
+    image: "/img/icons/8.svg",
     name: "Peter Staněk",
     role: "Projektant",
     category_slug: "projektanti",
-    fullImage: "/img/faces/team-member/1.jpg",
+    fullImage: "/img/icons/8.svg",
     description:
       " <p>It is a long established fact that a reader will be distracted by the readable content ...</p> ",
     info: [
@@ -72,11 +72,11 @@ const team = [
   },
   {
     id: "team-03",
-    image: "/img/faces/3.jpg",
+    image: "/img/icons/8.svg",
     name: "Ivan Brna",
     role: "Konateľ (CEO)",
     category_slug: "konatelia",
-    fullImage: "/img/faces/team-member/1.jpg",
+    fullImage: "/img/icons/8.svg",
     description:
       " <p>It is a long established fact that a reader will be distracted by the readable content ...</p> ",
     info: [
@@ -94,11 +94,11 @@ const team = [
   },
   {
     id: "team-04",
-    image: "/img/faces/4.jpg",
+    image: "/img/icons/8.svg",
     name: "Zuzana Ferenčáková",
     role: "SEO špecialista",
     category_slug: "podpora",
-    fullImage: "/img/faces/team-member/1.jpg",
+    fullImage: "/img/icons/8.svg",
     description:
       " <p>It is a long established fact that a reader will be distracted by the readable content ...</p> ",
     info: [
@@ -116,11 +116,11 @@ const team = [
   },
   {
     id: "team-05",
-    image: "/img/faces/5.jpg",
+    image: "/img/icons/8.svg",
     name: "Mária Sýkorová",
     role: "Projektant",
     category_slug: "projektanti",
-    fullImage: "/img/faces/team-member/1.jpg",
+    fullImage: "/img/icons/8.svg",
     description:
       " <p>It is a long established fact that a reader will be distracted by the readable content ...</p> ",
     info: [
@@ -138,11 +138,11 @@ const team = [
   },
   {
     id: "team-06",
-    image: "/img/faces/6.jpg",
+    image: "/img/icons/8.svg",
     name: "Radoslav Sloboda",
     role: "Zástupca konateľa (COO)",
     category_slug: "konatelia",
-    fullImage: "/img/faces/team-member/1.jpg",
+    fullImage: "/img/icons/8.svg",
     description:
       " <p>It is a long established fact that a reader will be distracted by the readable content ...</p> ",
     info: [
@@ -160,11 +160,11 @@ const team = [
   },
   {
     id: "team-07",
-    image: "/img/faces/7.jpg",
+    image: "/img/icons/8.svg",
     name: "Zora Anderová",
     role: "Obchodný konzultant",
     category_slug: "marketing",
-    fullImage: "/img/faces/team-member/1.jpg",
+    fullImage: "/img/icons/8.svg",
     description:
       " <p>It is a long established fact that a reader will be distracted by the readable content ...</p> ",
     info: [
@@ -182,11 +182,11 @@ const team = [
   },
   {
     id: "team-08",
-    image: "/img/faces/8.jpg",
+    image: "/img/icons/8.svg",
     name: "Andrea Milová",
     role: "Backend vývojár",
     category_slug: "podpora",
-    fullImage: "/img/faces/team-member/1.jpg",
+    fullImage: "/img/icons/8.svg",
     description:
       " <p>It is a long established fact that a reader will be distracted by the readable content ...</p> ",
     info: [
@@ -204,11 +204,11 @@ const team = [
   },
   {
     id: "team-09",
-    image: "/img/faces/9.jpg",
+    image: "/img/icons/8.svg",
     name: "Veronika Blažková",
     role: "Frontend vývojár",
     category_slug: "podpora",
-    fullImage: "/img/faces/team-member/1.jpg",
+    fullImage: "/img/icons/8.svg",
     description:
       " <p>It is a long established fact that a reader will be distracted by the readable content ...</p> ",
     info: [
@@ -226,11 +226,11 @@ const team = [
   },
   {
     id: "team-10",
-    image: "/img/faces/10.jpg",
+    image: "/img/icons/8.svg",
     name: "Jana Mendelová",
     role: "Fullstack vývojár",
     category_slug: "podpora",
-    fullImage: "/img/faces/team-member/1.jpg",
+    fullImage: "/img/icons/8.svg",
     description:
       " <p>It is a long established fact that a reader will be distracted by the readable content ...</p> ",
     info: [
@@ -248,11 +248,11 @@ const team = [
   },
   {
     id: "team-11",
-    image: "/img/faces/11.jpg",
+    image: "/img/icons/8.svg",
     name: "Marína Smetanová",
     role: "UI/UX dizajnér",
     category_slug: "podpora",
-    fullImage: "/img/faces/team-member/1.jpg",
+    fullImage: "/img/icons/8.svg",
     description:
       " <p>It is a long established fact that a reader will be distracted by the readable content ...</p> ",
     info: [
@@ -270,11 +270,11 @@ const team = [
   },
   {
     id: "team-12",
-    image: "/img/faces/12.jpg",
+    image: "/img/icons/8.svg",
     name: "Diana Burčová",
     role: "Manažér",
     category_slug: "projektanti",
-    fullImage: "/img/faces/team-member/1.jpg",
+    fullImage: "/img/icons/8.svg",
     description:
       " <p>It is a long established fact that a reader will be distracted by the readable content ...</p> ",
     info: [

@@ -37,7 +37,7 @@ const RecruitSection = () => {
                   <img
                     src={Data.image.url}
                     alt={Data.image.alt}
-                    className="mil-scale"
+                    className="mil-scale bg-neutral-300"
                     data-value-1="1"
                     data-value-2="1.3"
                   />
