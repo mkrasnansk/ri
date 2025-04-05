@@ -209,7 +209,7 @@ export const SliderPropsModules = {
     slidesPerView: 1,
     spaceBetween: 30,
     speed: 1000,
-    autoplay: true,
+    autoplay: false,
     effect: "fade",
     parallax: true,
     navigation: {

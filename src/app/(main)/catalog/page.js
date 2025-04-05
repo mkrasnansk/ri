@@ -1,6 +1,92 @@
-import { CommingSoon } from "@/components/CommingSoon";
+import { HIcon } from "@/components/HIcon";
+import PageBanner from "@/components/PageBanner";
+import { services } from "@/data/services/data";
+import { HomeIcon } from "@heroicons/react/24/solid";
+import Link from "next/link";
 
-const Page = async ({ params }) => {
-  return <CommingSoon />;
+const page = async ({ params }) => {
+  return (
+    <>
+      <PageBanner
+        pageTitle={"Katalóg"}
+        breadTitle={"Zoznam domov"}
+        bgImage={"/img/other/bg.png"}
+      />
+      <section>
+        <div className="container mil-p-120-90">
+          <div className="mil-background-grid mil-softened" />
+
+          <div className="row justify-content-center">
+            <div className="col-lg-8">
+              <div className="mil-center mil-mb-120">
+                <span className="mil-suptitle mil-upper mil-up mil-mb-30">
+                  Moderná a precízna výstavba
+                </span>
+                <p className="mil-text-lg mil-up">
+                  Naša stavebná firma sa zameriava na moderné projekty, pri
+                  ktorých staviame na poctivé remeslo, kvalitné materiály a
+                  dôslednú kontrolu každého detailu. Presnosť spracovania,
+                  rýchlosť výstavby, logistika a kontrola kvality výroby v
+                  našich montážnych halách sú oveľa efektívnejšie než pri bežnej
+                  výstavbe na mieste staveniska. Vďaka tomu zabezpečujeme
+                  stabilne vysokú úroveň kvality a plynulý priebeh výstavby, či
+                  už ide o Bratislavu, Nitru, Topoľčany, Trenčín, Kittsee alebo
+                  iné mestá po celom Slovensku. Naším cieľom je dodať estetické,
+                  funkčné a trvácne stavby, ktoré dokonale zodpovedajú vašim
+                  predstavám. Veríme, že moderné technológie a poctivé remeslo
+                  sú základom dlhotrvajúcej spokojnosti aj hodnoty každého
+                  projektu.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mil-center mil-mb-90">
+            <span className="mil-suptitle mil-upper mil-up mil-mb-30">
+              Naša ponuka
+            </span>
+            <h2 className="mil-upper mil-up">Montované drevodomy</h2>
+          </div>
+
+          <div className="row">
+            {services.map((item, key) => (
+              <div className="col-lg-4 mil-up" key={`services-item-${key}`}>
+                <Link
+                  href={`/catalog/${item.id}`}
+                  className="mil-service-card mil-mb-30"
+                >
+                  <div className="mil-card-number">
+                    {key < 10 ? "0" + (key + 1) + "." : key + 1 + "."}
+                  </div>
+                  <div className="mil-center">
+                    <div className="mil-icon  mil-mb-30 ">
+                      {item.icon === 2 ? (
+                        <img
+                          src="/img/icons/homedouble.svg"
+                          alt={item.title}
+                          className="w-14 h-10"
+                        />
+                      ) : (
+                        <div className="mil-icon-lg">
+                          <HIcon icon="HomeIcon" classNames="size-10" />
+                        </div>
+                      )}
+                      {/* <img src={item.icon} alt={item.title} /> */}
+                    </div>
+                    <h4 className="mil-upper mil-mb-20">{item.title}</h4>
+                    <div className="mil-divider-sm mil-mb-20" />
+                    <p className="mil-service-text">{item.short}</p>
+                    <div className="mil-go-buton mil-icon mil-icon-lg mil-icon-accent-bg">
+                      <img src="/img/icons/1.svg" alt="icon" />
+                    </div>
+                  </div>
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
 };
-export default Page;
+export default page;

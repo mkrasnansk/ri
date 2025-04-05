@@ -1,10 +1,16 @@
-'use client';
+"use client";
 import { usePathname } from "next/navigation";
 import Header from "./layout/Header";
 import TimerModule from "./TimerModule";
+import { useEffect } from "react";
+import { ScrollAnimation } from "./common/ScrollAnimation";
 
 export const CommingSoon = () => {
   const pathname = usePathname();
+
+  useEffect(() => {
+    ScrollAnimation();
+  }, []);
   return (
     <>
       <Header layout={"default"} />

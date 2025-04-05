@@ -69,6 +69,11 @@ const PageBanner = ({ pageTitle, breadTitle, bgImage }) => {
                     <Link href="/projects">Projects</Link>
                   </li>
                 )}
+                {asPath.indexOf("/catalog/") != -1 && (
+                  <li>
+                    <Link href="/catalog">Katalóg</Link>
+                  </li>
+                )}
                 {asPath.indexOf("/services/") != -1 && (
                   <li>
                     <Link href="/services">Services</Link>
