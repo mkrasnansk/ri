@@ -12,7 +12,7 @@ import { useForm } from "react-hook-form";
 
 export const MessageForm = ({ subtitleOffset = 1 }) => {
   const pathname = usePathname();
-  const [openMessenger, setOpenMessenger] = useState(true);
+  const [openMessenger, setOpenMessenger] = useState(false);
   const [sended, setSended] = useState(false);
   const {
     register,
