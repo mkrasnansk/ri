@@ -60,15 +60,32 @@ const page = async ({ params }) => {
                   </div>
                   <div className="mil-center">
                     <div className="mil-icon  mil-mb-30 ">
-                      {item.icon === 2 ? (
+                      {item.icon === 2 && (
                         <img
                           src="/img/icons/homedouble.svg"
                           alt={item.title}
-                          className="w-14 h-10"
+                          className="w-fit h-10"
                         />
-                      ) : (
+                      )}
+                      {item.icon === 3 && (
+                        <img
+                          src="/img/icons/hometriple.svg"
+                          alt={item.title}
+                          className="w-fit h-10"
+                        />
+                      )}
+
+                      {item.icon === 1 && (
                         <div className="mil-icon-lg">
-                          <HIcon icon="HomeIcon" classNames="size-10" />
+                          <HIcon icon="HomeIcon" classNames="w-fit h-10 text-black" />
+                        </div>
+                      )}
+                      {item.icon === "1m" && (
+                        <div className="mil-icon-lg">
+                          <HIcon
+                            icon="HomeModernIcon"
+                            classNames="w-fit h-10 text-black"
+                          />
                         </div>
                       )}
                       {/* <img src={item.icon} alt={item.title} /> */}
