@@ -1,5 +1,5 @@
 import PageBanner from "@/components/PageBanner";
-import { HomeDetail } from "@/components/sections/HomeDetail";
+import { ScrollWraper } from "@/components/sections/ScrollWraper";
 import FullImageSlider from "@/components/sliders/FullImage";
 import { accessories } from "@/data/accessories/data";
 import React from "react";
@@ -16,7 +16,7 @@ const Page = async ({ params }) => {
       />
 
       {/* service */}
-      <HomeDetail>
+      <ScrollWraper>
         <section>
           <div className="container mil-p-120-60">
             <div className="mil-background-grid mil-softened"></div>
@@ -141,7 +141,7 @@ const Page = async ({ params }) => {
             </div>
           </div>
         </section>
-      </HomeDetail>
+      </ScrollWraper>
       <FullImageSlider items={data.gallery} />
     </>
   );

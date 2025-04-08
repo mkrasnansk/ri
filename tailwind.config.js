@@ -7,6 +7,20 @@ module.exports = {
   ],
   theme: {
     extend: {
+      colors: {
+        brand: {
+          50: "var(--color-brand)",
+          100: "var(--color-brand)",
+          200: "var(--color-brand)",
+          300: "var(--color-brand)",
+          400: "var(--color-brand)",
+          500: "var(--color-brand)",
+          600: "var(--color-brand)",
+          700: "var(--color-brand)",
+          800: "var(--color-brand)",
+          900: "var(--color-brand)",
+        },
+      },
       lineHeight: {
         DEFAULT: "1.7", // Nastavíme predvolenú výšku riadku na 170%
       },

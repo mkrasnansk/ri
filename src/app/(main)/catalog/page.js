@@ -1,7 +1,6 @@
 import { HIcon } from "@/components/HIcon";
 import PageBanner from "@/components/PageBanner";
 import { services } from "@/data/services/data";
-import { HomeIcon } from "@heroicons/react/24/solid";
 import Link from "next/link";
 
 const page = async ({ params }) => {
@@ -9,7 +8,18 @@ const page = async ({ params }) => {
     <>
       <PageBanner
         pageTitle={"Katalóg"}
-        breadTitle={"Zoznam domov"}
+        breadTitle={
+          <div className="uppercase gap-1">
+            <span>Zoznam</span>{" "}
+            <span
+              className="font-bold text-[14px]"
+              style={{ color: "#bcff00" }}
+            >
+              DREVO
+            </span>
+            <span>domov</span>
+          </div>
+        }
         bgImage={"/img/other/bg.png"}
       />
       <section>
@@ -45,7 +55,13 @@ const page = async ({ params }) => {
             <span className="mil-suptitle mil-upper mil-up mil-mb-30">
               Naša ponuka
             </span>
-            <h2 className="mil-upper mil-up">Montované drevodomy</h2>
+            <h2 className="mil-upper mil-up">
+              Montované{" "}
+              <span className="mil-accent  drop-shadow-[0_0.2px_0.2px_#333]">
+                drevo
+              </span>
+              <span className="text-[18px] md:text-[30px]">domy</span>
+            </h2>
           </div>
 
           <div className="row">
@@ -77,7 +93,10 @@ const page = async ({ params }) => {
 
                       {item.icon === 1 && (
                         <div className="mil-icon-lg">
-                          <HIcon icon="HomeIcon" classNames="w-fit h-10 text-black" />
+                          <HIcon
+                            icon="HomeIcon"
+                            classNames="w-fit h-10 text-black"
+                          />
                         </div>
                       )}
                       {item.icon === "1m" && (

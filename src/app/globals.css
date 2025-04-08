@@ -1,7 +1,12 @@
 @import "tailwindcss";
+@tailwind utilities;
 
-
-
+@layer base {
+  :root {
+    /* For rgb(255 115 179 / 1) */
+    --color-brand: "#bcff00";
+  }
+}
 
 
 .mil-wrapper .swiper-container {

@@ -6,18 +6,19 @@ import { useSearchParams } from "next/navigation";
 
 import { useEffect } from "react";
 import { ScrollAnimation } from "./common/ScrollAnimation";
+import { ScrollWraper } from "./sections/ScrollWraper";
 
 const PageBanner = ({ pageTitle, breadTitle, bgImage }) => {
   const asPath = usePathname();
 
   let clearBreadTitle;
 
-  if (breadTitle != undefined) {
-    clearBreadTitle = breadTitle;
-  } else {
-    const regex = /(<([^>]+)>)/gi;
-    clearBreadTitle = pageTitle.replace(regex, "");
-  }
+  // if (breadTitle != undefined) {
+  //   clearBreadTitle = breadTitle;
+  // } else {
+  //   const regex = /(<([^>]+)>)/gi;
+  //   clearBreadTitle = pageTitle.replace(regex, "");
+  // }
 
   if (pageTitle == "Search: %s") {
     const searchParams = useSearchParams();
@@ -31,7 +32,7 @@ const PageBanner = ({ pageTitle, breadTitle, bgImage }) => {
   }, []);
 
   return (
-    <>
+    <ScrollWraper>
       {/* banner */}
       <section className="mil-banner mil-banner-sm">
         <img
@@ -54,7 +55,7 @@ const PageBanner = ({ pageTitle, breadTitle, bgImage }) => {
                 className="mil-light mil-upper mil-mb-30"
                 dangerouslySetInnerHTML={{ __html: pageTitle }}
               />
-              <ul className="mil-breadcrumbs mil-center">
+              <ul className="mil-breadcrumbs mil-center ">
                 <li>
                   <Link href="/">Domov</Link>
                 </li>
@@ -81,13 +82,15 @@ const PageBanner = ({ pageTitle, breadTitle, bgImage }) => {
                       <Link href="/catalog/accessories">Doplnky</Link>
                     </li>
                   )}
-                {asPath.indexOf("/services/") != -1 && (
-                  <li>
-                    <Link href="/services">Services</Link>
-                  </li>
-                )}
+                {asPath.indexOf("/catalog/") != -1 &&
+                  asPath.indexOf("/services") != -1 && (
+                    <li>
+                      <Link href="/catalog/services">Services</Link>
+                    </li>
+                  )}
+
                 <li>
-                  <a dangerouslySetInnerHTML={{ __html: clearBreadTitle }} />
+                  <a>{breadTitle}</a>
                 </li>
               </ul>
             </div>
@@ -95,7 +98,7 @@ const PageBanner = ({ pageTitle, breadTitle, bgImage }) => {
         </div>
       </section>
       {/* banner end */}
-    </>
+    </ScrollWraper>
   );
 };
 export default PageBanner;

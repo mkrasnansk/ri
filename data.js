@@ -24,12 +24,24 @@ const AppData = {
         link: "/catalog",
         children: [
           {
-            label: "Zoznam domov",
+            label: (
+              <div>
+                {" "}
+                Zoznam <span className=" font-bold text-[14px]">
+                  DREVO
+                </span>
+                domov
+              </div>
+            ),
             link: "/catalog",
           },
           {
             label: "Zoznam doplnkov",
             link: "/catalog/accessories",
+          },
+          {
+            label: "Služby",
+            link: "/catalog/services",
           },
         ],
       },
@@ -80,7 +92,7 @@ const AppData = {
           },
           {
             label: "Služby",
-            link: "/services",
+            link: "/catalog/services",
           },
           {
             label: "Čoskoro",
@@ -107,7 +119,7 @@ const AppData = {
       },
       {
         label: "Služby",
-        link: "/services",
+        link: "/catalog/services",
       },
       {
         label: "Projekty",

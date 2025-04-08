@@ -23,12 +23,8 @@ export const MessageForm = ({ subtitleOffset = 1 }) => {
   } = useForm();
 
   const onSubmit = (data) => {
-    console.log(data);
-    console.log("submit");
-
     messageForDev({ url: pathname, message: data.message })
       .then((e) => {
-        console.log(e, "eeee");
         if (e.status === 200) {
           setValue("message", "");
           setSended(true);
@@ -64,6 +60,7 @@ export const MessageForm = ({ subtitleOffset = 1 }) => {
             <textarea
               {...register("message", { required: true })}
               name="message"
+              placeholder="Sem môžete písať svoje požiadavky alebo postrehy, budú zapísané v databáze s url adresou"
               className="bg-neutral-100 "
               onChange={() => setSended(false)}
             />
