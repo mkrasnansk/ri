@@ -74,7 +74,7 @@ const page = async ({ params }) => {
                   <div className="mil-card-number">
                     {key < 10 ? "0" + (key + 1) + "." : key + 1 + "."}
                   </div>
-                  <div className="mil-center">
+                  <div className="mil-center min-h-[260px] ">
                     <div className="mil-icon  mil-mb-30 ">
                       {item.icon === 2 && (
                         <img
@@ -111,7 +111,7 @@ const page = async ({ params }) => {
                     </div>
                     <h4 className="mil-upper mil-mb-20">{item.title}</h4>
                     <div className="mil-divider-sm mil-mb-20" />
-                    <p className="mil-service-text">{item.short}</p>
+                    <p className="mil-service-text ">{item.short}</p>
                     <div className="mil-go-buton mil-icon mil-icon-lg mil-icon-accent-bg">
                       <img src="/img/icons/1.svg" alt="icon" />
                     </div>

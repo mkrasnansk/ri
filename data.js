@@ -27,9 +27,7 @@ const AppData = {
             label: (
               <div>
                 {" "}
-                Zoznam <span className=" font-bold text-[14px]">
-                  DREVO
-                </span>
+                Zoznam <span className=" font-bold text-[14px]">DREVO</span>
                 domov
               </div>
             ),
@@ -156,16 +154,20 @@ const AppData = {
   projects: {
     categories: [
       {
-        name: "Architecture",
-        slug: "architecture",
+        name: "drevodomy",
+        slug: "homes",
       },
       {
-        name: "Interior",
+        name: "Stavba",
+        slug: "build",
+      },
+      {
+        name: "Interier",
         slug: "interior",
       },
       {
-        name: "Decor",
-        slug: "decor",
+        name: "Ostatné",
+        slug: "others",
       },
     ],
   },

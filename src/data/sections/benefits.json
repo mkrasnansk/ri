@@ -1,31 +1,31 @@
 {
-    "title": "Project Fundamentals",
-    "subtitle": "The important thing",
-    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-    "items": [
-        {
-            "icon": "/img/icons/4.svg",
-            "title": "Creativity",
-            "text": "Consectetur adipiscing elit, sed do eiusmod labore aliqua.",
-            "link": "/services"
-        },
-        {
-            "icon": "/img/icons/9.svg",
-            "title": "Technology",
-            "text": "Consectetur adipiscing elit, sed do eiusmod labore aliqua.",
-            "link": "/services"
-        },
-        {
-            "icon": "/img/icons/12.svg",
-            "title": "Sustainability",
-            "text": "Consectetur adipiscing elit, sed do eiusmod labore aliqua.",
-            "link": "/services"
-        },
-        {
-            "icon": "/img/icons/7.svg",
-            "title": "Innovation",
-            "text": "Consectetur adipiscing elit, sed do eiusmod labore aliqua.",
-            "link": "/services"
-        }
-    ]
+  "title": "Základy projektu",
+  "subtitle": "Dôležité",
+  "description": "Naše projekty sú postavené na jedinečnom prístupe, kde spájame kreatívne riešenia, moderné technológie a dôraz na udržateľnosť. Každý detail je premyslený pre vysokú kvalitu a trvácnosť, ktorá inšpiruje k inovatívnemu a efektívnemu vývoju.",
+  "items": [
+    {
+      "icon": "/img/icons/4.svg",
+      "title": "Kreativita",
+      "text": "Naše dizajnové riešenia prinášajú inšpiráciu a jedinečný štýl, ktorý oživí každý projekt.",
+      "link": "/services"
+    },
+    {
+      "icon": "/img/icons/9.svg",
+      "title": "Technológia",
+      "text": "Spoliehame sa na moderné technológie a osvedčené postupy, ktoré zabezpečujú precíznosť a spoľahlivosť.",
+      "link": "/services"
+    },
+    {
+      "icon": "/img/icons/12.svg",
+      "title": "Udržateľnosť",
+      "text": "Navrhujeme riešenia, ktoré chránia životné prostredie a prinášajú dlhodobé úspory energie a zdrojov.",
+      "link": "/services"
+    },
+    {
+      "icon": "/img/icons/7.svg",
+      "title": "Inovácie",
+      "text": "Neustále hľadáme nové prístupy a riešenia, ktoré posúvajú hranice tradície a prinášajú moderné trendy.",
+      "link": "/services"
+    }
+  ]
 }
