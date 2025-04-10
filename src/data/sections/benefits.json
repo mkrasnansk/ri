@@ -7,25 +7,25 @@
       "icon": "/img/icons/4.svg",
       "title": "Kreativita",
       "text": "Naše dizajnové riešenia prinášajú inšpiráciu a jedinečný štýl, ktorý oživí každý projekt.",
-      "link": "/services"
+      "link": "/blog/creative"
     },
     {
       "icon": "/img/icons/9.svg",
       "title": "Technológia",
       "text": "Spoliehame sa na moderné technológie a osvedčené postupy, ktoré zabezpečujú precíznosť a spoľahlivosť.",
-      "link": "/services"
+      "link": "/blog/technology"
     },
     {
       "icon": "/img/icons/12.svg",
       "title": "Udržateľnosť",
       "text": "Navrhujeme riešenia, ktoré chránia životné prostredie a prinášajú dlhodobé úspory energie a zdrojov.",
-      "link": "/services"
+      "link": "/blog/enviroment"
     },
     {
       "icon": "/img/icons/7.svg",
       "title": "Inovácie",
       "text": "Neustále hľadáme nové prístupy a riešenia, ktoré posúvajú hranice tradície a prinášajú moderné trendy.",
-      "link": "/services"
+      "link": "/news"
     }
   ]
 }

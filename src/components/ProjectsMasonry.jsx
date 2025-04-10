@@ -49,7 +49,7 @@ const ProjectsMasonry = ({ projects, categories }) => {
         {/* filter */}
         <div className="mil-filter mil-up mil-mb-90">
             <div className="mil-filter-links">
-                <a href="#" data-filter="*" className="mil-current" onClick={ (e) => handleFilterKeyChange("*", e)}>All</a>
+                <a href="#" data-filter="*" className="mil-current" onClick={ (e) => handleFilterKeyChange("*", e)}>Všetko</a>
                 {categories.map((item, key) => (
                 <a href="#" data-filter={`${item.slug}`} key={`projects-filter-item-${key}`} onClick={(e) => handleFilterKeyChange(item.slug, e)}>{item.name}</a>
                 ))}
@@ -72,7 +72,7 @@ const ProjectsMasonry = ({ projects, categories }) => {
 
                         <div className="mil-project-descr">
                             <h3 className="mil-upper mil-mb-30">{item.title}</h3>
-                            <div className="mil-link mil-upper">Start A Project <div className="mil-arrow mil-light"><img src="/img/icons/1.svg" alt="arrow" /></div></div>
+                            <div className="mil-link mil-upper">Otvoriť projekt <div className="mil-arrow mil-light"><img src="/img/icons/1.svg" alt="arrow" /></div></div>
                         </div>
 
                         <div className="mil-category">{item.category}</div>

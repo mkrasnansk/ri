@@ -18,9 +18,16 @@ const Page = async ({ params }) => {
             <div className="mil-background-grid mil-softened" />
 
             <div className="mil-center">
-              <p className="mil-text-lg mil-up mil-mb-90">
-                Our Projects harness design and technology to create places
-                where <br /> people live, work, and heal.
+              <span className="mil-suptitle mil-upper mil-up mil-mb-30">
+                Naše projekty
+              </span>
+              <p className="mil-text-lg mil-up mil-mb-90 text- ">
+                Naše projekty spájajú moderný dizajn s inovatívnymi
+                technológiami, aby sme vytvárali domovy, kde rodiny nachádzajú
+                pohodlie, bezpečie a priestor pre spoločné zážitky. Zameriavame
+                sa na zdravé a funkčné riešenia, ktoré podporujú vzájomné vzťahy
+                a vytvárajú ideálne prostredie pre rast, oddych aj všedný
+                rodinný život.
               </p>
             </div>
 

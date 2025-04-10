@@ -58,7 +58,7 @@ const page = async ({ params }) => {
                     <div className="mil-card-number">
                       {key < 10 ? "0" + (key + 1) + "." : key + 1 + "."}
                     </div>
-                    <div className="mil-center">
+                    <div className="mil-center min-h-[260px] ">
                       <div className="mil-icon  mil-mb-30 ">
                         {item.icon === "finance" && (
                           <HIcon
