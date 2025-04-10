@@ -1,6 +1,5 @@
 "use client";
 
-import Isotope from "isotope-layout";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
@@ -10,16 +9,16 @@ const ProjectsMasonry = ({ projects, categories }) => {
     const [filterKey, setFilterKey] = useState("*");
     
     useEffect(() => {
-        //setTimeout(() => {
+        import("isotope-layout").then(({ default: Isotope }) => {
             isotope.current = new Isotope(".mil-portfolio-grid", {
-                itemSelector: ".mil-grid-item",
-                percentPosition: true,
-                masonry: {
-                    columnWidth: '.grid-sizer'
-                },
-                transitionDuration: '0.5s',
+              itemSelector: ".mil-grid-item",
+              percentPosition: true,
+              masonry: {
+                columnWidth: ".grid-sizer",
+              },
+              transitionDuration: "0.5s",
             });
-        //}, 500);
+          });
     }, []);
 
     useEffect(() => {
