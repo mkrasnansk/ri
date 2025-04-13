@@ -1,30 +1,30 @@
-import { CommingSoon } from "@/components/CommingSoon";
 import PageBanner from "@/components/PageBanner";
 import PaginatedBlogPosts from "@/components/PaginatedBlog";
 import PopularPostsSection from "@/components/sections/PopularPosts";
 import Sidebar from "@/components/Sidebar";
+import { blogPosts } from "@/data/posts/posts";
 import Link from "next/link";
 
 const populars = [
   {
-    id: "the-infrastructure-that-powers-the-world",
-    title: "The Infrastructure That Powers The World",
+    id: "drevodom-vs-murovany-dom",
+    title: "DREVOstavba vs. murovaný dom",
     date: "2022-01-02",
     image: "/img/covers/2.jpg",
     categories: ["Architecture"],
     tags: ["Branding", "Construction", "Development", "UI"],
     author: "Peter Stanbridge",
     short:
-      "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eius sequi commodi dignissimos.",
+      "Už od začiatku 21. storočia sa do popredia dostáva výstavba ekologických rodinných domov. Do kategórie ekologických stavieb patria hlavne DREVOstavby.",
     introTitle:
-      'The Infrastructure <br> that <span class="mil-accent">Powers</span> the <br>World',
+      '<span class="mil-accent">DREVO</span> stavba vs. murovaný dom',
   },
 ];
-const postsData = {
+export const postsData = {
   posts: [
     {
-      id: "explore-new-design-in-urbanism",
-      title: "Explore new design in ridomy",
+      id: "explore-new-design-in-ridomy",
+      title: "Preskúmajte nový dizajn v ridomy",
       date: "2022-04-02",
       image: "/img/covers/1.jpg",
       categories: [Array],
@@ -37,7 +37,7 @@ const postsData = {
     },
     {
       id: "design-a-perfect-home",
-      title: "Design a perfect home",
+      title: "Navrhnite si dokonalý domov",
       date: "2022-04-02",
       image: "/img/covers/3.jpg",
       categories: [Array],
@@ -103,13 +103,13 @@ const postsData = {
   totalPosts: 8,
   currentPage: 1,
 };
-
 const categories = [
-  { id: "urban", title: "Urban" },
-  { id: "technology", title: "Technology" },
-  { id: "design", title: "Design" },
-  { id: "architecture", title: "Architecture" },
+  { id: "homes", title: "DREVO domy" },
+  { id: "technology", title: "Technologie" },
+  { id: "design", title: "Dizajn" },
+  { id: "architecture", title: "Architektúra" },
 ];
+
 const Page = async ({ params }) => {
   return (
     <>
@@ -145,7 +145,7 @@ const Page = async ({ params }) => {
               </div>
               {/* filter end */}
 
-              <PaginatedBlogPosts items={postsData.posts} />
+              <PaginatedBlogPosts items={blogPosts} />
             </div>
             <div className="col-lg-5">
               <Sidebar />

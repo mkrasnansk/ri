@@ -1,10 +1,7 @@
-import { Suspense } from "react";
-
-import AppData from "@/data/app.json";
 import Link from "next/link";
-
 import Date from "@/libs/date";
-import SearchBarModule from "./SearchBar";
+import AppData from "../../data";
+import { blogPosts } from "@/data/posts/posts";
 
 async function Sidebar() {
   const archives = [
@@ -15,8 +12,8 @@ async function Sidebar() {
   ];
   const posts = [
     {
-      id: "explore-new-design-in-urbanism",
-      title: "Explore new design in ridomy",
+      id: "explore-new-design-in-ridomy",
+      title: "Preskúmajte nový dizajn v ridomy",
       date: "2022-04-02",
       image: "/img/covers/1.jpg",
       categories: ["Urban"],
@@ -29,7 +26,7 @@ async function Sidebar() {
     },
     {
       id: "design-a-perfect-home",
-      title: "Design a perfect home",
+      title: "Navrhnite si dokonalý domov",
       date: "2022-04-02",
       image: "/img/covers/3.jpg",
       categories: ["Urban"],
@@ -118,33 +115,16 @@ async function Sidebar() {
         'The Infrastructure <br> that <span class="mil-accent">Powers</span> the <br>World',
     },
   ];
-  const tags = [
-    { id: "ui", title: "UI" },
-    { id: "development", title: "Development" },
-    { id: "design", title: "Design" },
-    { id: "construction", title: "Construction" },
-    { id: "branding", title: "Branding" },
-  ];
   const authors = [
     {
-      id: "tamzyn-french",
-      title: "Tamzyn French",
+      id: "roman-illas",
+      title: "Roman Illáš",
       avatar: "/img/faces/5.jpg",
     },
     {
-      id: "peter-stanbridge",
-      title: "Peter Stanbridge",
+      id: "janka-illasova",
+      title: "Janka Illášová",
       avatar: "/img/faces/3.jpg",
-    },
-    {
-      id: "nguta-ithya",
-      title: "Nguta Ithya",
-      avatar: "/img/faces/4.jpg",
-    },
-    {
-      id: "charlie-williams",
-      title: "Charlie Williams",
-      avatar: "/img/faces/2.jpg",
     },
   ];
 
@@ -168,7 +148,7 @@ async function Sidebar() {
 
         <h6 className="mil-upper mil-up mil-mb-30">Posledné príspevky</h6>
         <ul className="mil-list mil-list-type-2 mil-dark mil-up mil-mb-30">
-          {posts.slice(0, 4).map((item, key) => (
+          {blogPosts.slice(0, 4).map((item, key) => (
             <li key={`sidebar-posts-item-${key}`}>
               <div className="mil-text-sm mil-mb-10">
                 <Link href={`/blog/${item.id}`}>{item.title}</Link>
@@ -216,7 +196,7 @@ async function Sidebar() {
 
         <div className="mil-divider-lg mil-up mil-mb-30"></div>
 
-        <h6 className="mil-upper mil-up mil-mb-30">Social Media</h6>
+        <h6 className="mil-upper mil-up mil-mb-30">Sociálne média</h6>
 
         <ul className="mil-list mil-dark mil-up">
           {AppData.social.map((item, key) => (
@@ -233,43 +213,3 @@ async function Sidebar() {
   );
 }
 export default Sidebar;
-
-async function getAllArchives() {
-  const archivesData = await getSortedArchivesData();
-
-  if (!archivesData) {
-    return [];
-  } else {
-    return archivesData;
-  }
-}
-
-async function getAllTags() {
-  const tagsData = await getSortedTagsData();
-
-  if (!tagsData) {
-    return [];
-  } else {
-    return tagsData;
-  }
-}
-
-async function getAllAuthors() {
-  const authorsData = await getSortedAuthorsData();
-
-  if (!authorsData) {
-    return [];
-  } else {
-    return authorsData;
-  }
-}
-
-async function getAllRecentPosts() {
-  const postsData = await getSortedPostsData();
-
-  if (!postsData) {
-    return [];
-  } else {
-    return postsData;
-  }
-}

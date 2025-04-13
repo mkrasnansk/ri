@@ -1,6 +1,6 @@
 ---
 #preview
-title: 'Explore new design in ridomy'
+title: 'Preskúmajte nový dizajn v ridomy'
 date: '2022-04-02'
 image: "/img/covers/1.jpg"
 categories:

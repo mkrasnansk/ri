@@ -6,7 +6,7 @@ const PaginatedBlogPosts = ({ items }) => {
     <>
       {items.map((item, index) => (
       <Link href={`/blog/${item.id}`} className="mil-blog-card mil-mb-60" key={`blog-post-${index}`}>
-          <div className="mil-cover mil-square mil-up">
+          <div className="mil-cover mil-square mil-up border border-neutral-200">
               <img src={item.image} alt={item.title} />
               <div className="mil-date"><Date dateString={item.date} /></div>
           </div>
