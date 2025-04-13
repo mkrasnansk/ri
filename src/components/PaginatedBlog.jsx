@@ -1,5 +1,5 @@
+import Date from "@/libs/date";
 import Link from "next/link";
-import Date from '@library/date';
 
 const PaginatedBlogPosts = ({ items }) => {
   return (

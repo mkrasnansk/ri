@@ -49,7 +49,7 @@ const Footer = () => {
               </div>
               <div className="col-md-6 col-lg-6 col-xl-3">
                 <span className="mil-suptitle mil-light mil-upper mil-up mil-mb-30">
-                  Wills Point
+                  Najdete nás v Nitre
                 </span>
                 <p className="mil-text-sm mil-up mil-light-soft mil-mb-30">
                   ri house, s.r.o. <br />
