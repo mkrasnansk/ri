@@ -20,13 +20,13 @@ export const blogPosts = [
       "</blockquote>\n" +
       "<p>DREVOstavby sú stavbami 21.storočia, hoci z dreva stavali už naši predkovia.</p>\n",
     title: "DREVOstavba vs. murovaný dom",
-    date: "2022-01-02",
+    date: "2025-01-02",
     image: "/img/projects/ri-STYLE2/7.jpg",
     categories: [`Architektúra`],
     tags: ["Branding", "Construction", "Development", "UI"],
     author: "Roman Illáš",
     short:
-      "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eius sequi commodi dignissimos.",
+      "Už od začiatku 21. storočia sa do popredia dostáva výstavba ekologických rodinných domov. Do kategórie ekologických stavieb patria hlavne DREVOstavby.",
     introTitle:
       '<span class="mil-accent">DREVO</span><span class="text-[30px]">stavba</span> vs. murovaný dom',
   },
@@ -48,7 +48,7 @@ export const blogPosts = [
       "</blockquote>\n" +
       "<p>Táto nová kapitola v našom firemnom príbehu symbolizuje harmóniu medzi prírodou a modernými technológiami, presne tak ako DREVOstavby samy. Nechajte sa uniesť novým dizajnom a objavte všetky možnosti, ktoré s ním prichádzajú pre vaše budúce bývanie.</p>\n",
     title: "Preskúmajte nový dizajn v ridomy",
-    date: "2022-01-02",
+    date: "2025-01-02",
     image: "/img/other/bg.png",
     categories: ["Architektúra"],
     tags: ["Branding", "Construction", "Development", "UI"],
@@ -74,7 +74,7 @@ export const blogPosts = [
       "</blockquote>\n" +
       "<p>S naším novým webom robíme ďalší krok k spájaniu prírodných materiálov, udržateľného prístupu a technológií. Objavte všetky možnosti, ktoré prináša dizajn kalkulačka a pripravte si domov presne na mieru, od nákresu až po finálne riešenie. Začnite ešte dnes a vytvorte si miesto, kde sa budete cítiť skutočne doma.</p>\n",
     title: "Navrhnite si dokonalý domov",
-    date: "2022-01-02",
+    date: "2025-01-02",
     image: "/img/covers/2.jpg",
     categories: ["Architektúra"],
     tags: ["Design", "Construction", "Eco-living", "Innovation"],

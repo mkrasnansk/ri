@@ -1,7 +1,7 @@
 ---
 #preview
 title: 'The office renaissance'
-date: '2022-01-02'
+date: '2025-01-02'
 image: "/img/covers/4.jpg"
 categories:
     - Architecture

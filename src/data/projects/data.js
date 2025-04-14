@@ -5,7 +5,7 @@ export const projects = [
     image: "/img/projects/ri-STYLE/5.jpg",
     category: "Drevodomy",
     category_slug: "homes",
-    date: "18. októbra 2022",
+    date: "18. októbra 2025",
     intro: {
       subtitle: "Zdravé bývanie",
       title: "ri STYLE", //Nenechajte nič na náhodu!
@@ -30,7 +30,7 @@ export const projects = [
       items: [
         { label: "Lokalita", value: "Bratislava, Slovensko" },
         { label: "Rozloha", value: "Na základe projektu" },
-        { label: "Dátum ukončenia", value: "18. októbra 2022 " },
+        { label: "Dátum ukončenia", value: "18. októbra 2025 " },
         { label: "Projekt", value: "Stavebné služby" },
       ],
     },
@@ -128,7 +128,7 @@ export const projects = [
     image: "/img/projects/ri-STYLE2/8.jpg",
     category: "Drevodomy",
     category_slug: "homes",
-    date: "18. októbra 2022",
+    date: "18. októbra 2025",
     intro: {
       subtitle: "Zdravé bývanie",
       title: "ri STYLE", //Nenechajte nič na náhodu!
@@ -153,7 +153,7 @@ export const projects = [
       items: [
         { label: "Lokalita", value: "Bratislava, Slovensko" },
         { label: "Rozloha", value: "Na základe projektu" },
-        { label: "Dátum ukončenia", value: "18. októbra 2022 " },
+        { label: "Dátum ukončenia", value: "18. októbra 2025 " },
         { label: "Projekt", value: "Stavebné služby" },
       ],
     },
@@ -190,7 +190,7 @@ export const projects = [
     image: "/img/projects/ri-SLIM/8.jpg",
     category: "Drevodomy",
     category_slug: "homes",
-    date: "18. októbra 2022",
+    date: "18. októbra 2025",
     intro: {
       subtitle: "Zdravé bývanie",
       title: "ri SLIM", //Nenechajte nič na náhodu!
@@ -215,7 +215,7 @@ export const projects = [
       items: [
         { label: "Lokalita", value: "Nitra, Slovensko" },
         { label: "Rozloha", value: "Na základe projektu" },
-        { label: "Dátum ukončenia", value: "18. októbra 2022 " },
+        { label: "Dátum ukončenia", value: "18. októbra 2025 " },
         { label: "Projekt", value: "Stavebné služby" },
       ],
     },

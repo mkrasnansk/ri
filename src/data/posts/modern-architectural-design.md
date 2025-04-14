@@ -1,7 +1,7 @@
 ---
 #preview
 title: 'Modern Architectural Design'
-date: '2022-02-02'
+date: '2025-02-02'
 image: "/img/covers/8.jpg"
 categories:
     - Design

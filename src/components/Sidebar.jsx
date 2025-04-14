@@ -5,16 +5,16 @@ import { blogPosts } from "@/data/posts/posts";
 
 async function Sidebar() {
   const archives = [
-    { id: "4-2022", month: "April", year: "2022" },
-    { id: "3-2022", month: "March", year: "2022" },
-    { id: "2-2022", month: "February", year: "2022" },
-    { id: "1-2022", month: "January", year: "2022" },
+    { id: "4-2025", month: "April", year: "2025" },
+    { id: "3-2025", month: "Marec", year: "2025" },
+    { id: "2-2025", month: "Február", year: "2025" },
+    { id: "1-2025", month: "Január", year: "2025" },
   ];
   const posts = [
     {
       id: "explore-new-design-in-ridomy",
       title: "Preskúmajte nový dizajn v ridomy",
-      date: "2022-04-02",
+      date: "2025-04-02",
       image: "/img/covers/1.jpg",
       categories: ["Urban"],
       tags: ["Branding", "UI", "Design"],
@@ -27,7 +27,7 @@ async function Sidebar() {
     {
       id: "design-a-perfect-home",
       title: "Navrhnite si dokonalý domov",
-      date: "2022-04-02",
+      date: "2025-04-02",
       image: "/img/covers/3.jpg",
       categories: ["Urban"],
       tags: ["Branding", "Design", "Development", "UI"],
@@ -39,7 +39,7 @@ async function Sidebar() {
     {
       id: "tips-for-planning-a-project",
       title: "Tips for Planning a Project",
-      date: "2022-03-02",
+      date: "2025-03-02",
       image: "/img/covers/2.jpg",
       categories: ["Urban"],
       tags: ["Design", "UI"],
@@ -52,7 +52,7 @@ async function Sidebar() {
     {
       id: "new-construction-and-interior-design-idea",
       title: "New Construction and interior design idea",
-      date: "2022-03-02",
+      date: "2025-03-02",
       image: "/img/covers/7.jpg",
       categories: ["Technology"],
       tags: ["Construction", "Design"],
@@ -65,7 +65,7 @@ async function Sidebar() {
     {
       id: "modern-architectural-design",
       title: "Modern Architectural Design",
-      date: "2022-02-02",
+      date: "2025-02-02",
       image: "/img/covers/8.jpg",
       categories: ["Design"],
       tags: ["Design", "Development"],
@@ -78,7 +78,7 @@ async function Sidebar() {
     {
       id: "design-with-community-in-mind",
       title: "Design with community in mind",
-      date: "2022-02-02",
+      date: "2025-02-02",
       image: "/img/covers/1.jpg",
       categories: ["Technology"],
       tags: ["Design", "UI"],
@@ -91,7 +91,7 @@ async function Sidebar() {
     {
       id: "the-office-renaissance",
       title: "The office renaissance",
-      date: "2022-01-02",
+      date: "2025-01-02",
       image: "/img/covers/4.jpg",
       categories: ["Architecture"],
       tags: ["Development", "Design"],
@@ -104,7 +104,7 @@ async function Sidebar() {
     {
       id: "the-infrastructure-that-powers-the-world",
       title: "The Infrastructure That Powers The World",
-      date: "2022-01-02",
+      date: "2025-01-02",
       image: "/img/covers/2.jpg",
       categories: ["Architecture"],
       tags: ["Branding", "Construction", "Development", "UI"],

@@ -9,8 +9,8 @@ const populars = [
   {
     id: "drevodom-vs-murovany-dom",
     title: "DREVOstavba vs. murovaný dom",
-    date: "2022-01-02",
-    image: "/img/covers/2.jpg",
+    date: "2025-01-02",
+    image: "/img/projects/ri-STYLE2/7.jpg",
     categories: ["Architecture"],
     tags: ["Branding", "Construction", "Development", "UI"],
     author: "Peter Stanbridge",
@@ -25,7 +25,7 @@ export const postsData = {
     {
       id: "explore-new-design-in-ridomy",
       title: "Preskúmajte nový dizajn v ridomy",
-      date: "2022-04-02",
+      date: "2025-04-02",
       image: "/img/covers/1.jpg",
       categories: [Array],
       tags: [Array],
@@ -38,7 +38,7 @@ export const postsData = {
     {
       id: "design-a-perfect-home",
       title: "Navrhnite si dokonalý domov",
-      date: "2022-04-02",
+      date: "2025-04-02",
       image: "/img/covers/3.jpg",
       categories: [Array],
       tags: [Array],
@@ -50,7 +50,7 @@ export const postsData = {
     {
       id: "tips-for-planning-a-project",
       title: "Tips for Planning a Project",
-      date: "2022-03-02",
+      date: "2025-03-02",
       image: "/img/covers/2.jpg",
       categories: [Array],
       tags: [Array],
@@ -63,7 +63,7 @@ export const postsData = {
     {
       id: "new-construction-and-interior-design-idea",
       title: "New Construction and interior design idea",
-      date: "2022-03-02",
+      date: "2025-03-02",
       image: "/img/covers/7.jpg",
       categories: [Array],
       tags: [Array],
@@ -76,7 +76,7 @@ export const postsData = {
     {
       id: "modern-architectural-design",
       title: "Modern Architectural Design",
-      date: "2022-02-02",
+      date: "2025-02-02",
       image: "/img/covers/8.jpg",
       categories: [Array],
       tags: [Array],
@@ -89,7 +89,7 @@ export const postsData = {
     {
       id: "design-with-community-in-mind",
       title: "Design with community in mind",
-      date: "2022-02-02",
+      date: "2025-02-02",
       image: "/img/covers/1.jpg",
       categories: [Array],
       tags: [Array],
@@ -103,12 +103,7 @@ export const postsData = {
   totalPosts: 8,
   currentPage: 1,
 };
-const categories = [
-  { id: "homes", title: "DREVO domy" },
-  { id: "technology", title: "Technologie" },
-  { id: "design", title: "Dizajn" },
-  { id: "architecture", title: "Architektúra" },
-];
+
 
 const Page = async ({ params }) => {
   return (

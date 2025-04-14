@@ -1,13 +1,24 @@
-import Date from "@/libs/date";
+import { getBlogComments } from "@/app/actions/db/get/getBlogComments";
+import { BlogComents } from "@/components/BlogComents";
+import { CommentFormClasic } from "@/components/CommentFormClasic";
 import PageBannerTwo from "@/components/PageBannerTwo";
 import Sidebar from "@/components/Sidebar";
 import { blogPosts } from "@/data/posts/posts";
+import Date from "@/libs/date";
 
 async function PostsDetail({ params }) {
   const { id } = await params;
+  const comments = await getBlogComments({ blogId: id });
+  //  await fetch(`/api/comments/blog`, {
+  //   method: "POST",
+  //   headers: {
+  //     "Content-Type": "application/json",
+  //   },
+  //   body: JSON.stringify({ blogId: id }),
+  //   next: { tags: ["commentBlog"] },
+  // });
+  console.log(comments);
 
-  console.log(id);
-  
   const postData = blogPosts.find((e) => e.id == id);
 
   const authorData = {
@@ -90,172 +101,11 @@ async function PostsDetail({ params }) {
       {/* blog end */}
 
       {/* reply form */}
-      <section className="mil-soft-bg mil-relative">
-        <img src="/img/other/bg.svg" className="mil-bg-img" alt="image" />
-
-        <div className="container mil-p-120-90">
-          <div className="mil-background-grid mil-softened" />
-          <form>
-            <div className="row justify-content-between">
-              <div className="col-lg-6">
-                <div className="mil-mb-60">
-                  <h3 className="mil-upper mil-up mil-mb-30">Leave a Reply</h3>
-
-                  <div className="mil-input-frame mil-dark-input mil-up mil-mb-30">
-                    <label className="mil-upper">
-                      <span>Write a comment</span>
-                      <span className="mil-required">*</span>
-                    </label>
-                    <textarea cols="30" rows="10"></textarea>
-                  </div>
-                </div>
-              </div>
-              <div className="col-lg-6">
-                <div className="row align-items-end mil-mt-suptitle-offset">
-                  <div className="col-lg-6">
-                    <div className="mil-input-frame mil-dark-input mil-up mil-mb-30">
-                      <label className="mil-upper">
-                        <span>Full name</span>
-                        <span className="mil-required">*</span>
-                      </label>
-                      <input type="text" placeholder="" />
-                    </div>
-                  </div>
-                  <div className="col-lg-6">
-                    <div className="mil-input-frame mil-dark-input mil-up mil-mb-30">
-                      <label className="mil-upper">
-                        <span>Email address</span>
-                        <span className="mil-required">*</span>
-                      </label>
-                      <input type="text" placeholder="email@mydomain.com" />
-                    </div>
-                  </div>
-                  <div className="col-lg-6">
-                    <div className="mil-input-frame mil-dark-input mil-up mil-mb-30">
-                      <label className="mil-upper">
-                        <span>Website</span>
-                        <span className="mil-required">*</span>
-                      </label>
-                      <input type="text" placeholder="" />
-                    </div>
-                  </div>
-                  <div className="col-lg-6">
-                    <div className="mil-up mil-mb-30">
-                      <button type="submit" className="mil-button mil-fw">
-                        Submit Comment
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </form>
-        </div>
-      </section>
+      <CommentFormClasic blog={id} />
       {/* reply form end */}
 
       {/* comments */}
-      <section>
-        <div className="container mil-p-120-90">
-          <div className="mil-background-grid mil-softened" />
-
-          <div className="row">
-            <div className="col-lg-7">
-              <h3 className="mil-upper mil-mb-60">
-                Comments - <span className="mil-marker">03</span>
-              </h3>
-
-              <ul className="mil-comments">
-                <li>
-                  <div className="mil-comment">
-                    <div className="mil-comment-head">
-                      <div className="mil-user-info">
-                        <img
-                          src="/img/faces/1.jpg"
-                          alt="portrait"
-                          className="mil-user-avatar"
-                        />
-                        <div>
-                          <h6 className="mil-upper mil-mb-5">Ponnappa Priya</h6>
-                          <span className="mil-text-sm mil-dark-soft">
-                            September 23, 2023
-                          </span>
-                        </div>
-                      </div>
-                      <a href="#." className="mil-mini-button">
-                        Reply
-                      </a>
-                    </div>
-                    <p>
-                      We realised we really wanted to catch a glimpse of what
-                      went on behind the scenes of the companies we looked up
-                      to.
-                    </p>
-                  </div>
-                  <ul className="mil-comments">
-                    <li>
-                      <div className="mil-comment">
-                        <div className="mil-comment-head">
-                          <div className="mil-user-info">
-                            <img
-                              src="/img/faces/2.jpg"
-                              alt="portrait"
-                              className="mil-user-avatar"
-                            />
-                            <div>
-                              <h6 className="mil-upper mil-mb-5">
-                                Tamzyn French
-                              </h6>
-                              <span className="mil-text-sm mil-dark-soft">
-                                September 23, 2023
-                              </span>
-                            </div>
-                          </div>
-                          <a href="#." className="mil-mini-button">
-                            Reply
-                          </a>
-                        </div>
-                        <p>
-                          We realised we really wanted to catch a glimpse of
-                          what went on behind the scenes of the companies we
-                          looked up to.
-                        </p>
-                      </div>
-                    </li>
-                  </ul>
-                </li>
-                <li>
-                  <div className="mil-comment">
-                    <div className="mil-comment-head">
-                      <div className="mil-user-info">
-                        <img
-                          src="/img/faces/3.jpg"
-                          alt="portrait"
-                          className="mil-user-avatar"
-                        />
-                        <div>
-                          <h6 className="mil-upper mil-mb-5">Oscar Newman</h6>
-                          <span className="mil-text-sm mil-dark-soft">
-                            September 23, 2023
-                          </span>
-                        </div>
-                      </div>
-                      <a href="#." className="mil-mini-button">
-                        Reply
-                      </a>
-                    </div>
-                    <p>
-                      We realised we really wanted to catch a glimpse of what
-                      went on behind the scenes of the companies we looked up
-                      to.
-                    </p>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+      <BlogComents blog={postData} com={comments} />
       {/* comments end */}
     </>
   );

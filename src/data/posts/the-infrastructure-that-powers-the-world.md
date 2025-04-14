@@ -1,7 +1,7 @@
 ---
 #preview
 title: 'The Infrastructure That Powers The World'
-date: '2022-01-02'
+date: '2025-01-02'
 image: "/img/covers/2.jpg"
 categories:
     - Architecture

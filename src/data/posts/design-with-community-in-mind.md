@@ -1,7 +1,7 @@
 ---
 #preview
 title: 'Design with community in mind'
-date: '2022-02-02'
+date: '2025-02-02'
 image: "/img/covers/1.jpg"
 categories:
     - Technology

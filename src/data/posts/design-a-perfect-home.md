@@ -1,7 +1,7 @@
 ---
 #preview
 title: 'Design a perfect home'
-date: '2022-04-02'
+date: '2025-04-02'
 image: "/img/covers/3.jpg"
 categories:
     - Urban

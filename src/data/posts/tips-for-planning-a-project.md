@@ -1,7 +1,7 @@
 ---
 #preview
 title: 'Tips for Planning a Project'
-date: '2022-03-02'
+date: '2025-03-02'
 image: "/img/covers/2.jpg"
 categories:
     - Urban
