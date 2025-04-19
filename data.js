@@ -93,10 +93,6 @@ const AppData = {
             link: "/catalog/services",
           },
           {
-            label: "Čoskoro",
-            link: "/coming-soon",
-          },
-          {
             label: "Často kladené otázky",
             link: "/faq",
           },
