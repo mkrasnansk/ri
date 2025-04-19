@@ -71,21 +71,26 @@ const PageBanner = ({ pageTitle, breadTitle, bgImage }) => {
                   </li>
                 )}
                 {asPath.indexOf("/catalog/") != -1 &&
-                  asPath.indexOf("/accessories") == -1 && (
+                  asPath.indexOf("/accessories") == -1 &&
+                  asPath.indexOf("/services") == -1 && (
                     <li>
                       <Link href="/catalog">Katalóg</Link>
                     </li>
                   )}
                 {asPath.indexOf("/catalog/") != -1 &&
-                  asPath.indexOf("/accessories") != -1 && (
+                  asPath.indexOf("/accessories") != -1 &&
+                  breadTitle !== "Rozšírenia výstavby" && (
                     <li>
-                      <Link href="/catalog/accessories">Doplnky</Link>
+                      <Link href="/catalog/accessories">
+                        Rozšírenia výstavby
+                      </Link>
                     </li>
                   )}
                 {asPath.indexOf("/catalog/") != -1 &&
-                  asPath.indexOf("/services") != -1 && (
+                  asPath.indexOf("/services") != -1 &&
+                  breadTitle !== "Služby" && (
                     <li>
-                      <Link href="/catalog/services">Services</Link>
+                      <Link href="/catalog/services">Služby</Link>
                     </li>
                   )}
 

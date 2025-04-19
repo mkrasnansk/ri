@@ -32,7 +32,7 @@ async function PostsDetail({ params }) {
       <PageBannerTwo
         title={postData.introTitle}
         subTitle={postData.categories[0]}
-        bgImage={postData.image}
+        bgImage={"/img/other/bg.png"}
       />
 
       {/* blog */}

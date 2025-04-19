@@ -32,6 +32,10 @@ export const addCommentBlog = async (data) => {
     console.log(error);
     await db.end();
 
-    return { message: "Error", status: 500 };
+    return {
+      message: "Error",
+      status: 500,
+      ...(error.sqlState == "45000" ? { info: "spam" } : { info: "else" }),
+    };
   }
 };

@@ -2,6 +2,7 @@
 import { addCommentBlog } from "@/app/actions/db/insert/commentBlog";
 import React, { useRef, useState } from "react";
 import { HIcon } from "./HIcon";
+import { cn } from "@/libs/utils";
 
 export const CommentFormClasic = ({ blog }) => {
   const [submited, setSubmited] = useState(false);
@@ -18,7 +19,11 @@ export const CommentFormClasic = ({ blog }) => {
       email: email.current.value,
     }).then((e) => {
       console.log(e);
-      setSubmited(true);
+      if (!!e?.info) {
+        setSubmited("x");
+      } else {
+        setSubmited(true);
+      }
     });
   };
 
@@ -30,7 +35,13 @@ export const CommentFormClasic = ({ blog }) => {
         <div className="mil-background-grid mil-softened" />
         {!!submited ? (
           <div className="flex items-center justify-center h-[356px]">
-            <HIcon icon="CheckIcon" classNames="mil-accent animate-[bounce_5s_ease-out_infinite]   w-20 h-20" />
+            <HIcon
+              icon={submited == "x" ? "XMarkIcon" : "CheckIcon"}
+              classNames={cn(
+                " animate-[bounce_5s_ease-out_infinite]   w-20 h-20",
+                submited == "x" ? "text-red-500" : "mil-accent"
+              )}
+            />
           </div>
         ) : (
           <form onSubmit={handleSubmit}>

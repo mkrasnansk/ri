@@ -30,8 +30,8 @@ const ProcessSlider = ({ bgStyle = "default", paddingTop = "120" }) => {
           <div className="col-lg-6">
             <div className="mil-adaptive-right mil-up mil-mb-90">
               <div className="mil-nav-buttons">
-                <div className="mil-slider-button mil-process-prev">Naspat</div>
-                <div className="mil-slider-button mil-process-next">dalej</div>
+                <div className="mil-slider-button mil-process-prev">Späť</div>
+                <div className="mil-slider-button mil-process-next">Ďalej</div>
               </div>
             </div>
           </div>

@@ -7,8 +7,8 @@ const page = async ({ params }) => {
   return (
     <>
       <PageBanner
-        pageTitle={"Doplnky"}
-        breadTitle={"Zoznam doplnkov"}
+        pageTitle={"Rozšírenia výstavby"}
+        breadTitle={"Rozšírenia výstavby"}
         bgImage={"/img/other/bg.png"}
       />
       <ScrollWraper>

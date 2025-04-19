@@ -2,13 +2,8 @@
 
 import Data from "@/data/sections/awards.json";
 
-import { useEffect } from "react";
-import { HoverImages } from "../common/hoverImages";
-
 const AwardsSection = () => {
-  useEffect(() => {
-    HoverImages();
-  }, []);
+
 
   return (
     <>

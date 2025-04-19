@@ -18,6 +18,7 @@ async function Page({ params }) {
     <>
       <PageBannerTwo
         title={"Kategoria: " + categoryData.title}
+        subTitle='Blog'
         bgImage={"/img/other/bg.png"}
       />
 

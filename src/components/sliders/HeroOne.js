@@ -72,8 +72,8 @@ const HeroOneSlider = () => {
               <div className="mil-banner-slider-panel mil-mb-60">
                 <div className="mil-banner-pagination mil-mb-30" />
                 <div className="mil-nav-buttons mil-light mil-mb-30">
-                  <div className="mil-slider-button mil-banner-prev">Naspat</div>
-                  <div className="mil-slider-button mil-banner-next">Dalej</div>
+                  <div className="mil-slider-button mil-banner-prev">Späť</div>
+                  <div className="mil-slider-button mil-banner-next">Ďalej</div>
                 </div>
               </div>
             </div>

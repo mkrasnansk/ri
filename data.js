@@ -34,7 +34,7 @@ const AppData = {
             link: "/catalog",
           },
           {
-            label: "Zoznam doplnkov",
+            label: "Rozšírenia výstavby",
             link: "/catalog/accessories",
           },
           {

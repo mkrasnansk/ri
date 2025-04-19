@@ -2,6 +2,7 @@ import PageBanner from "@/components/PageBanner";
 import PaginatedBlogPosts from "@/components/PaginatedBlog";
 import PopularPostsSection from "@/components/sections/PopularPosts";
 import Sidebar from "@/components/Sidebar";
+import { categories } from "@/data/posts/categories/categories";
 import { blogPosts } from "@/data/posts/posts";
 import Link from "next/link";
 
@@ -132,8 +133,8 @@ const Page = async ({ params }) => {
                     <Link
                       key={`categories-item-${key}`}
                       href={`/blog/category/${item.id}`}
+                      dangerouslySetInnerHTML={{ __html: item.title }}
                     >
-                      {item.title}
                     </Link>
                   ))}
                 </div>

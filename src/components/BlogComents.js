@@ -1,5 +1,4 @@
 "use client";
-import { getBlogComments } from "@/app/actions/db/get/getBlogComments";
 import dayjs from "dayjs";
 import React, { useEffect, useState } from "react";
 import { HIcon } from "./HIcon";
@@ -21,6 +20,9 @@ export const BlogComents = ({ blog, com }) => {
             <h3 className="mil-upper mil-mb-60">
               Komenty - <span className="mil-marker ">{blog.title}</span>
             </h3>
+            {!comments.length && (
+              <div className="mil-comment">Buďte prvý, kto pridá komentár! </div>
+            )}
 
             <ul className="mil-comments">
               {comments.map((comment, index) => {
