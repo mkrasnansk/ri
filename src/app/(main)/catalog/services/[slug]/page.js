@@ -6,7 +6,6 @@ import React from "react";
 const Page = async ({ params }) => {
   const { slug } = await params;
   const data = servicesA.find((item) => item.id === slug);
-  console.log(data);
 
   return (
     <>

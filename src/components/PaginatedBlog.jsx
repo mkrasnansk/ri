@@ -2,7 +2,6 @@ import Date from "@/libs/date";
 import Link from "next/link";
 
 const PaginatedBlogPosts = ({ items }) => {
-  console.log(items);
   
   return (
     <>

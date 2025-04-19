@@ -18,7 +18,6 @@ export const CommentFormClasic = ({ blog }) => {
       fullname: fullname.current.value,
       email: email.current.value,
     }).then((e) => {
-      console.log(e);
       if (!!e?.info) {
         setSubmited("x");
       } else {

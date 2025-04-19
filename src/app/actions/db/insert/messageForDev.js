@@ -10,8 +10,6 @@ export const messageForDev = async (data) => {
     const { message, url } = data;
     const props = [url, message];
 
-    console.log(props, "props");
-
     const [result, fields] = await db.query(
       `CALL sp_insert_message(?)
         `,

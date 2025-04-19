@@ -14,7 +14,7 @@ export const connectCall = async () => {
     const connection = await mysql.createConnection(access);
     return connection;
   } catch (err) {
-    console.log("Database connection failed:", err.message);
+    console.log(err.message);
     return false;
   }
 };

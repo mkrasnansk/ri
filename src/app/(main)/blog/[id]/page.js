@@ -17,7 +17,6 @@ async function PostsDetail({ params }) {
   //   body: JSON.stringify({ blogId: id }),
   //   next: { tags: ["commentBlog"] },
   // });
-  console.log(comments);
 
   const postData = blogPosts.find((e) => e.id == id);
 

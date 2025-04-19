@@ -77,20 +77,9 @@ export const fetcher = async (url) => {
 			cache: "no-store",
 		});
 
-		// if (!res.ok) {
-		// 	const error = new Error("An error occurred while fetching the data.");
-		// 	error.info = await res.json();
-		// 	error.status = res.status;
-		// 	throw error;
-		// }
-
-		// console.log(`fetcher - ${url}`);
-		// console.log(`fetcher res - ${JSON.stringify(res)}`);
-		// console.log(res, "fetcher res");
 		const data = await res.json();
 		return data;
 	} catch (error) {
-		console.log(error);
 		console.error(error);
 	}
 };
@@ -110,7 +99,6 @@ export const noCacheFetcher = async (url) => {
 		const data = await res.json();
 		return data;
 	} catch (error) {
-		console.log("FETCHER ERROR", error);
 		console.error(error);
 	}
 };

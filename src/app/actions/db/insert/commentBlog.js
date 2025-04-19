@@ -3,7 +3,6 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { connectCall } from "../connection";
 
 export const addCommentBlog = async (data) => {
-  console.log(data, "ADD data");
 
   const db = await connectCall();
   if (!db) {
@@ -12,8 +11,6 @@ export const addCommentBlog = async (data) => {
   try {
     const { blogId, message, fullname, email } = data;
     const props = [blogId, message, fullname, email];
-
-    console.log(props, "props");
 
     const [result, fields] = await db.query(
       `CALL sp_insert_comment(?)
