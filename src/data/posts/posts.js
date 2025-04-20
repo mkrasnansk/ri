@@ -67,7 +67,7 @@ export const blogPosts = [
       "<li>Moderná identita: Jednoduchá grafika a čisté línie dizajnu podčiarkujú prirodzenú krásu dreva.</li>\n" +
       "<li>Udržateľný prístup: Projektujeme domy tak, aby boli efektívne, úsporné a šetrné voči prírode.</li>\n" +
       "</ul>\n" +
-      '<p><img src="/img/photo/6.jpg" alt="photo"></p>\n' +
+      '<p><img src="/img/covers/1920_1280_black.png" alt="photo"></p>\n' +
       "<p>Vďaka tejto jedinečnej kombinácii inovatívnych nástrojov a moderného dizajnu vám ponúkame možnosť vytvoriť si dom presne podľa vašich potrieb. Či už plánujete útulnú chalupu alebo priestranný rodinný dom, náš online systém vám pomôže pri výbere každého detailu. Nechajte sa inšpirovať prírodou a vychutnajte si radosť z tvorby vlastného bývania.</p>\n" +
       "<blockquote>\n" +
       "<p>Drevo je pre človeka univerzálne krásne. Je ľudsky najintímnejšie zo všetkých materiálov.<br>\n<code>Frank Lloyd Wright</code></p>\n" +
@@ -75,6 +75,32 @@ export const blogPosts = [
       "<p>S naším novým webom robíme ďalší krok k spájaniu prírodných materiálov, udržateľného prístupu a technológií. Objavte všetky možnosti, ktoré prináša dizajn kalkulačka a pripravte si domov presne na mieru, od nákresu až po finálne riešenie. Začnite ešte dnes a vytvorte si miesto, kde sa budete cítiť skutočne doma.</p>\n",
     title: "Navrhnite si dokonalý domov",
     date: "2025-01-02",
+    image: "/img/covers/1920_1280_black.png",
+    categories: ["Architektúra"],
+    tags: ["Design", "Construction", "Eco-living", "Innovation"],
+    author: "Roman Illáš",
+    short: "Vďaka našej kalkulačke si vytvoríte domov podľa svojich predstáv.",
+    introTitle: "Navrhnite si svoj vysnívaný dom",
+  },
+  {
+    id: "iny-post",
+    contentHtml:
+      "<p>Náš nový web vám umožňuje navrhnúť si vlastný domov presne podľa vašich predstáv. Pomocou interaktívnej kalkulačky môžete kresliť pôdorysy, určovať rozmery izieb a umiestnenie priečok – to všetko v prehľadnom a modernom dizajne, ktorý zdôrazňuje prírodné materiály a zdravé bývanie.</p>\n" +
+      "<p>Drevo hrá v našich projektoch dôležitú úlohu. Vyznačuje sa výbornými izolačnými schopnosťami, zdravým prostredím a rýchlou výstavbou, pričom náš nový vizuál i funkcie na webe podčiarkujú harmonické prepojenie tradície a moderných technológií. Čisté línie a intuitívne usporiadanie stránky vám zjednodušia celý proces plánovania, aby ste sa mohli sústrediť na to najdôležitejšie – vytvoriť si vysnívaný domov.</p>\n" +
+      "<ul>\n" +
+      "<li>Kreatívna kalkulačka: Umožní vám kresliť pôdorysy a upravovať rozmery miestností aj priečky.</li>\n" +
+      "<li>Zdravé bývanie: Drevo ako prírodný materiál prispieva k udržateľnosti a príjemnej klíme v interiéri.</li>\n" +
+      "<li>Moderná identita: Jednoduchá grafika a čisté línie dizajnu podčiarkujú prirodzenú krásu dreva.</li>\n" +
+      "<li>Udržateľný prístup: Projektujeme domy tak, aby boli efektívne, úsporné a šetrné voči prírode.</li>\n" +
+      "</ul>\n" +
+      '<p><img src="/img/covers/1920_1280_black.png" alt="photo"></p>\n' +
+      "<p>Vďaka tejto jedinečnej kombinácii inovatívnych nástrojov a moderného dizajnu vám ponúkame možnosť vytvoriť si dom presne podľa vašich potrieb. Či už plánujete útulnú chalupu alebo priestranný rodinný dom, náš online systém vám pomôže pri výbere každého detailu. Nechajte sa inšpirovať prírodou a vychutnajte si radosť z tvorby vlastného bývania.</p>\n" +
+      "<blockquote>\n" +
+      "<p>Drevo je pre človeka univerzálne krásne. Je ľudsky najintímnejšie zo všetkých materiálov.<br>\n<code>Frank Lloyd Wright</code></p>\n" +
+      "</blockquote>\n" +
+      "<p>S naším novým webom robíme ďalší krok k spájaniu prírodných materiálov, udržateľného prístupu a technológií. Objavte všetky možnosti, ktoré prináša dizajn kalkulačka a pripravte si domov presne na mieru, od nákresu až po finálne riešenie. Začnite ešte dnes a vytvorte si miesto, kde sa budete cítiť skutočne doma.</p>\n",
+    title: "Iny post",
+    date: "2025-02-04",
     image: "/img/covers/1920_1280_black.png",
     categories: ["Architektúra"],
     tags: ["Design", "Construction", "Eco-living", "Innovation"],

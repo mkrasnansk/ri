@@ -2,7 +2,10 @@ import Date from "@/libs/date";
 import Link from "next/link";
 
 const PaginatedBlogPosts = ({ items }) => {
-  
+  if (!items.length) {
+    return <h6 className="mil-upper mil-up mil-mb-30">Zatiaľ žiadný článok</h6>;
+  }
+
   return (
     <>
       {items.map((item, index) => (

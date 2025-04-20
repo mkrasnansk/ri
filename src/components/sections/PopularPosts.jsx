@@ -1,4 +1,3 @@
-import Data from "@/data/sections/popular-posts.json";
 import Date from "@/libs/date";
 import Link from "next/link";
 

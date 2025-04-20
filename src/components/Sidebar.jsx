@@ -1,121 +1,16 @@
 import Link from "next/link";
-import Date from "@/libs/date";
-import AppData from "../../data";
-import { blogPosts } from "@/data/posts/posts";
 import { authors } from "@/data/posts/authors/data";
+import { blogPosts } from "@/data/posts/posts";
+import { generateArchive } from "@/libs/utils";
+import dayjs from "dayjs";
+import AppData from "../../data";
 
 async function Sidebar() {
-  const archives = [
-    { id: "4-2025", month: "April", year: "2025" },
-    { id: "3-2025", month: "Marec", year: "2025" },
-    { id: "2-2025", month: "Február", year: "2025" },
-    { id: "1-2025", month: "Január", year: "2025" },
-  ];
-  const posts = [
-    {
-      id: "explore-new-design-in-ridomy",
-      title: "Preskúmajte nový dizajn v ridomy",
-      date: "2025-04-02",
-      image: "/img/covers/1.jpg",
-      categories: ["Urban"],
-      tags: ["Branding", "UI", "Design"],
-      author: "Nguta Ithya",
-      short:
-        "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eius sequi commodi dignissimos.",
-      introTitle:
-        'Explore new <span class="mil-accent">design</span><br> in ridomy',
-    },
-    {
-      id: "design-a-perfect-home",
-      title: "Navrhnite si dokonalý domov",
-      date: "2025-04-02",
-      image: "/img/covers/3.jpg",
-      categories: ["Urban"],
-      tags: ["Branding", "Design", "Development", "UI"],
-      author: "Charlie Williams",
-      short:
-        "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eius sequi commodi dignissimos.",
-      introTitle: 'Design a <span class="mil-accent">perfect</span> home',
-    },
-    {
-      id: "tips-for-planning-a-project",
-      title: "Tips for Planning a Project",
-      date: "2025-03-02",
-      image: "/img/covers/2.jpg",
-      categories: ["Urban"],
-      tags: ["Design", "UI"],
-      author: "Charlie Williams",
-      short:
-        "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eius sequi commodi dignissimos.",
-      introTitle:
-        'Play to Your Strengths and<br> <span class="mil-thin">Supercharge</span> Your <span class="mil-thin">Business</span>',
-    },
-    {
-      id: "new-construction-and-interior-design-idea",
-      title: "New Construction and interior design idea",
-      date: "2025-03-02",
-      image: "/img/covers/7.jpg",
-      categories: ["Technology"],
-      tags: ["Construction", "Design"],
-      author: "Tamzyn French",
-      short:
-        "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eius sequi commodi dignissimos.",
-      introTitle:
-        'New Construction and <span class="mil-accent">interior</span> design idea',
-    },
-    {
-      id: "modern-architectural-design",
-      title: "Modern Architectural Design",
-      date: "2025-02-02",
-      image: "/img/covers/8.jpg",
-      categories: ["Design"],
-      tags: ["Design", "Development"],
-      author: "Charlie Williams",
-      short:
-        "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eius sequi commodi dignissimos.",
-      introTitle:
-        'Modern <span class="mil-accent">Architectural</span><br>Design',
-    },
-    {
-      id: "design-with-community-in-mind",
-      title: "Design with community in mind",
-      date: "2025-02-02",
-      image: "/img/covers/1.jpg",
-      categories: ["Technology"],
-      tags: ["Design", "UI"],
-      author: "Peter Stanbridge",
-      short:
-        "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eius sequi commodi dignissimos.",
-      introTitle:
-        'Design with <span class="mil-accent">community</span> in mind',
-    },
-    {
-      id: "the-office-renaissance",
-      title: "The office renaissance",
-      date: "2025-01-02",
-      image: "/img/covers/4.jpg",
-      categories: ["Architecture"],
-      tags: ["Development", "Design"],
-      author: "Nguta Ithya",
-      short:
-        "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eius sequi commodi dignissimos.",
-      introTitle:
-        'Play to Your Strengths and<br> <span class="mil-thin">Supercharge</span> Your <span class="mil-thin">Business</span>',
-    },
-    {
-      id: "the-infrastructure-that-powers-the-world",
-      title: "The Infrastructure That Powers The World",
-      date: "2025-01-02",
-      image: "/img/covers/2.jpg",
-      categories: ["Architecture"],
-      tags: ["Branding", "Construction", "Development", "UI"],
-      author: "Peter Stanbridge",
-      short:
-        "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eius sequi commodi dignissimos.",
-      introTitle:
-        'The Infrastructure <br> that <span class="mil-accent">Powers</span> the <br>World',
-    },
-  ];
+  const archives = generateArchive(blogPosts);
+
+  const sortPosts = blogPosts.sort(
+    (a, b) => new Date(b.date) - new Date(a.date)
+  );
 
   return (
     <>
@@ -137,13 +32,13 @@ async function Sidebar() {
 
         <h6 className="mil-upper mil-up mil-mb-30">Posledné príspevky</h6>
         <ul className="mil-list mil-list-type-2 mil-dark mil-up mil-mb-30">
-          {blogPosts.slice(0, 4).map((item, key) => (
+          {sortPosts.slice(0, 4).map((item, key) => (
             <li key={`sidebar-posts-item-${key}`}>
               <div className="mil-text-sm mil-mb-10">
                 <Link href={`/blog/${item.id}`}>{item.title}</Link>
               </div>
               <div className="mil-additional-text mil-text-xs mil-upper mil-mb-15">
-                <Date dateString={item.date} />
+                {dayjs(item.date).format("DD. MM. YYYY")}
               </div>
             </li>
           ))}
