@@ -16,10 +16,21 @@ const populars = [
     author: "Peter Stanbridge",
     short:
       "Už od začiatku 21. storočia sa do popredia dostáva výstavba ekologických rodinných domov. Do kategórie ekologických stavieb patria hlavne DREVOstavby.",
-    introTitle:
-      '<span class="mil-accent">DREVO</span> stavba vs. murovaný dom',
+    introTitle: '<span class="mil-accent">DREVO</span> stavba vs. murovaný dom',
+  },
+  {
+    id: "iny-post",
+    title: "Iny post",
+    date: "2025-01-02",
+    image: "/img/projects/ri-STYLE2/2.jpg",
+    categories: ["Architecture"],
+    tags: ["Branding", "Construction", "Development", "UI"],
+    author: "Peter Stanbridge",
+    short: "výstavba ekologických rodinných domov",
+    introTitle: '<span class="mil-accent">DREVO</span> stavba vs. murovaný dom',
   },
 ];
+
 export const postsData = {
   posts: [
     {
@@ -123,16 +134,13 @@ const Page = async ({ params }) => {
       <section>
         <div className="container mil-p-120-60">
           <div className="mil-background-grid mil-softened"></div>
-          <div className="row justify-content-between">
-            <div className="col-lg-7">
-              <PopularPostsSection posts={populars} />
-              <div className="mil-divider-lg mil-up mil-mb-60" />
-
+          <div className="flex justify-center">
+            <div className="col-lg-6 ">
+              <PopularPostsSection posts={blogPosts} />
+            </div>
+            {/* <div className="col-lg-6">
               <PaginatedBlogPosts items={blogPosts} />
-            </div>
-            <div className="col-lg-5">
-              <Sidebar />
-            </div>
+            </div> */}
           </div>
         </div>
       </section>

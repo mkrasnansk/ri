@@ -6,38 +6,33 @@ const PopularPostsSection = ({ posts }) => {
   return (
     <>
       {/* popular */}
-      {posts.slice(0, Data.numOfItems).map((item, key) => (
+      {posts.map((item, index) => (
         <Link
           href={`/blog/${item.id}`}
-          key={`blog-popular-${key}`}
-          className="mil-blog-card mil-lg-card mil-mb-60"
+          className="mil-blog-card mil-mb-60"
+          key={`blog-post-${index}`}
         >
-          <div className="mil-cover mil-long mil-up">
+          <div className="mil-cover mil-square mil-up border border-neutral-200">
             <img src={item.image} alt={item.title} />
             <div className="mil-date">
               <Date dateString={item.date} />
             </div>
           </div>
           <div className="mil-description">
-            <div className="mil-left-side">
-              <span className="mil-suptitle mil-upper mil-up mil-mb-30">
-                {item.category}
+            <span className="mil-suptitle mil-upper mil-up mil-mb-30">
+              {item.category}
+            </span>
+            <h4 className="mil-upper mil-up mil-mb-30">{item.title}</h4>
+            <p className="mil-up mil-mb-30">{item.short}</p>
+            <span className="mil-link mil-upper mil-up">
+              Čítať{" "}
+              <span className="mil-arrow">
+                <img src="/img/icons/1.svg" alt="arrow" />
               </span>
-              <h4 className="mil-upper mil-up mil-mb-30">{item.title}</h4>
-            </div>
-            <div className="mil-right-side mil-mt-suptitle-offset">
-              <p className="mil-up mil-mb-30">{item.short}</p>
-              <span className="mil-link mil-upper mil-up">
-                Read{" "}
-                <span className="mil-arrow">
-                  <img src="/img/icons/1.svg" alt="arrow" />
-                </span>
-              </span>
-            </div>
+            </span>
           </div>
         </Link>
       ))}
-      {/* popular end */}
     </>
   );
 };

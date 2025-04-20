@@ -2,6 +2,7 @@ import Link from "next/link";
 import Date from "@/libs/date";
 import AppData from "../../data";
 import { blogPosts } from "@/data/posts/posts";
+import { authors } from "@/data/posts/authors/data";
 
 async function Sidebar() {
   const archives = [
@@ -113,18 +114,6 @@ async function Sidebar() {
         "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eius sequi commodi dignissimos.",
       introTitle:
         'The Infrastructure <br> that <span class="mil-accent">Powers</span> the <br>World',
-    },
-  ];
-  const authors = [
-    {
-      id: "roman-illas",
-      title: "Roman Illáš",
-      avatar: "/img/faces/5.jpg",
-    },
-    {
-      id: "janka-illasova",
-      title: "Janka Illášová",
-      avatar: "/img/faces/3.jpg",
     },
   ];
 
