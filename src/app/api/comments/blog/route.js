@@ -1,4 +1,4 @@
-import { getBlogComments } from "@/app/actions/db/get/getBlogComments";
+import { getBlogComments } from "@/actions/db/get/getBlogComments";
 
 export async function POST(request) {
   const body = await request.json();

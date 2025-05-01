@@ -1,5 +1,5 @@
 "use client";
-import { messageForDev } from "@/app/actions/db/insert/messageForDev";
+import { messageForDev } from "@/actions/db/insert/messageForDev";
 import { cn } from "@/libs/utils";
 import {
   ChatBubbleBottomCenterTextIcon,

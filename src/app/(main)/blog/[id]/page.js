@@ -1,4 +1,4 @@
-import { getBlogComments } from "@/app/actions/db/get/getBlogComments";
+import { getBlogComments } from "@/actions/db/get/getBlogComments";
 import { BlogComents } from "@/components/BlogComents";
 import { CommentFormClasic } from "@/components/CommentFormClasic";
 import PageBannerTwo from "@/components/PageBannerTwo";

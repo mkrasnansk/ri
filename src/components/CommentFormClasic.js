@@ -1,5 +1,5 @@
 "use client";
-import { addCommentBlog } from "@/app/actions/db/insert/commentBlog";
+import { addCommentBlog } from "@/actions/db/insert/commentBlog";
 import React, { useRef, useState } from "react";
 import { HIcon } from "./HIcon";
 import { cn } from "@/libs/utils";
