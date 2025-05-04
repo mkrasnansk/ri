@@ -1,32 +1,86 @@
 "use client";
 
+import dayjs from "dayjs";
 import { useRef, useState } from "react";
+
+const retemplate = (params) => `
+<section id="services" class="services container">
+    <h2>Žiadosť o spoluprácu</h2>
+    <p>Dobrý deň, obdržali ste správu so žiadostou o spoluprácu.</p>
+  </section>
+
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+      <td align="center">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="640" style="max-width:100%;text-align:left;">
+          <!-- header -->
+             <tr>
+            <td >
+              <hr style="border:none;border-top:1px solid #dddddd;margin:24px 0;">
+              <p style="margin-top:0;margin-bottom:16px;"><strong>Meno a priezvisko:</strong> ${
+                params.fname
+              }</p>
+              <p style="margin-top:0;margin-bottom:16px;"><strong>Firma:</strong> ${
+                params.company
+              }</p>
+              <p style="margin-top:0;margin-bottom:16px;"><strong>E‑mail:</strong> <a href="mailto:${
+                params.email
+              }" style="color:#1a0dab;text-decoration:none;">${
+  params.email
+}</a></p>
+              <p style="margin-top:0;margin-bottom:16px;"><strong>Telefón:</strong> <a href="tel:${
+                params.phone
+              }" style="color:#1a0dab;text-decoration:none;">${
+  params.phone
+}</a></p>
+
+              <p style="margin-top:0;margin-bottom:16px;"><strong>Správa:</strong></p>
+              <p style="margin-top:0;margin-bottom:16px;">${params.message}</p>
+
+              <hr style="border:none;border-top:1px solid #dddddd;margin:24px 0;">
+
+
+              <p style="margin-top:0;margin-bottom:0;font-size:14px;color:#555555;">Dátum: ${dayjs(
+                new Date()
+              ).format("DD. MM. YYYY HH:mm")}</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>`;
 
 const ContactWorkForm = ({ subtitleOffset }) => {
   const [submited, setSubmited] = useState(false);
   const message = useRef("");
   const fname = useRef("");
   const email = useRef("");
-  const budget = useRef("");
+  const company = useRef("");
   const phone = useRef("");
   const agree = useRef(false);
 
+  const handleSend = async (template) => {
+    const res = await fetch("/api/send", {
+      method: "POST",
+      body: JSON.stringify({
+        recipients: "miso.krasnansky@gmail.com",
+        subject: "Test contact spolupraca ridomy email",
+        template: template,
+      }),
+    });
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log(e);
-
-    // addCommentBlog({
-    //   blogId: blog,
-    //   message: message.current.value,
-    //   fullname: fullname.current.value,
-    //   email: email.current.value,
-    // }).then((e) => {
-    //   if (!!e?.info) {
-    //     setSubmited("x");
-    //   } else {
-    //     setSubmited(true);
-    //   }
-    // });
+    const template = retemplate({
+      fname: fname.current?.value ?? fname.current,
+      email: email.current?.value ?? email.current,
+      phone: phone.current?.value ?? phone.current,
+      company: company.current?.value ?? company.current,
+      message: message.current?.value ?? message.current,
+      agree: agree.current?.value ?? agree.current,
+    });
+    handleSend(template);
   };
   return (
     <section className="mil-soft-bg mil-relative">
@@ -74,14 +128,13 @@ const ContactWorkForm = ({ subtitleOffset }) => {
                 <div className="mil-input-frame mil-dark-input mil-up mil-mb-30">
                   <label className="mil-upper">
                     <span>Názov firmy </span>
-                    <span className="mil-required">*</span>
+                    {/* <span className="mil-required">*</span> */}
                   </label>
                   <input
                     type="text"
                     placeholder="Tu napíšte názov firmy"
-                    name="name"
-                    required="required"
-                    ref={fname}
+                    name="company"
+                    ref={company}
                   />
                 </div>
               </div>

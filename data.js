@@ -131,7 +131,7 @@ const AppData = {
   },
   social: [
     {
-      link: "https://facebook.com",
+      link: "https://www.facebook.com/zivot.v.drevoDOME",
       title: "Facebook",
     },
     // {
@@ -139,11 +139,11 @@ const AppData = {
     //   title: "Twitter",
     // },
     {
-      link: "https://instagram.com",
+      link: "https://www.instagram.com/ridomy.sk/",
       title: "Instagram",
     },
     {
-      link: "https://youtube.com",
+      link: "https://www.youtube.com/@riDOMY",
       title: "Youtube",
     },
   ],

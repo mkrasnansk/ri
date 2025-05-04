@@ -52,11 +52,11 @@ const retemplate = (params) => `
 
 const ContactForm = ({ subtitleOffset }) => {
   const [submited, setSubmited] = useState(false);
-  const message = useRef("test");
-  const fname = useRef("test");
-  const email = useRef("miso.krasnansky@gmail.com");
-  const budget = useRef("55");
-  const phone = useRef("5689");
+  const message = useRef("");
+  const fname = useRef("");
+  const email = useRef("");
+  const budget = useRef("");
+  const phone = useRef("");
   const agree = useRef(false);
 
   const handleSend = async (template) => {
@@ -80,22 +80,9 @@ const ContactForm = ({ subtitleOffset }) => {
       message: message.current?.value ?? message.current,
       agree: agree.current?.value ?? agree.current,
     });
-    console.log(e.target);
     handleSend(template);
-
-    // addCommentBlog({
-    //   blogId: blog,
-    //   message: message.current.value,
-    //   fullname: fullname.current.value,
-    //   email: email.current.value,
-    // }).then((e) => {
-    //   if (!!e?.info) {
-    //     setSubmited("x");
-    //   } else {
-    //     setSubmited(true);
-    //   }
-    // });
   };
+  
   return (
     <section className="mil-soft-bg mil-relative">
       <img src="/img/other/bg.svg" className="mil-bg-img" alt="image" />
@@ -135,7 +122,6 @@ const ContactForm = ({ subtitleOffset }) => {
                     name="name"
                     required="required"
                     ref={fname}
-                    defaultValue={fname.current}
                   />
                 </div>
               </div>
@@ -149,7 +135,6 @@ const ContactForm = ({ subtitleOffset }) => {
                     placeholder="Tu napíšte svoj email"
                     name="email"
                     ref={email}
-                    defaultValue={email.current}
                   />
                 </div>
               </div>
@@ -165,19 +150,17 @@ const ContactForm = ({ subtitleOffset }) => {
                     name="tel"
                     required="required"
                     ref={phone}
-                    defaultValue={phone.current}
                   />
                 </div>
               </div>
               <div className="col-lg-6">
                 <div className="mil-input-frame mil-dark-input mil-up mil-mb-30">
-                  <label className="mil-upper"></label>
+                  <label className="mil-upper">Budget</label>
                   <input
                     type="text"
                     placeholder="Tu napíšte svoj budget"
                     name="budget"
                     ref={budget}
-                    defaultValue={budget.current}
                   />
                 </div>
               </div>
@@ -192,7 +175,6 @@ const ContactForm = ({ subtitleOffset }) => {
                     name="message"
                     required="required"
                     ref={message}
-                    defaultValue={message.current}
                   />
                 </div>
               </div>
