@@ -6,7 +6,7 @@ const Data = {
   description:
     "'Dizajn nie je len o tom ako veci vyzerajú. Dizajn je o tom ako veci fungujú.' Steve Jobs",
   button: {
-    link: "/projects",
+    link: "/team/roman-illas",
     label: "čítaj viac",
   },
   image: {
