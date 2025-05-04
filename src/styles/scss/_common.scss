@@ -506,6 +506,10 @@ button
     &:hover {
         filter: brightness(110%);
     }
+    &:disabled{
+        filter: brightness(40%);
+        cursor: not-allowed;
+    }
 }
 
 

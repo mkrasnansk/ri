@@ -2,9 +2,11 @@
 
 import dayjs from "dayjs";
 import { useRef, useState } from "react";
+import { HIcon } from "./HIcon";
+import { cn } from "@/libs/utils";
 
 const retemplate = (params) => `
-<section id="services" class="services container">
+<section id="services" class="services container"  width="100%">
     <h2>Žiadosť o kontakt</h2>
     <p>Dobrý deň, obdržali ste spravu od zákaznika z webu.</p>
   </section>
@@ -68,6 +70,14 @@ const ContactForm = ({ subtitleOffset }) => {
         template: template,
       }),
     });
+    const data = await res.json();
+    if (data.status !== 200) {
+      setSubmited("x");
+      return;
+    } else {
+      setSubmited(true);
+      return;
+    }
   };
 
   const handleSubmit = (e) => {
@@ -82,131 +92,139 @@ const ContactForm = ({ subtitleOffset }) => {
     });
     handleSend(template);
   };
-  
+
   return (
     <section className="mil-soft-bg mil-relative">
       <img src="/img/other/bg.svg" className="mil-bg-img" alt="image" />
 
-      <div className="container mil-p-120-90">
+      <div className="container mil-p-120-90  ">
         <div className="mil-background-grid mil-softened" />
-        {!!submited ? (
-          <div className="flex items-center justify-center h-[356px]">
-            <HIcon
-              icon={submited == "x" ? "XMarkIcon" : "CheckIcon"}
-              classNames={cn(
-                " animate-[bounce_5s_ease-out_infinite]   w-20 h-20",
-                submited == "x" ? "text-red-500" : "mil-accent"
-              )}
-            />
-          </div>
-        ) : (
-          <form
-            onSubmit={handleSubmit}
-            id="contactForm"
-            className={
-              subtitleOffset
-                ? "mil-mt-suptitle-offset mil-mb-90 cform"
-                : "mil-mb-90 cform"
-            }
-          >
-            <div className="row">
-              <div className="col-lg-6">
-                <div className="mil-input-frame mil-dark-input mil-up mil-mb-30">
-                  <label className="mil-upper">
-                    <span>Meno a priezvisko</span>
-                    <span className="mil-required">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Tu napíšte svoje meno a priesvisko"
-                    name="name"
-                    required="required"
-                    ref={fname}
-                  />
-                </div>
-              </div>
-              <div className="col-lg-6">
-                <div className="mil-input-frame mil-dark-input mil-up mil-mb-30">
-                  <label className="mil-upper">
-                    <span>Email</span>
-                  </label>
-                  <input
-                    type="email"
-                    placeholder="Tu napíšte svoj email"
-                    name="email"
-                    ref={email}
-                  />
-                </div>
-              </div>
-              <div className="col-lg-6">
-                <div className="mil-input-frame mil-dark-input mil-up mil-mb-30">
-                  <label className="mil-upper">
-                    <span>Telefónne číslo</span>
-                    <span className="mil-required">*</span>
-                  </label>
-                  <input
-                    type="tel"
-                    placeholder="Tu napíšte svoje telefónne číslo"
-                    name="tel"
-                    required="required"
-                    ref={phone}
-                  />
-                </div>
-              </div>
-              <div className="col-lg-6">
-                <div className="mil-input-frame mil-dark-input mil-up mil-mb-30">
-                  <label className="mil-upper">Budget</label>
-                  <input
-                    type="text"
-                    placeholder="Tu napíšte svoj budget"
-                    name="budget"
-                    ref={budget}
-                  />
-                </div>
-              </div>
-              <div className="col-lg-12">
-                <div className="mil-input-frame mil-dark-input mil-up mil-mb-30">
-                  <label className="mil-upper">
-                    <span>Správa</span>
-                    <span className="mil-required">*</span>
-                  </label>
-                  <textarea
-                    placeholder="Tu napíšte svoju správu"
-                    name="message"
-                    required="required"
-                    ref={message}
-                  />
-                </div>
-              </div>
-              <div className="col-lg-12">
-                <div className="mil-checbox-frame mil-dark-input mil-up mil-mb-30">
-                  <input
-                    className="mil-checkbox"
-                    id="checkbox-1"
-                    type="checkbox"
-                    value="value"
-                    namge="agree"
-                    required
-                    ref={agree}
-                  />
-                  <label htmlFor="checkbox-1" className="mil-text-sm">
-                    Prijmite obchodné podmienky osobných údajov.
-                  </label>
-                </div>
-              </div>
-              <div className="col-lg-12">
-                <button type="submit" className="mil-button mil-up">
-                  Odoslať
-                </button>
+        <div
+          className={cn(
+            "absolute inset-0 flex items-center justify-center",
+            "transition-opacity duration-300",
+            submited ? "opacity-100" : "opacity-0 pointer-events-none"
+          )}
+        >
+          <HIcon
+            icon={submited == "x" ? "XMarkIcon" : "CheckIcon"}
+            classNames={cn(
+              " animate-[bounce_5s_ease-out_infinite]   w-20 h-20",
+              submited == "x" ? "text-red-500" : "mil-accent"
+            )}
+          />
+        </div>
+        <form
+          onSubmit={handleSubmit}
+          id="contactForm"
+          disabled={submited}
+          className={
+            subtitleOffset
+              ? "mil-mt-suptitle-offset mil-mb-90 cform"
+              : "mil-mb-90 cform"
+          }
+        >
+          <div className="row">
+            <div className="col-lg-6">
+              <div className="mil-input-frame mil-dark-input mil-up mil-mb-30">
+                <label className="mil-upper">
+                  <span>Meno a priezvisko</span>
+                  <span className="mil-required">*</span>
+                </label>
+                <input
+                  type="text"
+                  placeholder="Tu napíšte svoje meno a priesvisko"
+                  name="name"
+                  required="required"
+                  ref={fname}
+                />
               </div>
             </div>
-            <div
-              className="form-status alert-success mil-mb-90"
-              id="contactFormStatus"
-              style={{ display: "none" }}
-            />
-          </form>
-        )}
+            <div className="col-lg-6">
+              <div className="mil-input-frame mil-dark-input mil-up mil-mb-30">
+                <label className="mil-upper">
+                  <span>Email</span>
+                </label>
+                <input
+                  type="email"
+                  placeholder="Tu napíšte svoj email"
+                  name="email"
+                  ref={email}
+                />
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="mil-input-frame mil-dark-input mil-up mil-mb-30">
+                <label className="mil-upper">
+                  <span>Telefónne číslo</span>
+                  <span className="mil-required">*</span>
+                </label>
+                <input
+                  type="tel"
+                  placeholder="Tu napíšte svoje telefónne číslo"
+                  name="tel"
+                  required="required"
+                  ref={phone}
+                />
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="mil-input-frame mil-dark-input mil-up mil-mb-30">
+                <label className="mil-upper">Budget</label>
+                <input
+                  type="text"
+                  placeholder="Tu napíšte svoj budget"
+                  name="budget"
+                  ref={budget}
+                />
+              </div>
+            </div>
+            <div className="col-lg-12">
+              <div className="mil-input-frame mil-dark-input mil-up mil-mb-30">
+                <label className="mil-upper">
+                  <span>Správa</span>
+                  <span className="mil-required">*</span>
+                </label>
+                <textarea
+                  placeholder="Tu napíšte svoju správu"
+                  name="message"
+                  required="required"
+                  ref={message}
+                />
+              </div>
+            </div>
+            <div className="col-lg-12">
+              <div className="mil-checbox-frame mil-dark-input mil-up mil-mb-30">
+                <input
+                  className="mil-checkbox"
+                  id="checkbox-1"
+                  type="checkbox"
+                  value="value"
+                  namge="agree"
+                  required
+                  ref={agree}
+                />
+                <label htmlFor="checkbox-1" className="mil-text-sm">
+                  Prijmite obchodné podmienky osobných údajov.
+                </label>
+              </div>
+            </div>
+            <div className="col-lg-12">
+              <button
+                type="submit"
+                className="mil-button mil-up"
+                disabled={submited}
+              >
+                Odoslať
+              </button>
+            </div>
+          </div>
+          <div
+            className="form-status alert-success mil-mb-90"
+            id="contactFormStatus"
+            style={{ display: "none" }}
+          />
+        </form>
       </div>
     </section>
   );

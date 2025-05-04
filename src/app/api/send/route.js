@@ -8,12 +8,12 @@ export async function POST(request) {
 	}
 
 	try {
-		console.log('POST');
+		console.log('emial sending');
 		
 		const res = await sendingTemplate(body);
-		console.log('res');
 		return Response.json(res);
 	} catch (error) {
+		console.error("Error sending email:", error);
 		return Response.json({ error }, { status: 500 });
 	}
 }
