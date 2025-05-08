@@ -10,7 +10,7 @@ export const Project = () => {
   const [cols, setCols] = useState(8);
   const [rows, setRows] = useState(8);
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-6">
       <div>
         {page === 1 && (
           <SelectMetrics
@@ -21,8 +21,8 @@ export const Project = () => {
           />
         )}
       </div>
-      <div>{page === 2 && <CanvasVykres cols={cols} rows={rows} />}</div>
-      <div>{page === 3 && <FloorPlanEditor cols={cols} rows={rows} />}</div>
+      {/* <div>{page === 2 && <CanvasVykres cols={cols} rows={rows} />}</div> */}
+      <div>{page === 2 && <FloorPlanEditor cols={cols} rows={rows} />}</div>
       <div className="flex justify-center gap-1">
         {page > 1 && (
           <button

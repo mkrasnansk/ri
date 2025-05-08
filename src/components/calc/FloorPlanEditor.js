@@ -1,232 +1,307 @@
-'use client';
+"use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useMemo } from "react";
 import {
   TrashIcon,
   ArrowDownTrayIcon,
-  MinusCircleIcon,
+  XMarkIcon,
+  ArrowUturnLeftIcon,
+  ArrowUturnRightIcon,
+  CloudArrowUpIcon,
 } from "@heroicons/react/24/outline";
 import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
+import { cn } from "@/libs/utils";
 
 /**
- * Floor‑plan editor – 90° walls, soft‑snap radius, one wall per cell+dir, on‑canvas labels.
- *
- * ▸ Draw horizontal/vertical walls by two clicks (anywhere in cell). Second point soft‑snaps to
- *   nearest existing wall endpoint within SNAP_RADIUS.
- * ▸ Each wall is labelled #N + length (m) directly on the canvas near its mid‑point.
- * ▸ Walls touching/overlapping in same cell+direction are merged; only one wall per cell+dir.
- * ▸ Erase‑mode removes the nearest wall.
+ * Floor‑plan editor – perimeter walls predrawn, 90° interior walls, labels, soft‑snap,
+ * a teraz aj **Undo/Redo** (krok dozadu/dopredu).
  */
-export default function FloorPlanEditor({ rows = 20, cols = 30, cellSize = 100 }) {
+export default function FloorPlanEditor({
+  rows = 20,
+  cols = 30,
+  cellSize = 100,
+}) {
   const SNAP_RADIUS = 10; // px
   const thickness = Math.max(2, Math.round(cellSize * 0.15));
 
-  const [walls, setWalls] = useState([]); // {dir:'h'|'v', x1,y1,x2,y2,id,len}
+  /* ---------- default perimeter ---------- */
+  const perimeter = useMemo(() => {
+    const W = cols * cellSize;
+    const H = rows * cellSize;
+    return [
+      {
+        dir: "h",
+        x1: 0,
+        y1: 0,
+        x2: W,
+        y2: 0,
+        id: crypto.randomUUID(),
+        len: cols,
+      },
+      {
+        dir: "h",
+        x1: 0,
+        y1: H,
+        x2: W,
+        y2: H,
+        id: crypto.randomUUID(),
+        len: cols,
+      },
+      {
+        dir: "v",
+        x1: 0,
+        y1: 0,
+        x2: 0,
+        y2: H,
+        id: crypto.randomUUID(),
+        len: rows,
+      },
+      {
+        dir: "v",
+        x1: W,
+        y1: 0,
+        x2: W,
+        y2: H,
+        id: crypto.randomUUID(),
+        len: rows,
+      },
+    ];
+  }, [rows, cols, cellSize]);
+
+  /* ---------- history (undo/redo) ---------- */
+  const [history, setHistory] = useState([perimeter]); // array of wall arrays
+  const [cursor, setCursor] = useState(0); // index v history
+  const walls = history[cursor];
+
+  // helper na push noveho stavu
+  const push = (next) => {
+    const newHist = history.slice(0, cursor + 1); // zahodí redo vetvu
+    newHist.push(next);
+    setHistory(newHist);
+    setCursor(newHist.length - 1);
+  };
+
+  /* ---------- ďalšie state ---------- */
   const [start, setStart] = useState(null);
   const [erase, setErase] = useState(false);
   const [hover, setHover] = useState(null);
-
   const ref = useRef(null);
 
-  // ---------------- helpers ---------------------------------------------
+  /* ---------- helpers ---------- */
   const rel = (e) => {
     const r = ref.current.getBoundingClientRect();
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   };
-
   const dist = (x1, y1, x2, y2) => Math.hypot(x1 - x2, y1 - y2);
 
-  /** Soft‑snap to closest existing endpoint within radius */
   const snap = (pt) => {
-    let best = pt;
-    let dBest = SNAP_RADIUS + 1;
+    let best = pt,
+      bestD = SNAP_RADIUS + 1;
     walls.forEach((w) => {
       [
         { x: w.x1, y: w.y1 },
         { x: w.x2, y: w.y2 },
       ].forEach((c) => {
         const d = dist(pt.x, pt.y, c.x, c.y);
-        if (d < dBest) {
+        if (d < bestD) {
+          bestD = d;
           best = c;
-          dBest = d;
         }
       });
     });
     return best;
   };
 
-  /** Merge new wall with existing list */
   const merge = (prev, nw) => {
     const gap = 1;
     const keep = [];
-    const merged = { ...nw };
-
+    const m = { ...nw };
     for (const w of prev) {
-      if (w.dir !== merged.dir) {
+      if (w.dir !== m.dir) {
         keep.push(w);
         continue;
       }
-      if (w.dir === 'h') {
-        if (Math.floor(w.y1 / cellSize) !== Math.floor(merged.y1 / cellSize)) {
+      if (w.dir === "h") {
+        if (Math.floor(w.y1 / cellSize) !== Math.floor(m.y1 / cellSize)) {
           keep.push(w);
           continue;
         }
         const [a1, a2] = [Math.min(w.x1, w.x2), Math.max(w.x1, w.x2)];
-        const [b1, b2] = [Math.min(merged.x1, merged.x2), Math.max(merged.x1, merged.x2)];
-        if (a2 + gap < b1 || b2 + gap < a1) {
-          keep.push(w);
-        } else {
-          merged.x1 = Math.min(a1, b1);
-          merged.x2 = Math.max(a2, b2);
+        const [b1, b2] = [Math.min(m.x1, m.x2), Math.max(m.x1, m.x2)];
+        if (a2 + gap < b1 || b2 + gap < a1) keep.push(w);
+        else {
+          m.x1 = Math.min(a1, b1);
+          m.x2 = Math.max(a2, b2);
         }
       } else {
-        if (Math.floor(w.x1 / cellSize) !== Math.floor(merged.x1 / cellSize)) {
+        if (Math.floor(w.x1 / cellSize) !== Math.floor(m.x1 / cellSize)) {
           keep.push(w);
           continue;
         }
         const [a1, a2] = [Math.min(w.y1, w.y2), Math.max(w.y1, w.y2)];
-        const [b1, b2] = [Math.min(merged.y1, merged.y2), Math.max(merged.y1, merged.y2)];
-        if (a2 + gap < b1 || b2 + gap < a1) {
-          keep.push(w);
-        } else {
-          merged.y1 = Math.min(a1, b1);
-          merged.y2 = Math.max(a2, b2);
+        const [b1, b2] = [Math.min(m.y1, m.y2), Math.max(m.y1, m.y2)];
+        if (a2 + gap < b1 || b2 + gap < a1) keep.push(w);
+        else {
+          m.y1 = Math.min(a1, b1);
+          m.y2 = Math.max(a2, b2);
         }
       }
     }
-
-    merged.len =
-      merged.dir === 'h'
-        ? Math.abs(merged.x2 - merged.x1) / cellSize
-        : Math.abs(merged.y2 - merged.y1) / cellSize;
-
-    return [...keep, merged];
+    m.len =
+      m.dir === "h"
+        ? Math.abs(m.x2 - m.x1) / cellSize
+        : Math.abs(m.y2 - m.y1) / cellSize;
+    return [...keep, m];
   };
 
-  // ---------------- handlers -------------------------------------------
+  /* ---------- events ---------- */
   const handleClick = (e) => {
     const raw = rel(e);
     const { x, y } = snap(raw);
 
     if (erase) {
       const th = thickness + 2;
-      setWalls((prev) =>
-        prev.filter((w) => {
-          const A = x - w.x1,
-            B = y - w.y1,
-            C = w.x2 - w.x1,
-            D = w.y2 - w.y1;
-          const dot = A * C + B * D;
-          const lenSq = C * C + D * D;
-          const t = lenSq ? Math.max(0, Math.min(1, dot / lenSq)) : 0;
-          const xx = w.x1 + t * C;
-          const yy = w.y1 + t * D;
-          return Math.hypot(x - xx, y - yy) > th;
-        })
-      );
+      const next = walls.filter((w) => {
+        const A = x - w.x1,
+          B = y - w.y1,
+          C = w.x2 - w.x1,
+          D = w.y2 - w.y1;
+        const dot = A * C + B * D;
+        const lenSq = C * C + D * D;
+        const t = lenSq ? Math.max(0, Math.min(1, dot / lenSq)) : 0;
+        const xx = w.x1 + t * C,
+          yy = w.y1 + t * D;
+        return Math.hypot(x - xx, y - yy) > th;
+      });
+      if (next.length !== walls.length) push(next);
       return;
     }
 
     if (!start) {
       setStart({ x, y });
-    } else {
-      const dx = Math.abs(x - start.x);
-      const dy = Math.abs(y - start.y);
-      if (dx === 0 && dy === 0) {
-        setStart(null);
-        return;
-      }
-      let nx1 = start.x,
-        ny1 = start.y,
-        nx2 = x,
-        ny2 = y;
-      const dir = dx >= dy ? 'h' : 'v';
-      if (dir === 'h') ny2 = ny1;
-      else nx2 = nx1;
-      const newWall = { dir, x1: nx1, y1: ny1, x2: nx2, y2: ny2, id: crypto.randomUUID(), len: 0 };
-      setWalls((prev) => merge(prev, newWall));
-      setStart(null);
+      return;
     }
+
+    const dx = Math.abs(x - start.x),
+      dy = Math.abs(y - start.y);
+    if (dx === 0 && dy === 0) {
+      setStart(null);
+      return;
+    }
+    const dir = dx >= dy ? "h" : "v";
+    const newWall =
+      dir === "h"
+        ? {
+            dir,
+            x1: start.x,
+            y1: start.y,
+            x2: x,
+            y2: start.y,
+            id: crypto.randomUUID(),
+            len: 0,
+          }
+        : {
+            dir,
+            x1: start.x,
+            y1: start.y,
+            x2: start.x,
+            y2: y,
+            id: crypto.randomUUID(),
+            len: 0,
+          };
+    const merged = merge(walls, newWall);
+    push(merged);
+    setStart(null);
   };
 
   const handleMove = (e) => {
-    if (!start) return;
-    setHover(rel(e));
+    if (start) setHover(rel(e));
   };
 
-  // ---------------- misc -------------------------------------------------
+  /* ---------- undo / redo ---------- */
+  const undo = () => {
+    if (cursor > 0) setCursor(cursor - 1);
+  };
+  const redo = () => {
+    if (cursor < history.length - 1) setCursor(cursor + 1);
+  };
+
+  /* ---------- misc ---------- */
   const reset = () => {
-    setWalls([]);
+    setHistory([perimeter]);
+    setCursor(0);
     setStart(null);
   };
 
   const exportPDF = async () => {
     if (!ref.current) return;
-    const canvas = await html2canvas(ref.current, { backgroundColor: '#fff' });
-    new jsPDF({
-      orientation: canvas.width >= canvas.height ? 'landscape' : 'portrait',
-      unit: 'px',
-      format: [canvas.width, canvas.height],
-    })
-      .addImage(canvas, 'PNG', 0, 0)
-      .save('floorplan.pdf');
+  
+    /* 1️⃣ – snapshot plátna */
+    const canvas  = await html2canvas(ref.current, { backgroundColor: "#fff" });
+    const imgData = canvas.toDataURL("image/png");
+  
+    /* 2️⃣ – A4 strana (na šírku / výšku podľa pomeru) */
+    const orient = canvas.width >= canvas.height ? "landscape" : "portrait";
+    const doc    = new jsPDF({ orientation: orient, unit: "px", format: "a4" });
+  
+    const pageW  = doc.internal.pageSize.getWidth();
+    const pageH  = doc.internal.pageSize.getHeight();
+  
+    /* 3️⃣ – výpočet mierky + centrovacia pozícia */
+    const margin   = 20;                       // biely okraj
+    const maxW     = pageW - margin * 2;
+    const maxH     = pageH - margin * 2;
+    const scale    = Math.min(maxW / canvas.width, maxH / canvas.height);
+    const imgW     = canvas.width  * scale;
+    const imgH     = canvas.height * scale;
+    const offsetX  = (pageW - imgW) / 2;
+    const offsetY  = (pageH - imgH) / 2;
+  
+    /* 4️⃣ – prvá strana: obrázok pôdorysu, vycentrovaný */
+    doc.addImage(imgData, "PNG", offsetX, offsetY, imgW, imgH);
+  
+    /* 5️⃣ – druhá strana: zoznam stien + súhrn */
+    doc.addPage();
+    doc.setFontSize(16);
+    doc.text("Floor-plan wall summary", margin, 40);
+  
+    doc.setFontSize(12);
+    doc.text(`Total walls: ${walls.length}`, margin, 70);
+    doc.text(`Total length: ${totalLen.toFixed(2)} m`, margin, 90);
+  
+    const startY    = 120;
+    const lineH     = 18;
+    walls.forEach((w, idx) => {
+      doc.text(`#${idx + 1}: ${w.len.toFixed(2)} m`, margin, startY + idx * lineH);
+    });
+  
+    /* 6️⃣ – uložiť PDF */
+    doc.save("floorplan.pdf");
   };
+  
+  const totalLen = walls.reduce((s, w) => s + w.len, 0);
+  const W = cols * cellSize,
+    H = rows * cellSize;
+  const btn = "px-3 py-2 rounded flex items-center gap-1 text-sm font-medium";
 
-  const totalLen = walls.reduce((sum, w) => sum + w.len, 0);
-  const W = cols * cellSize;
-  const H = rows * cellSize;
-  const btn = 'px-3 py-2 rounded flex items-center gap-1 text-sm font-medium';
+  const preview =
+    !start || !hover
+      ? null
+      : (() => {
+          const s = snap(hover);
+          const dx = Math.abs(s.x - start.x),
+            dy = Math.abs(s.y - start.y);
+          return dx >= dy
+            ? { x1: start.x, y1: start.y, x2: s.x, y2: start.y }
+            : { x1: start.x, y1: start.y, x2: start.x, y2: s.y };
+        })();
 
-  const preview = (() => {
-    if (!start || !hover) return null;
-    const s = snap(hover);
-    const dx = Math.abs(s.x - start.x);
-    const dy = Math.abs(s.y - start.y);
-    return dx >= dy
-      ? { x1: start.x, y1: start.y, x2: s.x, y2: start.y }
-      : { x1: start.x, y1: start.y, x2: start.x, y2: s.y };
-  })();
-
-  // ---------------- render ----------------------------------------------
+  /* ---------- render ---------- */
   return (
-    <div className="p-4 space-y-4 shadow-xl rounded-2xl border border-gray-300">
-      {/* toolbar */}
-      <div className="flex gap-2 items-center flex-wrap">
-        <button type="button" onClick={reset} className={`${btn} bg-red-600 text-white`}>
-          <TrashIcon className="h-4 w-4" /> Reset
-        </button>
-        <button type="button" onClick={exportPDF} className={`${btn} bg-blue-600 text-white`}>
-          <ArrowDownTrayIcon className="h-4 w-4" /> Export PDF
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            setErase(!erase);
-            setStart(null);
-          }}
-          className={`${btn} ${erase ? 'bg-gray-800 text-white' : 'border border-gray-400 text-gray-800'}`}
-        >
-          <MinusCircleIcon className="h-4 w-4" /> Erase
-        </button>
-        <span className="ml-auto text-sm text-gray-700">
-          Walls: {walls.length} | Total: {totalLen.toFixed(2)} m
-        </span>
-      </div>
-
-      {/* list */}
-      {walls.length > 0 && (
-        <div className="text-sm text-gray-700 space-x-2 overflow-x-auto">
-          {walls.map((w, i) => (
-            <span key={w.id} className="inline-block px-2">
-              #{i + 1}: {w.len.toFixed(2)} m
-            </span>
-          ))}
-        </div>
-      )}
-
-      {/* canvas */}
-      <div className="overflow-auto">
+    <div className="flex flex-col md:flex-row gap-8">
+      {/* Canvas */}
+      <div className="  overflow-auto">
         <div
           ref={ref}
           onClick={handleClick}
@@ -234,44 +309,43 @@ export default function FloorPlanEditor({ rows = 20, cols = 30, cellSize = 100 }
           style={{
             width: W,
             height: H,
-            position: 'relative',
-            backgroundImage: `repeating-linear-gradient(to right, #d1d5db 0 1px, transparent 1px ${cellSize}px), repeating-linear-gradient(to bottom, #d1d5db 0 1px, transparent 1px ${cellSize}px)`,
-            cursor: erase ? 'not-allowed' : 'crosshair',
+            position: "relative",
+            backgroundImage: `repeating-linear-gradient(to right,#d1d5db 0 1px,transparent 1px ${cellSize}px),repeating-linear-gradient(to bottom,#d1d5db 0 1px,transparent 1px ${cellSize}px)`,
+            cursor: erase ? "not-allowed" : "crosshair",
           }}
         >
-          <svg width={W} height={H} style={{ position: 'absolute', top: 0, left: 0 }}>
-            {walls.map((w, idx) => {
-              const line = (
-                <line
-                  x1={w.x1}
-                  y1={w.y1}
-                  x2={w.x2}
-                  y2={w.y2}
-                  stroke="#000"
-                  strokeWidth={thickness}
-                  strokeLinecap="square"
-                />
+          <svg
+            width={W}
+            height={H}
+            style={{ position: "absolute", top: 0, left: 0 }}
+          >
+            {walls.map((w, i) => {
+              const midX = (w.x1 + w.x2) / 2,
+                midY = (w.y1 + w.y2) / 2;
+              return (
+                <g key={w.id}>
+                  <line
+                    x1={w.x1}
+                    y1={w.y1}
+                    x2={w.x2}
+                    y2={w.y2}
+                    stroke="#000"
+                    strokeWidth={thickness - 4}
+                    strokeLinecap="square"
+                  />
+                  <text
+                    x={w.dir === "h" ? midX : midX + thickness + 6}
+                    y={w.dir === "h" ? midY - thickness - 6 : midY + 4}
+                    fontSize="12"
+                    fill="#000"
+                    textAnchor={w.dir === "h" ? "middle" : "start"}
+                    style={{ pointerEvents: "none", userSelect: "none" }}
+                  >
+                    #{i + 1}
+                  </text>
+                </g>
               );
-
-              // label position
-              const midX = (w.x1 + w.x2) / 2;
-              const midY = (w.y1 + w.y2) / 2;
-              const label = (
-                <text
-                  x={w.dir === 'h' ? midX : midX + thickness + 6}
-                  y={w.dir === 'h' ? midY - thickness - 6 : midY + 4}
-                  fontSize="12"
-                  fill="#000"
-                  textAnchor={w.dir === 'h' ? 'middle' : 'start'}
-                  style={{ pointerEvents: 'none', userSelect: 'none' }}
-                >
-                  #{idx + 1} {w.len.toFixed(2)} m
-                </text>
-              );
-
-              return <g key={w.id}>{line}{label}</g>;
             })}
-
             {preview && !erase && (
               <line
                 x1={preview.x1}
@@ -279,12 +353,103 @@ export default function FloorPlanEditor({ rows = 20, cols = 30, cellSize = 100 }
                 x2={preview.x2}
                 y2={preview.y2}
                 stroke="#999"
-                strokeWidth={thickness}
+                strokeWidth={thickness - 6}
                 strokeDasharray="4 4"
               />
             )}
           </svg>
         </div>
+      </div>
+
+      {/* Panel */}
+      <div className="flex flex-col min-w-[220px] gap-4 ">
+        {/* Toolbar */}
+        <div className="flex flex-col gap-2  flex-wrap">
+          <div className="w-full flex gap-2">
+            <button
+              type="button"
+              onClick={undo}
+              disabled={cursor === 0}
+              className={cn(
+                btn,
+                "mil-mini-button w-1/2",
+                cursor === 0 && "opacity-40 cursor-default"
+              )}
+            >
+              {" "}
+              <ArrowUturnLeftIcon className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={redo}
+              disabled={cursor === history.length - 1}
+              className={cn(
+                btn,
+                "mil-mini-button w-1/2",
+                cursor === history.length - 1 && "opacity-40 cursor-default"
+              )}
+            >
+              {" "}
+              <ArrowUturnRightIcon className="h-4 w-4" />
+            </button>
+          </div>
+          <button
+            type="button"
+            onClick={reset}
+            className={cn(btn, "mil-mini-button text-gray-800")}
+          >
+            {" "}
+            <TrashIcon className="h-4 w-4" /> Reset
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setErase(!erase);
+              setStart(null);
+            }}
+            className={cn(
+              btn,
+              "mil-mini-button",
+              erase
+                ? "bg-gray-800 text-[#df0000]"
+                : "border border-gray-400 text-[#bdbdbd]"
+            )}
+          >
+            {" "}
+            <XMarkIcon className="h-4 w-4" /> Mazanie
+          </button>
+          <button
+            type="button"
+            onClick={exportPDF}
+            className={cn(btn, "mil-mini-button text-gray-800")}
+          >
+            {" "}
+            <ArrowDownTrayIcon className="h-4 w-4" /> Export PDF
+          </button>
+          <button
+            type="button"
+            // onClick={saveToRedux}
+            className={cn(btn, "mil-mini-button text-gray-800")}
+          >
+            <CloudArrowUpIcon className="h-4 w-4" /> Uložiť plán
+          </button>
+        </div>
+        <div>
+          <span className="ml-auto font-semibold text-sm text-neutral-700">
+            Steny: {walls.length} | Spolu: {totalLen.toFixed(2)} m
+          </span>
+        </div>
+        {/* List */}
+        {walls.length > 0 && (
+          <div className="text-sm text-gray-700 space-y-1 max-h-80  flex flex-col gap-1">
+            {walls.map((w, i) => (
+              <div key={w.id} className="px-2 py-1 bg-neutral-200 rounded">
+                #{i + 1}: {w.len.toFixed(2)} m
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

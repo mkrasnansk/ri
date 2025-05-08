@@ -39,14 +39,13 @@ const Page = async ({ params }) => {
 
             <div className="mil-center mil-mb-90">
               <span className="mil-suptitle mil-upper mil-up mil-mb-30">
-                Naša ponuka z Katalógu
+                Naša ponuka z Katalógu / Alebo si pôdoris navrhnite sami
               </span>
               <SelectCatalogPodoris />
             </div>
+            <div className="mil-divider-lg mil-up mil-mb-60" />
+
             <div className="mil-center mil-mb-90">
-              <span className="mil-suptitle mil-upper mil-up mil-mb-30">
-                Alebo si pôdoris navrhnite sami
-              </span>
               <div className="flex justify-center">
                 <Project />
               </div>
