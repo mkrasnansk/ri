@@ -23,7 +23,11 @@ export default function FloorPlanEditor({
   cellSize = 100,
 }) {
   const SNAP_RADIUS = 10; // px
-  const thickness = Math.max(2, Math.round(cellSize * 0.15));
+
+  const thickness = Math.max(
+    2,
+    Math.round(cellSize < 30 ? 30 * 0.15 : cellSize * 0.15)
+  );
 
   /* ---------- default perimeter ---------- */
   const perimeter = useMemo(() => {
@@ -236,50 +240,54 @@ export default function FloorPlanEditor({
 
   const exportPDF = async () => {
     if (!ref.current) return;
-  
+
     /* 1️⃣ – snapshot plátna */
-    const canvas  = await html2canvas(ref.current, { backgroundColor: "#fff" });
+    const canvas = await html2canvas(ref.current, { backgroundColor: "#fff" });
     const imgData = canvas.toDataURL("image/png");
-  
+
     /* 2️⃣ – A4 strana (na šírku / výšku podľa pomeru) */
     const orient = canvas.width >= canvas.height ? "landscape" : "portrait";
-    const doc    = new jsPDF({ orientation: orient, unit: "px", format: "a4" });
-  
-    const pageW  = doc.internal.pageSize.getWidth();
-    const pageH  = doc.internal.pageSize.getHeight();
-  
+    const doc = new jsPDF({ orientation: orient, unit: "px", format: "a4" });
+
+    const pageW = doc.internal.pageSize.getWidth();
+    const pageH = doc.internal.pageSize.getHeight();
+
     /* 3️⃣ – výpočet mierky + centrovacia pozícia */
-    const margin   = 20;                       // biely okraj
-    const maxW     = pageW - margin * 2;
-    const maxH     = pageH - margin * 2;
-    const scale    = Math.min(maxW / canvas.width, maxH / canvas.height);
-    const imgW     = canvas.width  * scale;
-    const imgH     = canvas.height * scale;
-    const offsetX  = (pageW - imgW) / 2;
-    const offsetY  = (pageH - imgH) / 2;
-  
+    const margin = 20; // biely okraj
+    const maxW = pageW - margin * 2;
+    const maxH = pageH - margin * 2;
+    const scale = Math.min(maxW / canvas.width, maxH / canvas.height);
+    const imgW = canvas.width * scale;
+    const imgH = canvas.height * scale;
+    const offsetX = (pageW - imgW) / 2;
+    const offsetY = (pageH - imgH) / 2;
+
     /* 4️⃣ – prvá strana: obrázok pôdorysu, vycentrovaný */
     doc.addImage(imgData, "PNG", offsetX, offsetY, imgW, imgH);
-  
+
     /* 5️⃣ – druhá strana: zoznam stien + súhrn */
     doc.addPage();
     doc.setFontSize(16);
     doc.text("Floor-plan wall summary", margin, 40);
-  
+
     doc.setFontSize(12);
     doc.text(`Total walls: ${walls.length}`, margin, 70);
     doc.text(`Total length: ${totalLen.toFixed(2)} m`, margin, 90);
-  
-    const startY    = 120;
-    const lineH     = 18;
+
+    const startY = 120;
+    const lineH = 18;
     walls.forEach((w, idx) => {
-      doc.text(`#${idx + 1}: ${w.len.toFixed(2)} m`, margin, startY + idx * lineH);
+      doc.text(
+        `#${idx + 1}: ${w.len.toFixed(2)} m`,
+        margin,
+        startY + idx * lineH
+      );
     });
-  
+
     /* 6️⃣ – uložiť PDF */
     doc.save("floorplan.pdf");
   };
-  
+
   const totalLen = walls.reduce((s, w) => s + w.len, 0);
   const W = cols * cellSize,
     H = rows * cellSize;
@@ -306,6 +314,7 @@ export default function FloorPlanEditor({
           ref={ref}
           onClick={handleClick}
           onMouseMove={handleMove}
+          className="inline-block"
           style={{
             width: W,
             height: H,
