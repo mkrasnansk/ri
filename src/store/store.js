@@ -6,7 +6,7 @@ import rootReducer from "./reducer";
 const persistConfig = {
   key: "root",
   storage: storage,
-  whitelist: [],
+  whitelist: ["localPlans"],
   blacklist: [],
 };
 const persistedReducer = persistReducer(persistConfig, rootReducer);

@@ -1,7 +1,15 @@
 "use client";
-import React, { useRef, useState } from "react";
+import { setActivePlan } from "@/store/features/plans/localPlansSlice";
+import React, { useEffect, useRef, useState } from "react";
+import { useDispatch } from "react-redux";
 
 export const SelectMetrics = ({ cols, setCols, rows, setRows }) => {
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(setActivePlan(null));
+  }, []);
+
   const checkValid = (e, type) => {
     const value = parseInt(e.target.value, 10);
     if (value > 3 && value <= 25) {
@@ -19,13 +27,15 @@ export const SelectMetrics = ({ cols, setCols, rows, setRows }) => {
   };
   return (
     <div className="mil-up">
-      <div>Rozmery</div>
+      <div className="mil-center ">
+        <span className="mil-suptitle mil-upper mil-up mil-mb-30">Rozmery domu</span>
+      </div>
       <div className="flex gap-2">
-        <div className="flex items-center border">
+        <div className="flex items-center border border-neutral-300">
           <input
             type="number"
             defaultValue={rows}
-            className="w-16  p-2 "
+            className="w-24  p-4 text-2xl focus-within:outline-0  "
             onChange={(e) => {
               checkValid(e, "rows");
             }}
@@ -34,11 +44,11 @@ export const SelectMetrics = ({ cols, setCols, rows, setRows }) => {
           />
           <div className=" text-sm  pe-3">m</div>
         </div>
-        <div className="flex items-center border">
+        <div className="flex items-center border border-neutral-300">
           <input
             type="number"
             defaultValue={cols}
-            className="w-16  p-2 "
+            className="w-24  p-4 text-2xl focus-within:outline-0 "
             onChange={(e) => {
               checkValid(e, "cols");
             }}
@@ -49,7 +59,7 @@ export const SelectMetrics = ({ cols, setCols, rows, setRows }) => {
         </div>
       </div>
 
-      <div className="flex justify-center gap-2 mt-4 border-b pb-2 mb-2">
+      <div className="flex justify-center gap-2 mt-4 border-b border-neutral-300 pb-2 mb-2">
         {rows} x {cols}
       </div>
       <div className="relative font-semibold">

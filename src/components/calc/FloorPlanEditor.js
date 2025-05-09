@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useMemo } from "react";
+import { useState, useRef, useMemo, useEffect } from "react";
 import {
   TrashIcon,
   ArrowDownTrayIcon,
@@ -12,18 +12,34 @@ import {
 import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
 import { cn } from "@/libs/utils";
+import { addLocalPlan } from "@/store/features/plans/localPlansSlice";
+import { useDispatch, useSelector } from "react-redux";
 
 /**
  * Floor‑plan editor – perimeter walls predrawn, 90° interior walls, labels, soft‑snap,
  * a teraz aj **Undo/Redo** (krok dozadu/dopredu).
  */
-export default function FloorPlanEditor({
-  rows = 20,
-  cols = 30,
-  cellSize = 100,
-}) {
-  const SNAP_RADIUS = 10; // px
+export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
+  const local = useSelector((state) => state.localPlans);
 
+  const [rows, setRows] = useState(
+    !!local.activeIndex || local.activeIndex === 0
+      ? local.plans[local.activeIndex].rows
+      : r
+  );
+  const [cols, setCols] = useState(
+    !!local.activeIndex || local.activeIndex === 0
+      ? local.plans[local.activeIndex].cols
+      : c
+  );
+  const [cellSize, setCellSize] = useState(
+    !!local.activeIndex || local.activeIndex === 0
+      ? local.plans[local.activeIndex].cellSize
+      : cs
+  );
+
+  const dispatch = useDispatch();
+  const SNAP_RADIUS = 10; // px
   const thickness = Math.max(
     2,
     Math.round(cellSize < 30 ? 30 * 0.15 : cellSize * 0.15)
@@ -31,6 +47,12 @@ export default function FloorPlanEditor({
 
   /* ---------- default perimeter ---------- */
   const perimeter = useMemo(() => {
+    console.log("memo");
+
+    if (!!local.activeIndex || local.activeIndex === 0) {
+      return local.plans[local.activeIndex].walls;
+    }
+
     const W = cols * cellSize;
     const H = rows * cellSize;
     return [
@@ -73,9 +95,23 @@ export default function FloorPlanEditor({
     ];
   }, [rows, cols, cellSize]);
 
+  const [cursor, setCursor] = useState(0); // index v history
+
+  useEffect(() => {
+    if (!local.activeIndex && local.activeIndex !== 0) {
+      return;
+    }
+    console.log("eff");
+    console.log(local.activeIndex);
+    setCursor(0);
+    setRows(local.plans[local.activeIndex].rows);
+    setCols(local.plans[local.activeIndex].cols);
+    setCellSize(local.plans[local.activeIndex].cellSize);
+    setHistory([local.plans[local.activeIndex].walls]);
+  }, [local]);
+
   /* ---------- history (undo/redo) ---------- */
   const [history, setHistory] = useState([perimeter]); // array of wall arrays
-  const [cursor, setCursor] = useState(0); // index v history
   const walls = history[cursor];
 
   // helper na push noveho stavu
@@ -288,6 +324,18 @@ export default function FloorPlanEditor({
     doc.save("floorplan.pdf");
   };
 
+  const saveToRedux = () => {
+    const payload = {
+      /* všetko, čo potrebuješ neskôr zrekonštruovať */
+      rows,
+      cols,
+      cellSize,
+      walls, // aktuálny zoznam stien = history[cursor]
+      createdAt: Date.now(), // voliteľné – timestamp
+    };
+    dispatch(addLocalPlan(payload));
+  };
+
   const totalLen = walls.reduce((s, w) => s + w.len, 0);
   const W = cols * cellSize,
     H = rows * cellSize;
@@ -438,7 +486,7 @@ export default function FloorPlanEditor({
           </button>
           <button
             type="button"
-            // onClick={saveToRedux}
+            onClick={saveToRedux}
             className={cn(btn, "mil-mini-button text-gray-800")}
           >
             <CloudArrowUpIcon className="h-4 w-4" /> Uložiť plán

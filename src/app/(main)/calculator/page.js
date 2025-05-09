@@ -45,11 +45,7 @@ const Page = async ({ params }) => {
             </div>
             <div className="mil-divider-lg mil-up mil-mb-60" />
 
-            <div className="mil-center mil-mb-90">
-              <div className="flex justify-center">
-                <Project />
-              </div>
-            </div>
+            <Project />
           </div>
         </section>
       </ScrollWraper>
