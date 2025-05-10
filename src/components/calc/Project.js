@@ -7,11 +7,10 @@ import FloorPlanEditor from "./FloorPlanEditor";
 import { LoacalPlans } from "./LoacalPlans";
 
 function getCellSize(px, w) {
-  console.log(w);
 
-  if (px >= 1024) return 70; // ≥ 1024 px   → 100 px
-  if (px >= 768) return 50; // 768-1023     → 80 px
-  if (px >= 640) return 40; // 640-767      → 64 px
+  if (px >= 1024) return 70 - w; // ≥ 1024 px   → 100 px
+  if (px >= 768) return 50 - w; // 768-1023     → 80 px
+  if (px >= 640) return 40 - w; // 640-767      → 64 px
   return 29 - w / 3; // < 640        → 48 px
 }
 

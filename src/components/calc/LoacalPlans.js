@@ -3,18 +3,28 @@ import {
   removePlanByIdx,
   setActivePlan,
 } from "@/store/features/plans/localPlansSlice";
-import { XMarkIcon } from "@heroicons/react/24/outline";
+import {
+  CloudArrowDownIcon,
+  PencilIcon,
+  XMarkIcon,
+} from "@heroicons/react/24/outline";
 import { useRouter } from "next/navigation";
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { EditPlanInput } from "./modal/EditPlanInput";
+import {
+  handleOpenModal,
+  handleTemplateModal,
+} from "@/store/features/modal/modalSlice";
+import { saveNewPlan } from "@/actions/db/insert/saveNewPlan";
 
 /** Náhľad – jednoduché SVG stien v mierke max 200px */
-function PlanPreview({ plan }) {
+export const PlanPreview = ({ plan }) => {
   const { rows, cols, cellSize, walls } = plan;
 
   const W = cols * cellSize;
   const H = rows * cellSize;
-  const scale = 200 / Math.max(W, H); // zmestí sa do 200px hranice
+  const scale = 100 / Math.max(W, H); // zmestí sa do 200px hranice
 
   return (
     <svg
@@ -37,7 +47,7 @@ function PlanPreview({ plan }) {
       ))}
     </svg>
   );
-}
+};
 
 export const LoacalPlans = ({ setPage }) => {
   const plans = useSelector((state) => state.localPlans.plans);
@@ -49,9 +59,30 @@ export const LoacalPlans = ({ setPage }) => {
     setPage(2);
   };
 
+  const savePlanDefault = (idx) => {
+    const plan = plans.find((e, i) => i == idx);
+
+    console.log(plan);
+
+    saveNewPlan(plan);
+  };
+
   const handleRemove = (idx) => {
     setPage(1);
     dispatch(removePlanByIdx(idx));
+  };
+
+  const handleEdit = (idx) => {
+    console.log(idx);
+
+    dispatch(
+      handleTemplateModal(() => (
+        <div className="w-full md:w-[888px] p-4 ">
+          <EditPlanInput idx={idx} />
+        </div>
+      ))
+    );
+    dispatch(handleOpenModal(true));
   };
 
   if (!plans.length)
@@ -73,16 +104,32 @@ export const LoacalPlans = ({ setPage }) => {
           >
             <PlanPreview plan={plan} />
             <div className="mt-2 text-sm   ">
-              Plan #{idx + 1} – {plan.cols}×{plan.rows} m
+              {plan?.name ?? `Plan #${idx + 1} – ${plan.cols}×${plan.rows} m`}
             </div>
           </button>
-          <button
-            type="button"
-            className="text-center"
-            onClick={() => handleRemove(idx)}
-          >
-            <XMarkIcon className="text-red-400 w-4 h-4" />
-          </button>
+          <div className=" flex gap-4">
+            <button
+              type="button"
+              className="text-center text-green-600 hover:text-green-800 cursor-pointer"
+              onClick={() => handleEdit(idx)}
+            >
+              <PencilIcon className=" w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              className="text-center text-red-400 hover:text-red-800 cursor-pointer"
+              onClick={() => handleRemove(idx)}
+            >
+              <XMarkIcon className=" w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              className="text-center text-purple-500 hover:text-purple-800 cursor-pointer"
+              onClick={() => savePlanDefault(idx)}
+            >
+              <CloudArrowDownIcon className=" w-5 h-5" />
+            </button>
+          </div>
         </div>
       ))}
     </div>

@@ -7,7 +7,7 @@ const persistConfig = {
   key: "root",
   storage: storage,
   whitelist: ["localPlans"],
-  blacklist: [],
+  blacklist: ["modalState"],
 };
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 export const store = configureStore({

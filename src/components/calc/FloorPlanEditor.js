@@ -47,7 +47,6 @@ export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
 
   /* ---------- default perimeter ---------- */
   const perimeter = useMemo(() => {
-    console.log("memo");
 
     if (!!local.activeIndex || local.activeIndex === 0) {
       return local.plans[local.activeIndex].walls;
