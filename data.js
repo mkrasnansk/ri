@@ -10,7 +10,7 @@ const AppData = {
   },
   header: {
     logo: {
-      image: "/img/logo/swglogo-light-color.svg",
+      image: "/img/logo/simpleorgsvg.svg",
       alt: "Logo",
     },
     menu: [
@@ -102,10 +102,10 @@ const AppData = {
   },
   footer: {
     logo: {
-      image: "/img/logo/swglogo-light.svg",
+      image: "/img/logo/light2svg.svg",
       alt: "Logo",
     },
-    copy: "© 2025 RIDOMY. Všetky práva vyhradené.",
+    copy: "© 2025 MODERNYDOM.COM. Všetky práva vyhradené.",
     menu: [
       {
         label: "O nás",

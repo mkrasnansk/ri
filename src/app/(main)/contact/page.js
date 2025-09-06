@@ -57,8 +57,8 @@ const Page = async ({ params }) => {
                   <h6 className="mil-upper mil-up mil-mb-30">Email</h6>
                   <ul className="mil-list mil-dark mil-up mil-mb-30">
                     <li>
-                      <a href="mailto:ridomy.sk@gmail.com">
-                        riDOMY.sk@gmail.com
+                      <a href="mailto:modernydom.com@gmail.com">
+                        modernydom.com@gmail.com
                       </a>
                     </li>
                   </ul>

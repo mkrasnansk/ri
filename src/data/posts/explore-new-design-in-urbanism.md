@@ -1,6 +1,6 @@
 ---
 #preview
-title: 'Preskúmajte nový dizajn v ridomy'
+title: 'Preskúmajte nový dizajn.'
 date: '2025-04-02'
 image: "/img/covers/1.jpg"
 categories:
@@ -13,7 +13,7 @@ author: Nguta Ithya
 short: Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eius sequi commodi dignissimos.
 
 #full details
-introTitle: Explore new <span class="mil-accent">design</span><br> in ridomy
+introTitle: Explore new <span class="mil-accent">design</span><br>
 ---
 
 Gutem temporibus quae facilis totam, dolorem laborum optio laudantium explicabo quia ea. Officia beatae excepturi adipisci? Nobis consequatur ullam officiis adipisci assumenda, voluptas optio, commodi, soluta itaque error consectetur cupiditate vero voluptatem architecto blanditiis quidem amet. Quod ipsam consequuntur distinctio velit sed ipsum quisquam, itaque placeat error non animi quam aut similique nulla ab. Quaerat dicta, dolores veritatis magnam quae aut omnis in porro.

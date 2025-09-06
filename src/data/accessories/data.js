@@ -62,7 +62,7 @@ export const accessories = [
         {
           layout: "list",
           title: "Projektový manažér",
-          content: ["Roman ILLÁŠ", "ridomy.sk@gmail.com", "0901 721 501"],
+          content: ["Roman ILLÁŠ", "modernydom.com@gmail.com", "0901 721 501"],
         },
       ],
     },
@@ -225,7 +225,7 @@ export const accessories = [
         {
           layout: "list",
           title: "Projektový manažér",
-          content: ["Roman ILLÁŠ", "ridomy.sk@gmail.com", "0901 721 501"],
+          content: ["Roman ILLÁŠ", "modernydom.com@gmail.com", "0901 721 501"],
         },
       ],
     },
@@ -380,7 +380,7 @@ export const accessories = [
         {
           layout: "list",
           title: "Projektový manažér",
-          content: ["Roman ILLÁŠ", "ridomy.sk@gmail.com", "0901 721 501"],
+          content: ["Roman ILLÁŠ", "modernydom.com@gmail.com", "0901 721 501"],
         },
       ],
     },

@@ -2,7 +2,6 @@
 import { connectCall } from "../connection";
 
 export const saveNewPlan = async (data) => {
-  console.log(data);
 
   const db = await connectCall();
   if (!db) {

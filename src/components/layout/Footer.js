@@ -56,7 +56,9 @@ const Footer = () => {
                   Kasárenská 1646/2 <br />
                   949 01 Nitra - Staré Mesto <br />
                   <a href="tel:+421901721501"> 0901 721 501</a> <br />
-                  <a href="mailto:ridomy.sk@gmail.com">ridomy.sk@gmail.com</a>
+                  <a href="mailto:modernydom.com@gmail.com">
+                    modernydom.com@gmail.com
+                  </a>
                 </p>
               </div>
               {/* <div className="col-md-6 col-lg-6 col-xl-3">
@@ -99,7 +101,7 @@ const Footer = () => {
               <img
                 src={AppData.footer.logo.image}
                 alt={AppData.footer.logo.alt}
-                style={{ width: "130px" }}
+                style={{ width: "200px" }}
               />
             </Link>
           </div>

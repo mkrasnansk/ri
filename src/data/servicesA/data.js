@@ -64,7 +64,7 @@ export const servicesA = [
         {
           layout: "list",
           title: "Kontakt",
-          content: ["Roman ILLÁŠ", "ridomy.sk@gmail.com", "0901 721 501"],
+          content: ["Roman ILLÁŠ", "modernydom.com@gmail.com", "0901 721 501"],
         },
       ],
     },
@@ -200,7 +200,7 @@ export const servicesA = [
         {
           layout: "list",
           title: "Kontakt",
-          content: ["Roman ILLÁŠ", "ridomy.sk@gmail.com", "0901 721 501"],
+          content: ["Roman ILLÁŠ", "modernydom.com@gmail.com", "0901 721 501"],
         },
       ],
     },
@@ -340,7 +340,7 @@ export const servicesA = [
         {
           layout: "list",
           title: "Kontakt",
-          content: ["Roman ILLÁŠ", "ridomy.sk@gmail.com", "0901 721 501"],
+          content: ["Roman ILLÁŠ", "modernydom.com@gmail.com", "0901 721 501"],
         },
       ],
     },

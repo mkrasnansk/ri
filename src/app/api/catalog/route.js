@@ -2,21 +2,21 @@
 const services = [
   {
     id: "ri-STAR",
-    title: "ri STAR",
+    title: "STAR",
     icon: "/img/icons/3.svg",
     short:
       "3i | A0 | Valbová strecha so sklonom 25° | Cena: 133.500€ „na kľúč“ 85 m2 – trojizbový dom s premyslenou dispozíciou, ideálny pre rodiny aj jednotlivcov.",
     description: [
       {
         layout: 1,
-        title: "ri STAR",
+        title: "STAR",
         content:
           "<p>Tento priestranný trojizbový dom je skvelou voľbou pre rôzne typy rodín a jednotlivcov. Jeho rozloženie dispozície poskytuje dostatok priestoru pre rôzne potreby. Môže slúžiť ako ideálny dom pre mladé rodiny, ale aj pre stredné vekové páry, starších ľudí, alebo jednotlivcov. Pri jeho premyslenej dispozícii, priestranná obývačka s kuchyňou, samozrejme komora/sklad, kúpeľňa, samostatné wc a 2 veľkorysé izby je príjemným domovom pre každého.</p>",
         divider: true,
       },
       {
         layout: 2,
-        title: "ri STAR",
+        title: "STAR",
         content:
           "<p>Tento priestranný trojizbový dom je skvelou voľbou pre rôzne typy rodín a jednotlivcov. Jeho rozloženie dispozície poskytuje dostatok priestoru pre rôzne potreby. Môže slúžiť ako ideálny dom pre mladé rodiny, ale aj pre stredné vekové páry, starších ľudí, alebo jednotlivcov. Pri jeho premyslenej dispozícii, priestranná obývačka s kuchyňou, samozrejme komora/sklad, kúpeľňa, samostatné wc a 2 veľkorysé izby je príjemným domovom pre každého.</p>",
         list: [

@@ -14,7 +14,7 @@ const page = async ({ params }) => {
             <span>Zoznam</span>{" "}
             <span
               className="font-bold text-[14px]"
-              style={{ color: "#bcff00" }}
+              style={{ color: "#309B47" }}
             >
               DREVO
             </span>

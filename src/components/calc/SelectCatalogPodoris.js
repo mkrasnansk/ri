@@ -2,9 +2,17 @@
 import { getDefaultPlans } from "@/actions/db/get/getDefaultPlans";
 import React, { useEffect, useState } from "react";
 import { PlanPreview } from "./LoacalPlans";
+import { useDispatch } from "react-redux";
+import { setActivePlan } from "@/store/features/plans/localPlansSlice";
 
 export const SelectCatalogPodoris = () => {
   const [defaultPlans, setDefaultPlans] = useState([]);
+  const dispatch = useDispatch();
+
+  const handleOpen = (idx) => {
+    dispatch(setActivePlan(idx)); // ← v slice si pridaj túto action
+    // setPage(2);
+  };
 
   useEffect(() => {
     getDefaultPlans()

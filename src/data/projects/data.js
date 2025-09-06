@@ -1,14 +1,14 @@
 export const projects = [
   {
     id: "ri-STYLE",
-    title: "ri STYLE",
+    title: "STYLE",
     image: "/img/projects/ri-STYLE/5.jpg",
     category: "Drevodomy",
     category_slug: "homes",
     date: "18. októbra 2025",
     intro: {
       subtitle: "Zdravé bývanie",
-      title: "ri STYLE", //Nenechajte nič na náhodu!
+      title: "STYLE", //Nenechajte nič na náhodu!
       bgImage: "/img/projects/ri-STYLE/5.jpg",
     },
     description: {
@@ -61,7 +61,7 @@ export const projects = [
   },
   {
     id: "ri-MARINA",
-    title: "ri MARINA",
+    title: "MARINA",
     image: "/img/projects/ri-MARINA/9.jpg",
     category: "Drevodomy",
     category_slug: "homes",
@@ -69,7 +69,7 @@ export const projects = [
     orientation: "vertical",
     intro: {
       subtitle: "Zdravé bývanie",
-      title: "ri MARINA",
+      title: "MARINA",
       bgImage: "/img/projects/ri-MARINA/9.jpg",
     },
     description: {
@@ -78,7 +78,7 @@ export const projects = [
           'Kompletná <span class="mil-marker">výroba</span> v montážnych halách',
         subtitle: "Presnosť, rýchlosť, kvalita",
       },
-      content: `<p>V projekte <strong>ri MARINA</strong> kladieme dôraz na precízne spracovanie každej časti stavby v našich montážnych halách, kde máme k dispozícii špičkové strojové vybavenie a profesionálnu logistiku. Vďaka tomu je výrobný proces nielen <strong>rýchly</strong> a efektívny, ale aj <strong>kvalitný</strong> a maximálne presný – oveľa viac, než pri klasickej výstavbe na stavenisku.</p>
+      content: `<p>V projekte <strong>MARINA</strong> kladieme dôraz na precízne spracovanie každej časti stavby v našich montážnych halách, kde máme k dispozícii špičkové strojové vybavenie a profesionálnu logistiku. Vďaka tomu je výrobný proces nielen <strong>rýchly</strong> a efektívny, ale aj <strong>kvalitný</strong> a maximálne presný – oveľa viac, než pri klasickej výstavbe na stavenisku.</p>
          <p>Kompletná výroba a dôsledná kontrola kvality priamo v hale zabezpečujú trvácne riešenia, ktoré spĺňajú všetky moderné štandardy. Táto metodika nám umožňuje dodať klientom komfortné a zdravé bývanie s dôrazom na najnovšie architektonické trendy, pričom si zachovávame plnú kontrolu nad každým detailom.</p>`,
       avatar: {
         image: "/img/projects/ri-MARINA/9.jpg",
@@ -98,18 +98,18 @@ export const projects = [
       ],
     },
     gallery: [
-      { image: "/img/projects/ri-MARINA/1.jpg", alt: "ri MARINA cover" },
-      { image: "/img/projects/ri-MARINA/2.jpg", alt: "ri MARINA interior" },
-      { image: "/img/projects/ri-MARINA/3.jpg", alt: "ri MARINA interior" },
-      { image: "/img/projects/ri-MARINA/4.jpg", alt: "ri MARINA interior" },
-      { image: "/img/projects/ri-MARINA/5.jpg", alt: "ri MARINA interior" },
-      { image: "/img/projects/ri-MARINA/6.jpg", alt: "ri MARINA interior" },
-      { image: "/img/projects/ri-MARINA/7.jpg", alt: "ri MARINA exterior" },
-      { image: "/img/projects/ri-MARINA/8.jpg", alt: "ri MARINA exterior" },
+      { image: "/img/projects/ri-MARINA/1.jpg", alt: "MARINA cover" },
+      { image: "/img/projects/ri-MARINA/2.jpg", alt: "MARINA interior" },
+      { image: "/img/projects/ri-MARINA/3.jpg", alt: "MARINA interior" },
+      { image: "/img/projects/ri-MARINA/4.jpg", alt: "MARINA interior" },
+      { image: "/img/projects/ri-MARINA/5.jpg", alt: "MARINA interior" },
+      { image: "/img/projects/ri-MARINA/6.jpg", alt: "MARINA interior" },
+      { image: "/img/projects/ri-MARINA/7.jpg", alt: "MARINA exterior" },
+      { image: "/img/projects/ri-MARINA/8.jpg", alt: "MARINA exterior" },
     ],
     resume: {
       title: "Reference & skúsenosti",
-      content: `<p>Projekt <strong>ri MARINA</strong> reprezentuje koncept moderného mestského bývania, ktoré spája výhody rýchlej montážnej výstavby s inovatívnym dizajnom. Naše procesy vo výrobných halách prešli mnohoročným vývojom, aby sme zaistili najvyššiu možnú presnosť a efektivitu.</p>
+      content: `<p>Projekt <strong>MARINA</strong> reprezentuje koncept moderného mestského bývania, ktoré spája výhody rýchlej montážnej výstavby s inovatívnym dizajnom. Naše procesy vo výrobných halách prešli mnohoročným vývojom, aby sme zaistili najvyššiu možnú presnosť a efektivitu.</p>
          <p>Vďaka tomuto prístupu môžeme garantovať vysokú kvalitu a trvácnosť drevodomu, kde sú všetky komponenty starostlivo preverené ešte pred prevozom na stavenisko. Umožňuje nám to dodať klientom spoľahlivé a dlhodobo udržateľné riešenia, ktoré odolávajú aj náročným podmienkam.</p>`,
       signature: {
         name: "Roman ILLÁŠ",
@@ -124,14 +124,14 @@ export const projects = [
   },
   {
     id: "ri-STYLE2",
-    title: "ri STYLE",
+    title: "STYLE",
     image: "/img/projects/ri-STYLE2/8.jpg",
     category: "Drevodomy",
     category_slug: "homes",
     date: "18. októbra 2025",
     intro: {
       subtitle: "Zdravé bývanie",
-      title: "ri STYLE", //Nenechajte nič na náhodu!
+      title: "STYLE", //Nenechajte nič na náhodu!
       bgImage: "/img/projects/ri-STYLE2/7.jpg",
     },
     description: {
@@ -186,14 +186,14 @@ export const projects = [
   },
   {
     id: "ri-SLIM",
-    title: "ri SLIM",
+    title: "SLIM",
     image: "/img/projects/ri-SLIM/8.jpg",
     category: "Drevodomy",
     category_slug: "homes",
     date: "18. októbra 2025",
     intro: {
       subtitle: "Zdravé bývanie",
-      title: "ri SLIM", //Nenechajte nič na náhodu!
+      title: "SLIM", //Nenechajte nič na náhodu!
       bgImage: "/img/projects/ri-SLIM/7.jpg",
     },
     description: {
@@ -248,7 +248,7 @@ export const projects = [
   },
   {
     id: "ri-ROMANA",
-    title: "ri ROMANA",
+    title: "ROMANA",
     image: "/img/projects/ri-ROMANA/7.jpg",
     category: "Drevodomy",
     category_slug: "homes",
@@ -256,7 +256,7 @@ export const projects = [
     orientation: "vertical",
     intro: {
       subtitle: "Zdravé bývanie",
-      title: "ri ROMANA",
+      title: "ROMANA",
       bgImage: "/img/projects/ri-ROMANA/6.jpg",
     },
     description: {
@@ -265,7 +265,7 @@ export const projects = [
           'Kompletná <span class="mil-marker">výroba</span> v montážnych halách',
         subtitle: "Presnosť, rýchlosť, kvalita",
       },
-      content: `<p>V projekte <strong>ri MARINA</strong> kladieme dôraz na precízne spracovanie každej časti stavby v našich montážnych halách, kde máme k dispozícii špičkové strojové vybavenie a profesionálnu logistiku. Vďaka tomu je výrobný proces nielen <strong>rýchly</strong> a efektívny, ale aj <strong>kvalitný</strong> a maximálne presný – oveľa viac, než pri klasickej výstavbe na stavenisku.</p>
+      content: `<p>V projekte <strong>ROMANA</strong> kladieme dôraz na precízne spracovanie každej časti stavby v našich montážnych halách, kde máme k dispozícii špičkové strojové vybavenie a profesionálnu logistiku. Vďaka tomu je výrobný proces nielen <strong>rýchly</strong> a efektívny, ale aj <strong>kvalitný</strong> a maximálne presný – oveľa viac, než pri klasickej výstavbe na stavenisku.</p>
          <p>Kompletná výroba a dôsledná kontrola kvality priamo v hale zabezpečujú trvácne riešenia, ktoré spĺňajú všetky moderné štandardy. Táto metodika nám umožňuje dodať klientom komfortné a zdravé bývanie s dôrazom na najnovšie architektonické trendy, pričom si zachovávame plnú kontrolu nad každým detailom.</p>`,
       avatar: {
         image: "/img/projects/ri-ROMANA/7.jpg",
@@ -284,18 +284,18 @@ export const projects = [
       ],
     },
     gallery: [
-      { image: "/img/projects/ri-ROMANA/1.jpg", alt: "ri ROMANA cover" },
-      { image: "/img/projects/ri-ROMANA/2.jpg", alt: "ri ROMANA interior" },
-      { image: "/img/projects/ri-ROMANA/3.jpg", alt: "ri ROMANA interior" },
-      { image: "/img/projects/ri-ROMANA/4.jpg", alt: "ri ROMANA interior" },
-      { image: "/img/projects/ri-ROMANA/5.jpg", alt: "ri ROMANA interior" },
-      { image: "/img/projects/ri-ROMANA/6.jpg", alt: "ri ROMANA interior" },
-      { image: "/img/projects/ri-ROMANA/7.jpg", alt: "ri ROMANA exterior" },
-      { image: "/img/projects/ri-ROMANA/8.jpg", alt: "ri ROMANA exterior" },
+      { image: "/img/projects/ri-ROMANA/1.jpg", alt: "ROMANA cover" },
+      { image: "/img/projects/ri-ROMANA/2.jpg", alt: "ROMANA interior" },
+      { image: "/img/projects/ri-ROMANA/3.jpg", alt: "ROMANA interior" },
+      { image: "/img/projects/ri-ROMANA/4.jpg", alt: "ROMANA interior" },
+      { image: "/img/projects/ri-ROMANA/5.jpg", alt: "ROMANA interior" },
+      { image: "/img/projects/ri-ROMANA/6.jpg", alt: "ROMANA interior" },
+      { image: "/img/projects/ri-ROMANA/7.jpg", alt: "ROMANA exterior" },
+      { image: "/img/projects/ri-ROMANA/8.jpg", alt: "ROMANA exterior" },
     ],
     resume: {
       title: "Reference & skúsenosti",
-      content: `<p>Projekt <strong>ri ROMANA</strong> reprezentuje koncept moderného mestského bývania, ktoré spája výhody rýchlej montážnej výstavby s inovatívnym dizajnom. Naše procesy vo výrobných halách prešli mnohoročným vývojom, aby sme zaistili najvyššiu možnú presnosť a efektivitu.</p>
+      content: `<p>Projekt <strong>ROMANA</strong> reprezentuje koncept moderného mestského bývania, ktoré spája výhody rýchlej montážnej výstavby s inovatívnym dizajnom. Naše procesy vo výrobných halách prešli mnohoročným vývojom, aby sme zaistili najvyššiu možnú presnosť a efektivitu.</p>
          <p>Vďaka tomuto prístupu môžeme garantovať vysokú kvalitu a trvácnosť drevodomu, kde sú všetky komponenty starostlivo preverené ešte pred prevozom na stavenisko. Umožňuje nám to dodať klientom spoľahlivé a dlhodobo udržateľné riešenia, ktoré odolávajú aj náročným podmienkam.</p>`,
       signature: {
         name: "Roman ILLÁŠ",

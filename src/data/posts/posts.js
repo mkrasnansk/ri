@@ -47,7 +47,7 @@ export const blogPosts = [
       "<p>Drevo je pre človeka univerzálne krásne. Je ľudsky najintímnejšie zo všetkých materiálov.<br>\n<code>Frank Lloyd Wright</code></p>\n" +
       "</blockquote>\n" +
       "<p>Táto nová kapitola v našom firemnom príbehu symbolizuje harmóniu medzi prírodou a modernými technológiami, presne tak ako DREVOstavby samy. Nechajte sa uniesť novým dizajnom a objavte všetky možnosti, ktoré s ním prichádzajú pre vaše budúce bývanie.</p>\n",
-    title: "Preskúmajte nový dizajn v ridomy",
+    title: "Preskúmajte nový dizajn.",
     date: "2025-01-02",
     image: "/img/covers/1920_1280_black.png",
     categories: ["Architektúra"],

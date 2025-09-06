@@ -20,7 +20,7 @@ async function Sidebar() {
 
         <ul className="mil-list mil-dark mil-up mil-mb-30">
           <li className="mil-text-sm">
-            <a href="mailto:ridomy.sk@gmail.com">ridomy.sk@gmail.com</a>
+            <a href="mailto:modernydom.com@gmail.com">modernydom.com@gmail.com</a>
           </li>
         </ul>
 
