@@ -1,21 +1,17 @@
-import { Geist, Geist_Mono } from "next/font/google";
 import "@/styles/scss/style.scss";
-import "./globals.css";
 import ScrollbarProgressModule from "./../components/layout/ScrollbarProgressModule";
-import Header from "./../components/layout/Header";
-import Footer from "./../components/layout/Footer";
+import "./globals.css";
 
 import "@/styles/css/plugins/bootstrap-grid.css";
-import "@/styles/css/plugins/swiper.min.css";
 import "@/styles/css/plugins/magnific-popup.css";
+import "@/styles/css/plugins/swiper.min.css";
 
-import { register } from "swiper/element/bundle";
 import AppData from "@/../data";
+import { register } from "swiper/element/bundle";
 // register Swiper custom elements
 register();
 
 import { Sora } from "next/font/google";
-import Head from "next/head";
 
 const sora = Sora({
   subsets: ["latin"],
@@ -40,9 +36,9 @@ const sora = Sora({
 
 export const metadata = {
   title: {
-    default: AppData.settings.siteName,
+    default: "MODERNYDOM.COM",
   },
-  description: AppData.settings.siteDescription,
+  description: "Stavba domu na kľúč, projekty domov, inšpirácie, rady a tipy.",
 };
 
 export default function RootLayout({ children }) {
