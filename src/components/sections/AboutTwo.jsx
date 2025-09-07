@@ -2,7 +2,8 @@ import Link from "next/link";
 
 const Data = {
   title: "projektový manažér",
-  subtitle: "špecialista pre návrh a výstavbu drevodomov",
+  subtitle:
+    "špecialista pre návrh a výstavbu drevo<span class='lowercase'>domov</span>",
   description:
     "'Dizajn nie je len o tom ako veci vyzerajú. Dizajn je o tom ako veci fungujú.' Steve Jobs",
   button: {
@@ -10,7 +11,7 @@ const Data = {
     label: "čítaj viac",
   },
   image: {
-    url: "/img/photo/1920_1280_light.png",
+    url: "/img/covers/1920_1280_light.png",
     alt: "image",
   },
   avatar: {

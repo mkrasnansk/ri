@@ -17,11 +17,9 @@ const populars = [
     author: "Peter Stanbridge",
     short:
       "Už od začiatku 21. storočia sa do popredia dostáva výstavba ekologických rodinných domov. Do kategórie ekologických stavieb patria hlavne DREVOstavby.",
-    introTitle:
-      '<span class="mil-accent">DREVO</span> stavba vs. murovaný dom',
+    introTitle: '<span class="mil-accent">DREVO</span> stavba vs. murovaný dom',
   },
 ];
-
 
 const Page = async ({ params }) => {
   return (
@@ -51,8 +49,7 @@ const Page = async ({ params }) => {
                       key={`categories-item-${key}`}
                       href={`/blog/category/${item.id}`}
                       dangerouslySetInnerHTML={{ __html: item.title }}
-                    >
-                    </Link>
+                    ></Link>
                   ))}
                 </div>
               </div>

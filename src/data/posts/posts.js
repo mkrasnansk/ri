@@ -41,7 +41,7 @@ export const blogPosts = [
       "<li>Moderná identita: Čisté línie a jemné detaily.</li>\n" +
       "<li>Udržateľný prístup: Náš web i dizajn majú odrážať filozofiu dlhodobej udržateľnosti a šetrnosti k životnému prostrediu.</li>\n" +
       "</ul>\n" +
-      '<p><img src="/img/logo/swglogo.svg" width="200" alt="photo"></p>\n' +
+      '<p><img src="/img/logo/orgsvg.svg" width="200" alt="photo"></p>\n' +
       "<p>Vďaka tomuto dizajnu veríme, že dokážeme ešte lepšie preniesť esenciu dreva a jeho výhod do každého projektu, ktorý realizujeme. Spolu s novým logom a prepracovaným webom tak ponúkame nielen inšpiráciu pre zdravé a estetické bývanie, ale aj profesionálny a transparentný prístup k stavbe vášho vysnívaného domova.</p>\n" +
       "<blockquote>\n" +
       "<p>Drevo je pre človeka univerzálne krásne. Je ľudsky najintímnejšie zo všetkých materiálov.<br>\n<code>Frank Lloyd Wright</code></p>\n" +

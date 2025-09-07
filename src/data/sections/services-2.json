@@ -1,21 +1,21 @@
 {
-    "title": "Čo robíme",
-    "description": "Pomáhame mladým rodinám získať ich vysnívané bývanie v moderných a zdravých drevodomoch, pričom zabezpečíme celý proces bez zbytočného stresu.",
-    "items": [
-        {
-            "title": "Drevodomy na kľúč",
-            "text": "Navrhneme a postavíme kvalitný montovaný drevodom – od úvodného návrhu až po odovzdanie kľúčov. Pri práci dbáme na efektivitu, ekologické hľadisko a precízne detaily, aby ste si mohli užívať svoj nový domov bez starostí.",
-            "link": "/sluzby/drevodomy-na-kluc"
-        },
-        {
-            "title": "Hľadanie pozemku",
-            "text": "Ešte nemáte pozemok? Pomôžeme vám ho nájsť. Vďaka spolupráci s overenými partnermi a znalosti trhu vám poradíme, ako vybrať najlepšie miesto pre váš budúci domov.",
-            "link": "/sluzby/hladanie-pozemku"
-        },
-        {
-            "title": "Pomoc s financovaním",
-            "text": "Zorientujeme vás v aktuálnych možnostiach financovania a odporučíme najvhodnejšie riešenia. Spolupracujeme s hypotekárnymi poradcami, ktorí dôverne poznajú podmienky dnešného trhu.",
-            "link": "/sluzby/financovanie"
-        }
-    ]
+  "title": "Čo robíme",
+  "description": "Pomáhame mladým rodinám získať ich vysnívané bývanie v moderných a zdravých DREVOdomoch, pričom zabezpečíme celý proces bez zbytočného stresu.",
+  "items": [
+    {
+      "title": "DREVOdomy na kľúč",
+      "text": "Navrhneme a postavíme kvalitný montovaný DREVOdom – od úvodného návrhu až po odovzdanie kľúčov. Pri práci dbáme na efektivitu, ekologické hľadisko a precízne detaily, aby ste si mohli užívať svoj nový domov bez starostí.",
+      "link": "/catalog"
+    },
+    {
+      "title": "Hľadanie pozemku",
+      "text": "Ešte nemáte pozemok? Pomôžeme vám ho nájsť. Vďaka spolupráci s overenými partnermi a znalosti trhu vám poradíme, ako vybrať najlepšie miesto pre váš budúci domov.",
+      "link": "/catalog/services/pozemok"
+    },
+    {
+      "title": "Pomoc s financovaním",
+      "text": "Zorientujeme vás v aktuálnych možnostiach financovania a odporučíme najvhodnejšie riešenia. Spolupracujeme s hypotekárnymi poradcami, ktorí dôverne poznajú podmienky dnešného trhu.",
+      "link": "/catalog/services/financing"
+    }
+  ]
 }

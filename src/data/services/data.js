@@ -720,7 +720,7 @@ export const services = [
         layout: 1,
         title: "Popis",
         content:
-          "<p>Naše drevodomy sú navrhované tak aby zabezpečili pohodlie a tepelný komfort v lete, keď je vonku viac ako +30°C a taktiež v zime keď je aj menej ako -10°C. STYLE 100 uspokojí potreby 3 aj 5 člennej rodiny. Štýlová strecha umocňuje moderné prevedenie domu nielen v exteriéri, ale aj v interiéri, kde pôsobivo prepája obývaciu izbu s kuchyňou v štýle „open space“. Spálňa, detská a poslednú izbu môžete využiť ako pracovňu, hosťovskú, alebo detskú izbu. Moderný rodinný dom, orientovaný na šírku.</p>",
+          "<p>Naše DREVOdomy sú navrhované tak aby zabezpečili pohodlie a tepelný komfort v lete, keď je vonku viac ako +30°C a taktiež v zime keď je aj menej ako -10°C. STYLE 100 uspokojí potreby 3 aj 5 člennej rodiny. Štýlová strecha umocňuje moderné prevedenie domu nielen v exteriéri, ale aj v interiéri, kde pôsobivo prepája obývaciu izbu s kuchyňou v štýle „open space“. Spálňa, detská a poslednú izbu môžete využiť ako pracovňu, hosťovskú, alebo detskú izbu. Moderný rodinný dom, orientovaný na šírku.</p>",
         divider: true,
       },
       {
