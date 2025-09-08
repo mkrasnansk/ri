@@ -110,7 +110,7 @@ export const projects = [
     resume: {
       title: "Reference & skúsenosti",
       content: `<p>Projekt <strong>MARINA</strong> reprezentuje koncept moderného mestského bývania, ktoré spája výhody rýchlej montážnej výstavby s inovatívnym dizajnom. Naše procesy vo výrobných halách prešli mnohoročným vývojom, aby sme zaistili najvyššiu možnú presnosť a efektivitu.</p>
-         <p>Vďaka tomuto prístupu môžeme garantovať vysokú kvalitu a trvácnosť drevodomu, kde sú všetky komponenty starostlivo preverené ešte pred prevozom na stavenisko. Umožňuje nám to dodať klientom spoľahlivé a dlhodobo udržateľné riešenia, ktoré odolávajú aj náročným podmienkam.</p>`,
+         <p>Vďaka tomuto prístupu môžeme garantovať vysokú kvalitu a trvácnosť DREVOdomu, kde sú všetky komponenty starostlivo preverené ešte pred prevozom na stavenisko. Umožňuje nám to dodať klientom spoľahlivé a dlhodobo udržateľné riešenia, ktoré odolávajú aj náročným podmienkam.</p>`,
       signature: {
         name: "Roman ILLÁŠ",
         role: "Projektový manažér",
@@ -296,7 +296,7 @@ export const projects = [
     resume: {
       title: "Reference & skúsenosti",
       content: `<p>Projekt <strong>ROMANA</strong> reprezentuje koncept moderného mestského bývania, ktoré spája výhody rýchlej montážnej výstavby s inovatívnym dizajnom. Naše procesy vo výrobných halách prešli mnohoročným vývojom, aby sme zaistili najvyššiu možnú presnosť a efektivitu.</p>
-         <p>Vďaka tomuto prístupu môžeme garantovať vysokú kvalitu a trvácnosť drevodomu, kde sú všetky komponenty starostlivo preverené ešte pred prevozom na stavenisko. Umožňuje nám to dodať klientom spoľahlivé a dlhodobo udržateľné riešenia, ktoré odolávajú aj náročným podmienkam.</p>`,
+         <p>Vďaka tomuto prístupu môžeme garantovať vysokú kvalitu a trvácnosť DREVOdomu, kde sú všetky komponenty starostlivo preverené ešte pred prevozom na stavenisko. Umožňuje nám to dodať klientom spoľahlivé a dlhodobo udržateľné riešenia, ktoré odolávajú aj náročným podmienkam.</p>`,
       signature: {
         name: "Roman ILLÁŠ",
         role: "Projektový manažér",

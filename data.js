@@ -28,7 +28,7 @@ const AppData = {
               <div>
                 {" "}
                 Zoznam <span className=" font-bold text-[14px]">DREVO</span>
-                domov
+               <span className="lowercase">domov</span>
               </div>
             ),
             link: "/catalog",
@@ -150,7 +150,7 @@ const AppData = {
   projects: {
     categories: [
       {
-        name: "drevodomy",
+        name: "DREVOdomy",
         slug: "homes",
       },
       {

@@ -14,11 +14,11 @@ const page = async ({ params }) => {
             <span>Zoznam</span>{" "}
             <span
               className="font-bold text-[14px]"
-              style={{ color: "#309B47" }}
+              style={{ color: "#bcff00" }}
             >
               DREVO
             </span>
-            <span>domov</span>
+            <span className="lowercase">domov</span>
           </div>
         }
         bgImage={"/img/other/bg.png"}

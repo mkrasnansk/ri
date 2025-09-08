@@ -17,7 +17,7 @@ const NotFound = () => {
         {/* 404 */}
         <section className="mil-banner mil-relative">
           <img
-            src="/img/photo/1920_1280_light.png"
+            src="/img/covers/1920_1280_light.png"
             className="mil-bg-img mil-scale"
             data-value-1=".4"
             data-value-2="1.4"

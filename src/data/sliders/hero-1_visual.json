@@ -1,6 +1,6 @@
 {
-  "title": "Objavte čaro <br><span class=\"mil-accent\">drevo</span><span class=\"text-[18px] md:text-[30px]\">domu</span>",
-  "subtitle": "Pasívne montované drevodomy",
+  "title": "Objavte čaro <br><span class=\"mil-accent\">drevo</span><span class=\"text-[18px] md:text-[30px] lowercase\">domu</span>",
+  "subtitle": "Pasívne montované DREVOdomy",
   "button": {
     "link": "/projects",
     "label": "Pozriet projekt"
