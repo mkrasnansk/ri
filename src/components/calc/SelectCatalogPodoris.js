@@ -10,7 +10,7 @@ export const SelectCatalogPodoris = () => {
   const dispatch = useDispatch();
 
   const handleOpen = (idx) => {
-    dispatch(setActivePlan(idx)); // ← v slice si pridaj túto action
+    dispatch(setActivePlan(defaultPlans[idx])); // ← v slice si pridaj túto action
     // setPage(2);
   };
 
@@ -39,7 +39,7 @@ export const SelectCatalogPodoris = () => {
         <div key={idx} className="flex flex-col justify-end items-center">
           <button
             onClick={() => handleOpen(idx)}
-            className="text-gray-300 transition  hover:text-[#6e7c46]"
+            className="text-gray-300 transition  hover:text-[#6e7c46] cursor-pointer"
           >
             <PlanPreview
               plan={{

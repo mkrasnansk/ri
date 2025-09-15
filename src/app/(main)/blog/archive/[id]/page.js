@@ -7,9 +7,7 @@ import { generateArchive } from "@/libs/utils";
 const Page = async ({ params }) => {
   const { id } = await params;
 
-  console.log(blogPosts);
   const archive = generateArchive(blogPosts).find((e) => e.id === id);
-  console.log(archive);
 
   const filteredPosts = blogPosts.filter((e) => e.date === archive.date);
 

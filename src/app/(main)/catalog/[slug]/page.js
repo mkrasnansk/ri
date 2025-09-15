@@ -1,9 +1,8 @@
 import PageBanner from "@/components/PageBanner";
-import { HomeDetail } from "@/components/sections/HomeDetail";
 import { ScrollWraper } from "@/components/sections/ScrollWraper";
 import FullImageSlider from "@/components/sliders/FullImage";
 import { services } from "@/data/services/data";
-import React, { Suspense } from "react";
+import React from "react";
 const Page = async ({ params }) => {
   const { slug } = await params;
   const data = services.find((item) => item.id === slug);
@@ -14,6 +13,8 @@ const Page = async ({ params }) => {
         pageTitle={data.title}
         breadTitle={data.title}
         bgImage={"/img/other/bg.png"}
+        images={data.gallery}
+        position="bottom"
       />
 
       {/* service */}

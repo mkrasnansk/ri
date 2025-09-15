@@ -306,9 +306,10 @@ const page = ({ params }) => {
 
           <div className="mil-center">
             <p className="mil-text-lg mil-up mil-mb-90">
-              Je dávno overeným faktom, že čitateľa rozptýli
-              <br />
-              čitateľný obsah.
+              Za každým úspešným projektom stoja ľudia. Náš tím tvoria
+              odborníci, ktorí spájajú skúsenosti, kreativitu a nadšenie pre
+              drevostavby. Spoločne prinášame riešenia, ktoré premenia vaše
+              predstavy na realitu.
             </p>
           </div>
 

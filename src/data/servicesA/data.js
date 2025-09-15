@@ -50,7 +50,7 @@ export const servicesA = [
           title: "Benefits",
           content: [
             {
-              value: 10,
+              value: 15,
               afterValue: "+",
               label: "Rokov <br>skúseností",
             },

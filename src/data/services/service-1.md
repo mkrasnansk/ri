@@ -46,7 +46,7 @@ sidebar:
     - layout: values
       title: Benefits
       content:
-        - value: 10
+        - value: 15
           afterValue: +
           label: Years <br>Experience
         
@@ -54,7 +54,7 @@ sidebar:
           afterValue: +
           label: Billion <br>Invested
 
-        - value: 10
+        - value: 15
           afterValue: +
           label: Years <br>Experience
         

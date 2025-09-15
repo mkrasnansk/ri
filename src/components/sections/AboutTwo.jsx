@@ -21,7 +21,7 @@ const Data = {
   },
   items: [
     {
-      value: "10",
+      value: "15",
       valueAfter: "+",
       label: "Rokov <br/>skúseností",
     },

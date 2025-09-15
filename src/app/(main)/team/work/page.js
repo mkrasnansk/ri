@@ -15,9 +15,9 @@ const data = {
         "Hľadáme skúsené murárske partie na dlhodobú spoluprácu pri realizácii základových dosiek, priečok a nosných konštrukcií.",
     },
     {
-      title: "Montáž drevo<span class='lowercase'>domov</span> a prefabrikovaných prvkov",
+      title: "Montáž drevodomov a prefabrikovaných prvkov",
       description:
-        "Ponúkame spoluprácu pre montážne firmy pri realizácii nízkoenergetických drevo<span class='lowercase'>domov</span> z našich prefabrikovaných panelov.",
+        "Ponúkame spoluprácu pre montážne firmy pri realizácii nízkoenergetických DREVOdomov z našich prefabrikovaných panelov.",
     },
     {
       title: "Spolupráca pre elektrikárov a inštalatérov",

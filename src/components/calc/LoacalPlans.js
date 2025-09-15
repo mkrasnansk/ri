@@ -55,14 +55,23 @@ export const LoacalPlans = ({ setPage }) => {
   const router = useRouter();
 
   const handleOpen = (idx) => {
-    dispatch(setActivePlan(idx)); // ← v slice si pridaj túto action
+
+    dispatch(
+      setActivePlan({
+        id: plans[idx].createdAt,
+        name: plans[idx].createdAt,
+        height_m: plans[idx].rows,
+        width_m: plans[idx].cols,
+        cell_size: plans[idx].cellSize,
+        created_at: new Date(plans[idx].createdAt),
+        walls: plans[idx].walls,
+      })
+    ); // ← v slice si pridaj túto action
     setPage(2);
   };
 
   const savePlanDefault = (idx) => {
     const plan = plans.find((e, i) => i == idx);
-
-    console.log(plan);
 
     saveNewPlan(plan);
   };
@@ -73,8 +82,6 @@ export const LoacalPlans = ({ setPage }) => {
   };
 
   const handleEdit = (idx) => {
-    console.log(idx);
-
     dispatch(
       handleTemplateModal(() => (
         <div className="w-full md:w-[888px] p-4 ">
@@ -100,7 +107,7 @@ export const LoacalPlans = ({ setPage }) => {
         <div key={idx} className="flex flex-col justify-end items-center">
           <button
             onClick={() => handleOpen(idx)}
-            className="text-gray-300 transition  hover:text-[#6e7c46]"
+            className="text-gray-300 transition  hover:text-[#6e7c46] cursor-pointer"
           >
             <PlanPreview plan={plan} />
             <div className="mt-2 text-sm   ">

@@ -10,7 +10,8 @@ const Page = async ({ params }) => {
       <PageBanner
         pageTitle={"Projekty"}
         breadTitle={"Galéria projektov"}
-        bgImage={"/img/other/bg.png"}
+        bgImage={"/img/galery/roof1/3.jpg"}
+        position="bottom"
       />
       <ScrollWraper>
         <section>

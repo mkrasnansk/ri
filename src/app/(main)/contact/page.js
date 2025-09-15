@@ -20,10 +20,12 @@ const Page = async ({ params }) => {
               <div className="mil-mb-90">
                 <h2 className="mil-upper mil-up mil-mb-30">Informácie</h2>
                 <p className="mil-up mil-mb-40">
-                  Je dávno overeným faktom, že čitateľa pri pohľade na jej
-                  rozloženie rozptyľuje čitateľný obsah stránky. Zmyslom
-                  používania Lorem Ipsum je, že má viac-menej normálne
-                  rozloženie písmen.
+                  Tu nájdete všetko, čo potrebujete vedieť o našej spoločnosti –
+                  adresu, telefónne číslo a pracovné hodiny. Pre rýchly kontakt
+                  môžete využiť náš jednoduchý formulár. Ak máte záujem o
+                  spoluprácu alebo chcete prebrať váš projekt, stačí kliknúť a
+                  náš tím sa vám obratom ozve. Sme tu, aby sme vám poskytli
+                  profesionálne, transparentné a pohodlné riešenia.
                 </p>
               </div>
             </div>
@@ -45,8 +47,8 @@ const Page = async ({ params }) => {
                   <h6 className="mil-upper mil-up mil-mb-30">Ústredie</h6>
                   <ul className="mil-list mil-dark mil-up mil-mb-30">
                     <li>Slovensko</li>
-                    <li>Nitra - Staré Mesto</li>
-                    <li>949 01, Kasárenská 1646/2</li>
+                    <li>Nitra</li>
+                    <li>949 01, Kasárenská 25/2, Chrenová</li>
                   </ul>
                   <h6 className="mil-upper mil-up mil-mb-30">Telefón</h6>
                   <ul className="mil-list mil-dark mil-up mil-mb-30">
@@ -82,7 +84,7 @@ const Page = async ({ params }) => {
       <div className="mil-map-frame mil-up">
         <div className="mil-map">
           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3513.345074640015!2d18.10148227699579!3d48.31928133849306!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x476b3ec4ccc5974f%3A0x21eeb69f54d65b5b!2zMiwgS2Fzw6FyZW5za8OhIDE2NDYvOCwgQ2hyZW5vdsOhLCA5NDkgMDEgTml0cmEsIFNsb3ZlbnNrbw!5e1!3m2!1ssk!2sus!4v1745048948371!5m2!1ssk!2sus"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3506.3206240224695!2d18.10345337530289!3d48.31838095659037!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x476b3edb355cd3a1%3A0xe6784ef23ab07648!2zS2Fzw6FyZW5za8OhIDI1LCBDaHJlbm92w6EsIDk0OSAwMSBOaXRyYQ!5e1!3m2!1ssk!2ssk!4v1757927837568!5m2!1ssk!2ssk"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />

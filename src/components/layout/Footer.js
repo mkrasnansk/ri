@@ -53,8 +53,8 @@ const Footer = () => {
                 </span>
                 <p className="mil-text-sm mil-up mil-light-soft mil-mb-30">
                   ri house, s.r.o. <br />
-                  Kasárenská 1646/2 <br />
-                  949 01 Nitra - Staré Mesto <br />
+                  Kasárenská 25/2, Chrenová<br />
+                  949 01 - Nitra <br />
                   <a href="tel:+421901721501"> 0901 721 501</a> <br />
                   <a href="mailto:modernydom.com@gmail.com">
                     modernydom.com@gmail.com

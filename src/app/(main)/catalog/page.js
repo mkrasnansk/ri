@@ -21,7 +21,7 @@ const page = async ({ params }) => {
             <span className="lowercase">domov</span>
           </div>
         }
-        bgImage={"/img/other/bg.png"}
+        bgImage={"/img/galery/services/finance.jpg"}
       />
       <ScrollWraper>
         <section>
@@ -34,7 +34,7 @@ const page = async ({ params }) => {
                   <span className="mil-suptitle mil-upper mil-up mil-mb-30">
                     Moderná a precízna výstavba
                   </span>
-                  <p className="mil-text-lg mil-up">
+                  <p className="mil-text-sm mil-up">
                     Naša stavebná firma sa zameriava na moderné projekty, pri
                     ktorých staviame na poctivé remeslo, kvalitné materiály a
                     dôslednú kontrolu každého detailu. Presnosť spracovania,
@@ -62,7 +62,9 @@ const page = async ({ params }) => {
                 <span className="mil-accent  drop-shadow-[0_0.2px_0.2px_#333]">
                   drevo
                 </span>
-                <span className="text-[18px] md:text-[30px]">domy</span>
+                <span className="text-[18px] md:text-[30px] lowercase">
+                  domy
+                </span>
               </h2>
             </div>
 

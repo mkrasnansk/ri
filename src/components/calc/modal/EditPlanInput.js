@@ -13,7 +13,6 @@ export const EditPlanInput = ({ idx }) => {
     plan?.name ?? `Plan #${idx + 1} – ${plan.cols}×${plan.rows} m`
   ); //  Plan #{idx + 1} – {plan.cols}×{plan.rows} m
 
-  console.log(name.current);
 
   const handleUpdateName = () => {
     dispatch(

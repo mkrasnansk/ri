@@ -157,7 +157,7 @@ export const sendingTemplate = async (body) => {
 
                         /* ——— Decorative divider ——— */
                         .divider {
-                background: url('https://i.imgur.com/8fNhoOw.png') center/contain repeat-x; /* placeholder decorative shapes */
+                background: url('https://res.cloudinary.com/dwfhkf8p9/image/upload/v1757927161/yeh2athdjq3e4sugivbb.png') center/contain repeat-x; /* placeholder decorative shapes */
                 width: 100%; height: 48px;
                         }
 
@@ -222,7 +222,7 @@ export const sendingTemplate = async (body) => {
                                         </head>
                                       <body style="Margin:0;padding:0;background-color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#242424;">
                     				  <section class="hero">
-                        <img src="https://res.cloudinary.com/dwfhkf8p9/image/upload/v1746091309/h1wfes1vjnf9jdubarw1.png" alt="People working together" />
+                        <img src="https://res.cloudinary.com/dwfhkf8p9/image/upload/v1757927161/yeh2athdjq3e4sugivbb.png" alt="People working together" />
                       </section>
 
           					    			${body.template}
@@ -231,7 +231,6 @@ export const sendingTemplate = async (body) => {
                           </html>`,
     });
 
-    console.log("mail", mail);
     if (mail?.accepted) {
       return { success: true, status: 200 };
     }

@@ -92,7 +92,7 @@ banner
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: $dt-80;
+    background-color: $dt-70;
 }
 
 .mil-banner {
@@ -384,7 +384,7 @@ illustrations
     & img {
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: contain;
         object-position: center;
     }
 }

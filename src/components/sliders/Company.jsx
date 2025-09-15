@@ -44,7 +44,7 @@ const CompanySlider = () => {
                         >
                                 {Data.items.map((item, key) => (
                                 <SwiperSlide className="swiper-slide" key={`illustration-slider-item-${key}`}>
-                                    <div className="mil-illustration" data-swiper-parallax-x="50" data-swiper-parallax-scale="1.3">
+                                    <div className="mil-illustration bg-white" data-swiper-parallax-x="50" data-swiper-parallax-scale="1.3">
                                         <div className="mil-image-frame">
                                             <img src={item.image} alt={item.alt} />
                                         </div>

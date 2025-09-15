@@ -8,7 +8,6 @@ export async function POST(request) {
 	}
 
 	try {
-		console.log('emial sending');
 		
 		const res = await sendingTemplate(body);
 		return Response.json(res);

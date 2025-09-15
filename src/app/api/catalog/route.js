@@ -55,7 +55,7 @@ const services = [
           title: "Benefits",
           content: [
             {
-              value: 10,
+              value: 15,
               afterValue: "+",
               label: "Years <br>Experience",
             },
@@ -65,7 +65,7 @@ const services = [
               label: "Billion <br>Invested",
             },
             {
-              value: 10,
+              value: 15,
               afterValue: "+",
               label: "Years <br>Experience",
             },
@@ -227,7 +227,7 @@ const services = [
           title: "Benefits",
           content: [
             {
-              value: 10,
+              value: 15,
               afterValue: "+",
               label: "Years <br>Experience",
             },
@@ -237,7 +237,7 @@ const services = [
               label: "Billion <br>Invested",
             },
             {
-              value: 10,
+              value: 15,
               afterValue: "+",
               label: "Years <br>Experience",
             },
@@ -399,7 +399,7 @@ const services = [
           title: "Benefits",
           content: [
             {
-              value: 10,
+              value: 15,
               afterValue: "+",
               label: "Years <br>Experience",
             },
@@ -409,7 +409,7 @@ const services = [
               label: "Billion <br>Invested",
             },
             {
-              value: 10,
+              value: 15,
               afterValue: "+",
               label: "Years <br>Experience",
             },
@@ -571,7 +571,7 @@ const services = [
           title: "Benefits",
           content: [
             {
-              value: 10,
+              value: 15,
               afterValue: "+",
               label: "Years <br>Experience",
             },
@@ -581,7 +581,7 @@ const services = [
               label: "Billion <br>Invested",
             },
             {
-              value: 10,
+              value: 15,
               afterValue: "+",
               label: "Years <br>Experience",
             },
@@ -743,7 +743,7 @@ const services = [
           title: "Benefits",
           content: [
             {
-              value: 10,
+              value: 15,
               afterValue: "+",
               label: "Years <br>Experience",
             },
@@ -753,7 +753,7 @@ const services = [
               label: "Billion <br>Invested",
             },
             {
-              value: 10,
+              value: 15,
               afterValue: "+",
               label: "Years <br>Experience",
             },
@@ -915,7 +915,7 @@ const services = [
           title: "Benefits",
           content: [
             {
-              value: 10,
+              value: 15,
               afterValue: "+",
               label: "Years <br>Experience",
             },
@@ -925,7 +925,7 @@ const services = [
               label: "Billion <br>Invested",
             },
             {
-              value: 10,
+              value: 15,
               afterValue: "+",
               label: "Years <br>Experience",
             },

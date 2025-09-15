@@ -37,10 +37,10 @@ const AppData = {
             label: "Rozšírenia výstavby",
             link: "/catalog/accessories",
           },
-          {
-            label: "Služby",
-            link: "/catalog/services",
-          },
+          // {
+          //   label: "Služby",
+          //   link: "/catalog/services",
+          // },
         ],
       },
       {
@@ -88,10 +88,10 @@ const AppData = {
             label: "Tím",
             link: "/team",
           },
-          {
-            label: "Služby",
-            link: "/catalog/services",
-          },
+          // {
+          //   label: "Služby",
+          //   link: "/catalog/services",
+          // },
           {
             label: "Často kladené otázky",
             link: "/faq",

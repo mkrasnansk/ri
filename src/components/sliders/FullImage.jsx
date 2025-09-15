@@ -23,12 +23,12 @@ const FullImageSlider = ({ items }) => {
               key={`full-image-slider-item-${key}`}
             >
               <div
-                className="mil-illustration mil-fw-item"
+                className="mil-illustration mil-fw-item "
                 data-swiper-parallax-x="50"
                 data-swiper-parallax-scale="1.3"
               >
-                <div className="mil-image-frame">
-                  <img src={item.image} alt={item.alt} />
+                <div className="mil-image-frame bg-amber-50">
+                  <img src={item.image} alt={item.alt} className="" />
                 </div>
               </div>
             </SwiperSlide>
