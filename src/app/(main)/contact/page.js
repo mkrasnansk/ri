@@ -20,10 +20,12 @@ const Page = async ({ params }) => {
               <div className="mil-mb-90">
                 <h2 className="mil-upper mil-up mil-mb-30">Informácie</h2>
                 <p className="mil-up mil-mb-40">
-                  Je dávno overeným faktom, že čitateľa pri pohľade na jej
-                  rozloženie rozptyľuje čitateľný obsah stránky. Zmyslom
-                  používania Lorem Ipsum je, že má viac-menej normálne
-                  rozloženie písmen.
+                  Tu nájdete všetko, čo potrebujete vedieť o našej spoločnosti –
+                  adresu, telefónne číslo a pracovné hodiny. Pre rýchly kontakt
+                  môžete využiť náš jednoduchý formulár. Ak máte záujem o
+                  spoluprácu alebo chcete prebrať váš projekt, stačí kliknúť a
+                  náš tím sa vám obratom ozve. Sme tu, aby sme vám poskytli
+                  profesionálne, transparentné a pohodlné riešenia.
                 </p>
               </div>
             </div>

@@ -144,12 +144,14 @@ const ContactForm = ({ subtitleOffset }) => {
               <div className="mil-input-frame mil-dark-input mil-up mil-mb-30">
                 <label className="mil-upper">
                   <span>Email</span>
+                  <span className="mil-required">*</span>
                 </label>
                 <input
                   type="email"
                   placeholder="Tu napíšte svoj email"
                   name="email"
                   ref={email}
+                  required="required"
                 />
               </div>
             </div>
