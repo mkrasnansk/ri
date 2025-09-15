@@ -165,6 +165,10 @@ h6,
     font-size: $text - 1px;
 }
 
+.mil-text-md {
+    font-size: $text;
+    line-height: 200%;
+}
 .mil-text-lg {
     font-size: $text + 2px;
     line-height: 220%;

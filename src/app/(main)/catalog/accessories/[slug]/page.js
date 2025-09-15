@@ -13,6 +13,8 @@ const Page = async ({ params }) => {
         pageTitle={data.title}
         breadTitle={data.title}
         bgImage={"/img/other/bg.png"}
+        images={data.gallery}
+        position="bottom"
       />
 
       {/* service */}

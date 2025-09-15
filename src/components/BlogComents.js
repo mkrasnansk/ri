@@ -18,7 +18,7 @@ export const BlogComents = ({ blog, com }) => {
         <div className="row">
           <div className="col-lg-7">
             <h3 className="mil-upper mil-mb-60">
-              Komenty - <span className="mil-marker ">{blog.title}</span>
+              Komentáre - <span className="mil-marker ">{blog.title}</span>
             </h3>
             {!comments.length && (
               <div className="mil-comment">Buďte prvý, kto pridá komentár! </div>

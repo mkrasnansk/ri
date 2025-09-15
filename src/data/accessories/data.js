@@ -383,6 +383,10 @@ export const accessories = [
         image: "/img/galery/fence/1.jpg",
         alt: "image",
       },
+      {
+        image: "/img/galery/fence/2.jpeg",
+        alt: "image",
+      },
     ],
     description2: [
       {
