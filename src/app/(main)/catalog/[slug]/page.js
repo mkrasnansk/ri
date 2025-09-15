@@ -7,7 +7,6 @@ const Page = async ({ params }) => {
   const { slug } = await params;
   const data = services.find((item) => item.id === slug);
 
-  console.log(data.gallery);
   return (
     <>
       <PageBanner

@@ -10,7 +10,6 @@ const Page = async ({ params }) => {
   const { id } = await params;
 
   const authorData = authors.find((e) => e.id === id);
-  console.log(blogPosts);
 
   const sortPosts = blogPosts.sort(
     (a, b) => new Date(b.date) - new Date(a.date)

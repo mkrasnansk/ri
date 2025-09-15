@@ -14,6 +14,7 @@ import { jsPDF } from "jspdf";
 import { cn } from "@/libs/utils";
 import { addLocalPlan } from "@/store/features/plans/localPlansSlice";
 import { useDispatch, useSelector } from "react-redux";
+import { useMediaQuery } from "react-responsive";
 
 /**
  * Floor‑plan editor – perimeter walls predrawn, 90° interior walls, labels, soft‑snap,
@@ -21,6 +22,10 @@ import { useDispatch, useSelector } from "react-redux";
  */
 export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
   const local = useSelector((state) => state.localPlans);
+
+  const isDesktopOrLaptop = useMediaQuery({
+    query: "(min-width: 1224px)",
+  });
 
   const [rows, setRows] = useState(
     !!local.activeIndex || local.activeIndex === 0
@@ -47,7 +52,6 @@ export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
 
   /* ---------- default perimeter ---------- */
   const perimeter = useMemo(() => {
-
     if (!!local.activeIndex || local.activeIndex === 0) {
       return local.plans[local.activeIndex].walls;
     }
@@ -100,8 +104,6 @@ export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
     if (!local.activeIndex && local.activeIndex !== 0) {
       return;
     }
-    console.log("eff");
-    console.log(local.activeIndex);
     setCursor(0);
     setRows(local.plans[local.activeIndex].rows);
     setCols(local.plans[local.activeIndex].cols);
@@ -353,10 +355,22 @@ export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
         })();
 
   /* ---------- render ---------- */
+
+  if (!isDesktopOrLaptop) {
+    return (
+      <div className="flex justify-center">
+        <div className="text-lg/loose  mil-up w-5/6  sm:w-1/3">
+          Ospravedlňujeme sa, editor je dostupný iba na väčších obrazovkách, aby
+          sme vám vedeli poskytnúť čo najlepšie používateľské prostredie.
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="flex flex-col md:flex-row gap-8">
+    <div className="flex flex-col xl:flex-row gap-8 justify-center">
       {/* Canvas */}
-      <div className="  overflow-auto">
+      <div className="">
         <div
           ref={ref}
           onClick={handleClick}
@@ -367,7 +381,7 @@ export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
             height: H,
             position: "relative",
             backgroundImage: `repeating-linear-gradient(to right,#d1d5db 0 1px,transparent 1px ${cellSize}px),repeating-linear-gradient(to bottom,#d1d5db 0 1px,transparent 1px ${cellSize}px)`,
-            cursor: erase ? "not-allowed" : "crosshair",
+            cursor: erase ? "not-allowed" : start ? "move" : "crosshair",
           }}
         >
           <svg
@@ -418,94 +432,98 @@ export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
       </div>
 
       {/* Panel */}
-      <div className="flex flex-col min-w-[220px] gap-4 ">
-        {/* Toolbar */}
-        <div className="flex flex-col gap-2  flex-wrap">
-          <div className="w-full flex gap-2">
+      <div className="xl:w-1/5 flex justify-center">
+        <div className="flex xl:flex-col  w-2/3 gap-4 ">
+          {/* Toolbar */}
+          <div className="flex flex-col gap-2  flex-wrap">
+            <div className="w-full flex gap-2">
+              <button
+                type="button"
+                onClick={undo}
+                disabled={cursor === 0}
+                className={cn(
+                  btn,
+                  "mil-mini-button w-1/2",
+                  cursor === 0 && "opacity-40 cursor-default"
+                )}
+              >
+                {" "}
+                <ArrowUturnLeftIcon className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={redo}
+                disabled={cursor === history.length - 1}
+                className={cn(
+                  btn,
+                  "mil-mini-button w-1/2",
+                  cursor === history.length - 1 && "opacity-40 cursor-default"
+                )}
+              >
+                {" "}
+                <ArrowUturnRightIcon className="h-4 w-4" />
+              </button>
+            </div>
             <button
               type="button"
-              onClick={undo}
-              disabled={cursor === 0}
-              className={cn(
-                btn,
-                "mil-mini-button w-1/2",
-                cursor === 0 && "opacity-40 cursor-default"
-              )}
+              onClick={reset}
+              className={cn(btn, "mil-mini-button text-gray-800")}
             >
               {" "}
-              <ArrowUturnLeftIcon className="h-4 w-4" />
+              <TrashIcon className="h-4 w-4" /> Reset
             </button>
-            <button
-              type="button"
-              onClick={redo}
-              disabled={cursor === history.length - 1}
-              className={cn(
-                btn,
-                "mil-mini-button w-1/2",
-                cursor === history.length - 1 && "opacity-40 cursor-default"
-              )}
-            >
-              {" "}
-              <ArrowUturnRightIcon className="h-4 w-4" />
-            </button>
-          </div>
-          <button
-            type="button"
-            onClick={reset}
-            className={cn(btn, "mil-mini-button text-gray-800")}
-          >
-            {" "}
-            <TrashIcon className="h-4 w-4" /> Reset
-          </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              setErase(!erase);
-              setStart(null);
-            }}
-            className={cn(
-              btn,
-              "mil-mini-button",
-              erase
-                ? "bg-gray-800 text-[#df0000]"
-                : "border border-gray-400 text-[#bdbdbd]"
-            )}
-          >
-            {" "}
-            <XMarkIcon className="h-4 w-4" /> Mazanie
-          </button>
-          <button
-            type="button"
-            onClick={exportPDF}
-            className={cn(btn, "mil-mini-button text-gray-800")}
-          >
-            {" "}
-            <ArrowDownTrayIcon className="h-4 w-4" /> Export PDF
-          </button>
-          <button
-            type="button"
-            onClick={saveToRedux}
-            className={cn(btn, "mil-mini-button text-gray-800")}
-          >
-            <CloudArrowUpIcon className="h-4 w-4" /> Uložiť plán
-          </button>
-        </div>
-        <div>
-          <span className="ml-auto font-semibold text-sm text-neutral-700">
-            Steny: {walls.length} | Spolu: {totalLen.toFixed(2)} m
-          </span>
-        </div>
-        {/* List */}
-        {walls.length > 0 && (
-          <div className="text-sm text-gray-700 space-y-1 max-h-80  flex flex-col gap-1">
-            {walls.map((w, i) => (
-              <div key={w.id} className="px-2 py-1 bg-neutral-200 rounded">
-                #{i + 1}: {w.len.toFixed(2)} m
-              </div>
-            ))}
+            <button
+              type="button"
+              onClick={() => {
+                setErase(!erase);
+                setStart(null);
+              }}
+              className={cn(
+                btn,
+                "mil-mini-button",
+                erase
+                  ? "bg-gray-800 text-[#df0000]"
+                  : "border border-gray-400 text-[#bdbdbd]"
+              )}
+            >
+              {" "}
+              <XMarkIcon className="h-4 w-4" /> Mazanie
+            </button>
+            <button
+              type="button"
+              onClick={exportPDF}
+              className={cn(btn, "mil-mini-button text-gray-800")}
+            >
+              {" "}
+              <ArrowDownTrayIcon className="h-4 w-4" /> Export PDF
+            </button>
+            <button
+              type="button"
+              onClick={saveToRedux}
+              className={cn(btn, "mil-mini-button text-gray-800")}
+            >
+              <CloudArrowUpIcon className="h-4 w-4" /> Uložiť plán
+            </button>
           </div>
-        )}
+          <div className="flex flex-col gap-1">
+            <div>
+              <span className="ml-auto font-semibold text-sm text-neutral-700">
+                Steny: {walls.length} | Spolu: {totalLen.toFixed(2)} m
+              </span>
+            </div>
+            {/* List */}
+            {walls.length > 0 && (
+              <div className="text-sm text-gray-700 space-y-1   flex flex-wrap xl:flex-col gap-1 max-h-[300px] overflow-y-auto">
+                {walls.map((w, i) => (
+                  <div key={w.id} className="px-2 py-1 bg-neutral-200 rounded">
+                    #{i + 1}: {w.len.toFixed(2)} m
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );

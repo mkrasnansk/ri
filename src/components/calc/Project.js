@@ -41,15 +41,15 @@ export const Project = () => {
         <div
           className={cn(
             "flex justify-center ",
-            page === 1 ? "w-full xl:w-1/2" : ""
+            page === 1 ? "w-full " : ""
           )}
         >
-          <div className="w-2/5">
+          <div className="w-1/2">
             <div className="mil-center mil-mb-120">
               <span className="mil-suptitle mil-upper mil-up mil-mb-30">
                 Vyskladajte si svoj dom
               </span>
-              <p className="mil-text-lg mil-up ">
+              <p className="text-sm/loose xl:text-lg/loose  mil-up ">
                 Pomocou našej aplikácie si môžete vyskladať svoj dom presne
                 podľa vašich predstáv. Vyberte si z našich projektov, alebo si
                 navrhnite svoj vlastný. Naša aplikácia vám umožní prispôsobiť si
@@ -63,11 +63,11 @@ export const Project = () => {
 
       <div
         className={cn(
-          "flex flex-col items-center text-center",
-          page === 1 ? "w-1/2 items-start " : "w-full justify-center "
+          "flex flex-col items-center text-center w-full",
+          page === 1 ? " xl:items-start" : " justify-center "
         )}
       >
-        <div>
+        <div className="mil-mb-40 w-full ">
           {page === 1 && (
             <SelectMetrics
               cols={cols}
@@ -77,14 +77,14 @@ export const Project = () => {
             />
           )}
           {/* <div>{page === 2 && <CanvasVykres cols={cols} rows={rows} />}</div> */}
-          <div className="">
+          <div className="overflow-auto ">
             {page === 2 && <FloorPlanEditor c={cols} r={rows} cs={cellSize} />}
           </div>
         </div>
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col pt-6 gap-6">
           <LoacalPlans setPage={setPage} />
 
-          <div className="flex justify-center gap-1">
+          <div className="flex  gap-1">
             {page > 1 && (
               <button
                 type="button"

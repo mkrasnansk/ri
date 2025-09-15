@@ -62,8 +62,6 @@ export const LoacalPlans = ({ setPage }) => {
   const savePlanDefault = (idx) => {
     const plan = plans.find((e, i) => i == idx);
 
-    console.log(plan);
-
     saveNewPlan(plan);
   };
 
@@ -73,7 +71,6 @@ export const LoacalPlans = ({ setPage }) => {
   };
 
   const handleEdit = (idx) => {
-    console.log(idx);
 
     dispatch(
       handleTemplateModal(() => (

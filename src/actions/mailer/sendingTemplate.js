@@ -231,7 +231,6 @@ export const sendingTemplate = async (body) => {
                           </html>`,
     });
 
-    console.log("mail", mail);
     if (mail?.accepted) {
       return { success: true, status: 200 };
     }

@@ -11,7 +11,6 @@ export const SelectMetrics = ({ cols, setCols, rows, setRows }) => {
   }, []);
 
   const checkValid = (e, type) => {
-    console.log(e);
 
     const value = parseInt(e.target.value, 10);
     // if (value > 3 && value <= 25) {
@@ -29,7 +28,7 @@ export const SelectMetrics = ({ cols, setCols, rows, setRows }) => {
     }
   };
   return (
-    <div className="mil-up">
+    <div className="mil-up flex flex-col items-center xl:items-start">
       <div className="mil-center ">
         <span className="mil-suptitle mil-upper mil-up mil-mb-30">
           Rozmery domu
