@@ -55,7 +55,6 @@ export const LoacalPlans = ({ setPage }) => {
   const router = useRouter();
 
   const handleOpen = (idx) => {
-    console.log(plans[idx], "plans[idx]");
 
     dispatch(
       setActivePlan({

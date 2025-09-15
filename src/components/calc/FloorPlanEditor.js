@@ -23,7 +23,6 @@ import { useMediaQuery } from "react-responsive";
 export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
   const local = useSelector((state) => state.localPlans);
   const active = useSelector((state) => state.localPlans.active);
-  console.log(local, "local");
 
   const isDesktopOrLaptop = useMediaQuery({
     query: "(min-width: 1224px)",

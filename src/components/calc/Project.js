@@ -25,7 +25,6 @@ export const Project = () => {
   );
 
   const activePlan = useSelector((state) => state.localPlans.active);
-  console.log(activePlan);
 
   /* pri zmene šírky okna prepočítať */
   useEffect(() => {
