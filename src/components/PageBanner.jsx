@@ -7,8 +7,16 @@ import { useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import { ScrollAnimation } from "./common/ScrollAnimation";
 import { ScrollWraper } from "./sections/ScrollWraper";
+import { SliderPropsModules } from "./common/SliderPropsModules";
+import { Swiper, SwiperSlide } from "swiper/react";
 
-const PageBanner = ({ pageTitle, breadTitle, bgImage }) => {
+const PageBanner = ({
+  pageTitle,
+  breadTitle,
+  bgImage,
+  images = null,
+  position = "left top",
+}) => {
   const asPath = usePathname();
 
   let clearBreadTitle;
@@ -34,18 +42,41 @@ const PageBanner = ({ pageTitle, breadTitle, bgImage }) => {
   return (
     <ScrollWraper>
       {/* banner */}
-      <section className="mil-banner mil-banner-sm">
-        <img
-          src={bgImage}
-          className="mil-bg-img mil-scale"
-          data-value-1=".4"
-          data-value-2="1.4"
-          alt="image"
-          style={{ objectPosition: "top" }}
-        />
-
+      <section className="mil-banner mil-banner-sm ">
+        {images ? (
+          <Swiper
+            {...SliderPropsModules.milBannerSlider}
+            className="swiper-container mil-banner-slider mil-scale "
+            data-value-1=".4"
+            data-value-2="1.4"
+          >
+            {images.map((item, key) => (
+              <SwiperSlide
+                className="swiper-slide"
+                key={`hero-one-slider-item-${key}`}
+              >
+                <img
+                  src={item.image}
+                  className="mil-bg-img "
+                  alt={item.alt}
+                  style={{ objectPosition: position }}
+                  data-swiper-parallax-x="300"
+                  data-swiper-parallax-scale="3"
+                />
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        ) : (
+          <img
+            src={bgImage}
+            className="mil-bg-img mil-scale"
+            data-value-1=".4"
+            data-value-2="1.4"
+            alt="image"
+            style={{ objectPosition: "top" }}
+          />
+        )}
         <div className="mil-overlay" />
-
         <div className="container">
           <div className="mil-background-grid mil-top-space" />
 

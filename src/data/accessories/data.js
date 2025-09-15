@@ -1,7 +1,7 @@
 export const accessories = [
   {
     id: "plate",
-    title: "základná doska",
+    title: "základová doska",
     icon: "plate",
     short:
       "C35/45 | moderné oceľové vyztuženie | Certifikované materiály | hydroizolácie a tepelnej izolácie",
@@ -166,7 +166,7 @@ export const accessories = [
   },
   {
     id: "roof",
-    title: "Strecha valbová",
+    title: "Prestrešenie terás",
     icon: "roof1",
     short:
       "Valbová strecha | C35/45 | Odolná proti poveternostným vplyvom | Efektívna izolácia",
@@ -175,7 +175,7 @@ export const accessories = [
         layout: 1,
         title: "Popis",
         content:
-          "<p>Naša valbová strecha kombinuje tradičné dizajnové prvky s modernými technológiami. Vyrobená z materiálu triedy C35/45 a vybavená moderným oceľovým vyztužením, zabezpečuje výnimočnú odolnosť voči poveternostným vplyvom. Kvalitná hydroizolácia a tepelná izolácia zaručujú, že strecha nielen ochráni váš domov, ale aj prispieva k energetickej efektivite a dlhodobej úspornosti.</p>",
+          "<p>Naše prestrešenie terasy prináša spojenie funkčnosti a estetiky. Využíva pokračovanie hlavnej strechy domu, čím vytvára prirodzený a jednotný vzhľad. Konštrukcia z materiálu triedy C35/45 s oceľovým vystužením zabezpečuje stabilitu a odolnosť voči poveternostným podmienkam. Kvalitná hydroizolácia a vhodná tepelná ochrana garantujú, že terasa zostane chránená pred dažďom, snehom aj silným slnkom. Takto získate komfortný priestor, ktorý môžete využívať počas celého roka, pričom riešenie zároveň prispieva k dlhej životnosti a energetickej efektivite vášho domu.</p>",
         divider: true,
       },
       {
@@ -199,7 +199,7 @@ export const accessories = [
         {
           layout: "list",
           title: "",
-          content: ["výstavba: 10 dni ", "10.000€  - 100m2"],
+          content: ["výstavba: 10 dni"],
         },
         {
           layout: "list",
@@ -234,18 +234,18 @@ export const accessories = [
         image: "/img/galery/roof1/1.jpg",
         alt: "image",
       },
-      {
-        image: "/img/galery/roof1/2.jpg",
-        alt: "image",
-      },
-      {
-        image: "/img/galery/roof1/3.jpg",
-        alt: "image",
-      },
-      {
-        image: "/img/galery/roof1/4.jpg",
-        alt: "image",
-      },
+      // {
+      //   image: "/img/galery/roof1/2.jpg",
+      //   alt: "image",
+      // },
+      // {
+      //   image: "/img/galery/roof1/3.jpg",
+      //   alt: "image",
+      // },
+      // {
+      //   image: "/img/galery/roof1/4.jpg",
+      //   alt: "image",
+      // },
     ],
     description2: [
       {
@@ -320,31 +320,25 @@ export const accessories = [
     },
   },
   {
-    id: "fence",
-    title: "Plot",
+    id: "interier",
+    title: "Interier",
     icon: "fence",
     short:
-      "Elegantný plot | Vysoká odolnosť | Moderný dizajn | Bezúdržbový materiál",
+      "Dokončenie interieru | Profesionalna montáž | Moderný dizajn | Kvalitné materiály",
     description: [
       {
         layout: 1,
         title: "Popis",
         content:
-          "<p>Náš plot predstavuje spojenie moderného dizajnu a robustných materiálov, čo zaručuje jeho dlhú životnosť a minimálnu údržbu. Navrhnutý pre zvýšenú bezpečnosť a súkromie, odoláva aj náročným poveternostným podmienkam a dodáva vášmu domu atraktívny vzhľad.</p>",
+          "<p>Dokončenie interiéru je posledným krokom, ktorý z domu robí skutočný domov. Vďaka profesionálnej montáži, modernému dizajnu a výberu kvalitných materiálov dokážeme vytvoriť priestor, ktorý je funkčný, estetický a presne podľa vašich predstáv. Každý detail je spracovaný s dôrazom na precíznosť a harmóniu, aby výsledok spĺňal najvyššie nároky na komfort a štýl.</p>",
         divider: true,
       },
       {
         layout: 2,
         title: "Benefity",
         content:
-          "<p>Investícia do nášho plotu znamená získať kvalitné riešenie, ktoré spája estetiku s funkčnosťou. Moderné spracovanie a certifikované materiály poskytujú spoľahlivosť a trvácnosť pre váš domov.</p>",
-        list: [
-          "Dlhodoboá odolnosť",
-          "Moderný dizajn",
-          "Bezpečnosti a súkromie",
-          "Minimálna údržba",
-          "Certifikovaná kvalita",
-        ],
+          "<p>Táto investícia znamená získať kvalitné riešenie, ktoré spája estetiku s funkčnosťou. Kvalitné prevedenie a montáž poskytujú spoľahlivosť a trvácnosť pre váš domov.</p>",
+        list: ["Moderný dizajn", "Profesionalna montáž", "Kvalitné materiály"],
         divider: false,
       },
     ],
@@ -354,7 +348,7 @@ export const accessories = [
         {
           layout: "list",
           title: "",
-          content: ["výstavba: 10 dni ", "cena: podľa dĺžky a výšky"],
+          content: ["výstavba: 10 dni ", "cena: podľa projektu"],
         },
         {
           layout: "list",
@@ -371,7 +365,7 @@ export const accessories = [
               label: "Rokov <br>staviame ",
             },
             {
-              value: 500,
+              value: 100,
               afterValue: "+",
               label: "Stavieb <br>zrealizovaných",
             },
