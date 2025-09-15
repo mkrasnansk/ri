@@ -1,11 +1,12 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import { SelectMetrics } from "./SelectMetrics";
+import { cn } from "@/libs/utils";
 import { ArrowLeftIcon, ArrowRightIcon } from "@heroicons/react/24/outline";
-import { CanvasVykres } from "./CanvasVykres";
+import { useCallback, useEffect, useState } from "react";
 import FloorPlanEditor from "./FloorPlanEditor";
 import { LoacalPlans } from "./LoacalPlans";
-import { cn } from "@/libs/utils";
+import { SelectMetrics } from "./SelectMetrics";
+import { useDispatch, useSelector } from "react-redux";
+import { setActivePlan } from "@/store/features/plans/localPlansSlice";
 
 function getCellSize(px, w) {
   if (px >= 1024) return 70 - w; // ≥ 1024 px   → 100 px
@@ -18,10 +19,13 @@ export const Project = () => {
   const [page, setPage] = useState(1);
   const [cols, setCols] = useState(8);
   const [rows, setRows] = useState(8);
-
+  const dispatch = useDispatch();
   const [cellSize, setCellSize] = useState(() =>
     typeof window === "undefined" ? 48 : getCellSize(window.innerWidth, cols)
   );
+
+  const activePlan = useSelector((state) => state.localPlans.active);
+  console.log(activePlan);
 
   /* pri zmene šírky okna prepočítať */
   useEffect(() => {
@@ -31,6 +35,23 @@ export const Project = () => {
     return () => window.removeEventListener("resize", handler);
   }, [cols]);
 
+  useEffect(() => {
+    if (activePlan) {
+      setPage(2);
+    }
+  }, [activePlan]);
+  useEffect(() => {
+    if (page === 1) {
+      dispatch(setActivePlan(null));
+    }
+  }, [page]);
+
+  const renderFloor = useCallback(() => {
+    return (
+      <FloorPlanEditor c={cols} r={rows} cs={cellSize} active={activePlan} />
+    );
+  }, [activePlan]);
+
   /* --- switch-case mapovanie --- */
 
   return (
@@ -39,10 +60,7 @@ export const Project = () => {
 
       {page === 1 && (
         <div
-          className={cn(
-            "flex justify-center ",
-            page === 1 ? "w-full " : ""
-          )}
+          className={cn("flex justify-center ", page === 1 ? "w-full " : "")}
         >
           <div className="w-1/2">
             <div className="mil-center mil-mb-120">
@@ -78,7 +96,7 @@ export const Project = () => {
           )}
           {/* <div>{page === 2 && <CanvasVykres cols={cols} rows={rows} />}</div> */}
           <div className="overflow-auto ">
-            {page === 2 && <FloorPlanEditor c={cols} r={rows} cs={cellSize} />}
+            {page === 2 && <>{renderFloor()}</>}
           </div>
         </div>
         <div className="flex flex-col pt-6 gap-6">

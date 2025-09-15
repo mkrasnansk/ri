@@ -2,7 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   plans: [],
-  activeIndex: null,
+  active: null,
 };
 
 export const localPlansSlice = createSlice({
@@ -10,10 +10,11 @@ export const localPlansSlice = createSlice({
   initialState,
   reducers: {
     addLocalPlan: (state, action) => {
+      state.active = null;
       state.plans = [...state.plans, action.payload];
     },
     setActivePlan: (state, action) => {
-      state.activeIndex = action.payload; // napr. index plánu
+      state.active = action.payload; // napr. index plánu
     },
     removePlanByIdx: (state, action) => {
       state.plans = state.plans.filter((e, i) => i !== action.payload); // napr. index plánu

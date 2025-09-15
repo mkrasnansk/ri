@@ -22,23 +22,31 @@ import { useMediaQuery } from "react-responsive";
  */
 export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
   const local = useSelector((state) => state.localPlans);
+  const active = useSelector((state) => state.localPlans.active);
+  console.log(local, "local");
 
   const isDesktopOrLaptop = useMediaQuery({
     query: "(min-width: 1224px)",
   });
 
   const [rows, setRows] = useState(
-    !!local.activeIndex || local.activeIndex === 0
+    !!active
+      ? active.height_m
+      : !!local.activeIndex || local.activeIndex === 0
       ? local.plans[local.activeIndex].rows
       : r
   );
   const [cols, setCols] = useState(
-    !!local.activeIndex || local.activeIndex === 0
+    !!active
+      ? active.width_m
+      : !!local.activeIndex || local.activeIndex === 0
       ? local.plans[local.activeIndex].cols
       : c
   );
   const [cellSize, setCellSize] = useState(
-    !!local.activeIndex || local.activeIndex === 0
+    !!active
+      ? active.cell_size
+      : !!local.activeIndex || local.activeIndex === 0
       ? local.plans[local.activeIndex].cellSize
       : cs
   );
@@ -52,6 +60,9 @@ export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
 
   /* ---------- default perimeter ---------- */
   const perimeter = useMemo(() => {
+    if (!!active) {
+      return active.walls;
+    }
     if (!!local.activeIndex || local.activeIndex === 0) {
       return local.plans[local.activeIndex].walls;
     }
@@ -101,15 +112,19 @@ export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
   const [cursor, setCursor] = useState(0); // index v history
 
   useEffect(() => {
-    if (!local.activeIndex && local.activeIndex !== 0) {
+    if (!local.activeIndex && local.activeIndex !== 0 && !active) {
       return;
     }
     setCursor(0);
-    setRows(local.plans[local.activeIndex].rows);
-    setCols(local.plans[local.activeIndex].cols);
-    setCellSize(local.plans[local.activeIndex].cellSize);
-    setHistory([local.plans[local.activeIndex].walls]);
-  }, [local]);
+    setRows(!!active ? active.height_m : local.plans[local.activeIndex].rows);
+    setCols(!!active ? active.width_m : local.plans[local.activeIndex].cols);
+    setCellSize(
+      !!active ? active.cell_size : local.plans[local.activeIndex].cellSize
+    );
+    setHistory(
+      !!active ? [active.walls] : [local.plans[local.activeIndex].walls]
+    );
+  }, [local, active]);
 
   /* ---------- history (undo/redo) ---------- */
   const [history, setHistory] = useState([perimeter]); // array of wall arrays
