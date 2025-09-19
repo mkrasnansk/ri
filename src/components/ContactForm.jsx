@@ -66,7 +66,7 @@ const ContactForm = ({ subtitleOffset }) => {
       method: "POST",
       body: JSON.stringify({
         recipients: ["modernydom.com@gmail.com"],
-        subject: "Testovaci email z webu modernydom.com",
+        subject: "Kontakt z webu modernydom.com",
         template: template,
       }),
     });

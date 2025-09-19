@@ -15,11 +15,95 @@ import { cn } from "@/libs/utils";
 import { addLocalPlan } from "@/store/features/plans/localPlansSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { useMediaQuery } from "react-responsive";
+import {
+  eraserSvg,
+  moveSvg,
+  selectSvg,
+} from "../../../public/img/icons/eraser";
 
 /**
  * Floor‑plan editor – perimeter walls predrawn, 90° interior walls, labels, soft‑snap,
  * a teraz aj **Undo/Redo** (krok dozadu/dopredu).
  */
+
+const SNAP_RADIUS = 10; // px
+/* ---------- helpers ---------- */
+const eraserCursor = `url("data:image/svg+xml;utf8,${encodeURIComponent(
+  eraserSvg
+)}") 8 8, crosshair`;
+
+const selectorCursor = `url("data:image/svg+xml;utf8,${encodeURIComponent(
+  selectSvg
+)}") 8 8, crosshair`;
+const moveCursor = `url("data:image/svg+xml;utf8,${encodeURIComponent(
+  moveSvg
+)}") 8 8, crosshair`;
+
+const rel = (e, ref) => {
+  const r = ref.current.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+};
+const dist = (x1, y1, x2, y2) => Math.hypot(x1 - x2, y1 - y2);
+
+const snap = (pt, walls) => {
+  let best = pt,
+    bestD = SNAP_RADIUS + 1;
+  walls.forEach((w) => {
+    [
+      { x: w.x1, y: w.y1 },
+      { x: w.x2, y: w.y2 },
+    ].forEach((c) => {
+      const d = dist(pt.x, pt.y, c.x, c.y);
+      if (d < bestD) {
+        bestD = d;
+        best = c;
+      }
+    });
+  });
+  return best;
+};
+const merge = (prev, nw, cellSize) => {
+  const gap = 1;
+  const keep = [];
+  const m = { ...nw };
+  for (const w of prev) {
+    if (w.dir !== m.dir) {
+      keep.push(w);
+      continue;
+    }
+    if (w.dir === "h") {
+      if (Math.floor(w.y1 / cellSize) !== Math.floor(m.y1 / cellSize)) {
+        keep.push(w);
+        continue;
+      }
+      const [a1, a2] = [Math.min(w.x1, w.x2), Math.max(w.x1, w.x2)];
+      const [b1, b2] = [Math.min(m.x1, m.x2), Math.max(m.x1, m.x2)];
+      if (a2 + gap < b1 || b2 + gap < a1) keep.push(w);
+      else {
+        m.x1 = Math.min(a1, b1);
+        m.x2 = Math.max(a2, b2);
+      }
+    } else {
+      if (Math.floor(w.x1 / cellSize) !== Math.floor(m.x1 / cellSize)) {
+        keep.push(w);
+        continue;
+      }
+      const [a1, a2] = [Math.min(w.y1, w.y2), Math.max(w.y1, w.y2)];
+      const [b1, b2] = [Math.min(m.y1, m.y2), Math.max(m.y1, m.y2)];
+      if (a2 + gap < b1 || b2 + gap < a1) keep.push(w);
+      else {
+        m.y1 = Math.min(a1, b1);
+        m.y2 = Math.max(a2, b2);
+      }
+    }
+  }
+  m.len =
+    m.dir === "h"
+      ? Math.abs(m.x2 - m.x1) / cellSize
+      : Math.abs(m.y2 - m.y1) / cellSize;
+  return [...keep, m];
+};
+
 export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
   const local = useSelector((state) => state.localPlans);
   const active = useSelector((state) => state.localPlans.active);
@@ -35,6 +119,7 @@ export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
       ? local.plans[local.activeIndex].rows
       : r
   );
+
   const [cols, setCols] = useState(
     !!active
       ? active.width_m
@@ -49,9 +134,13 @@ export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
       ? local.plans[local.activeIndex].cellSize
       : cs
   );
+  /* ---------- ďalšie state ---------- */
+  const [start, setStart] = useState(null);
+  const [erase, setErase] = useState(false);
+  const [hover, setHover] = useState(null);
+  const ref = useRef(null);
 
   const dispatch = useDispatch();
-  const SNAP_RADIUS = 10; // px
   const thickness = Math.max(
     2,
     Math.round(cellSize < 30 ? 30 * 0.15 : cellSize * 0.15)
@@ -109,6 +198,22 @@ export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
   }, [rows, cols, cellSize]);
 
   const [cursor, setCursor] = useState(0); // index v history
+  const [history, setHistory] = useState([perimeter]); // array of wall arrays
+  const walls = history[cursor];
+
+  useEffect(() => {
+    function handleKeyDown(e) {
+      if (e.key === "Escape") {
+        if (!!start) {
+          setStart(null);
+          return;
+        }
+        setErase(!erase); // vypne/zapne erase mód
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [erase, start]);
 
   useEffect(() => {
     if (!local.activeIndex && local.activeIndex !== 0 && !active) {
@@ -126,8 +231,6 @@ export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
   }, [local, active]);
 
   /* ---------- history (undo/redo) ---------- */
-  const [history, setHistory] = useState([perimeter]); // array of wall arrays
-  const walls = history[cursor];
 
   // helper na push noveho stavu
   const push = (next) => {
@@ -137,83 +240,10 @@ export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
     setCursor(newHist.length - 1);
   };
 
-  /* ---------- ďalšie state ---------- */
-  const [start, setStart] = useState(null);
-  const [erase, setErase] = useState(false);
-  const [hover, setHover] = useState(null);
-  const ref = useRef(null);
-
-  /* ---------- helpers ---------- */
-  const rel = (e) => {
-    const r = ref.current.getBoundingClientRect();
-    return { x: e.clientX - r.left, y: e.clientY - r.top };
-  };
-  const dist = (x1, y1, x2, y2) => Math.hypot(x1 - x2, y1 - y2);
-
-  const snap = (pt) => {
-    let best = pt,
-      bestD = SNAP_RADIUS + 1;
-    walls.forEach((w) => {
-      [
-        { x: w.x1, y: w.y1 },
-        { x: w.x2, y: w.y2 },
-      ].forEach((c) => {
-        const d = dist(pt.x, pt.y, c.x, c.y);
-        if (d < bestD) {
-          bestD = d;
-          best = c;
-        }
-      });
-    });
-    return best;
-  };
-
-  const merge = (prev, nw) => {
-    const gap = 1;
-    const keep = [];
-    const m = { ...nw };
-    for (const w of prev) {
-      if (w.dir !== m.dir) {
-        keep.push(w);
-        continue;
-      }
-      if (w.dir === "h") {
-        if (Math.floor(w.y1 / cellSize) !== Math.floor(m.y1 / cellSize)) {
-          keep.push(w);
-          continue;
-        }
-        const [a1, a2] = [Math.min(w.x1, w.x2), Math.max(w.x1, w.x2)];
-        const [b1, b2] = [Math.min(m.x1, m.x2), Math.max(m.x1, m.x2)];
-        if (a2 + gap < b1 || b2 + gap < a1) keep.push(w);
-        else {
-          m.x1 = Math.min(a1, b1);
-          m.x2 = Math.max(a2, b2);
-        }
-      } else {
-        if (Math.floor(w.x1 / cellSize) !== Math.floor(m.x1 / cellSize)) {
-          keep.push(w);
-          continue;
-        }
-        const [a1, a2] = [Math.min(w.y1, w.y2), Math.max(w.y1, w.y2)];
-        const [b1, b2] = [Math.min(m.y1, m.y2), Math.max(m.y1, m.y2)];
-        if (a2 + gap < b1 || b2 + gap < a1) keep.push(w);
-        else {
-          m.y1 = Math.min(a1, b1);
-          m.y2 = Math.max(a2, b2);
-        }
-      }
-    }
-    m.len =
-      m.dir === "h"
-        ? Math.abs(m.x2 - m.x1) / cellSize
-        : Math.abs(m.y2 - m.y1) / cellSize;
-    return [...keep, m];
-  };
-
   /* ---------- events ---------- */
   const handleClick = (e) => {
-    const raw = rel(e);
-    const { x, y } = snap(raw);
+    const raw = rel(e, ref);
+    const { x, y } = snap(raw, walls);
 
     if (erase) {
       const th = thickness + 2;
@@ -265,13 +295,13 @@ export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
             id: crypto.randomUUID(),
             len: 0,
           };
-    const merged = merge(walls, newWall);
+    const merged = merge(walls, newWall, cellSize);
     push(merged);
     setStart(null);
   };
 
   const handleMove = (e) => {
-    if (start) setHover(rel(e));
+    if (start) setHover(rel(e, ref));
   };
 
   /* ---------- undo / redo ---------- */
@@ -360,7 +390,7 @@ export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
     !start || !hover
       ? null
       : (() => {
-          const s = snap(hover);
+          const s = snap(hover, walls);
           const dx = Math.abs(s.x - start.x),
             dy = Math.abs(s.y - start.y);
           return dx >= dy
@@ -395,7 +425,7 @@ export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
             height: H,
             position: "relative",
             backgroundImage: `repeating-linear-gradient(to right,#d1d5db 0 1px,transparent 1px ${cellSize}px),repeating-linear-gradient(to bottom,#d1d5db 0 1px,transparent 1px ${cellSize}px)`,
-            cursor: erase ? "not-allowed" : start ? "move" : "crosshair",
+            cursor: erase ? eraserCursor : start ? moveCursor : selectorCursor,
           }}
         >
           <svg
@@ -503,6 +533,7 @@ export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
             >
               {" "}
               <XMarkIcon className="h-4 w-4" /> Mazanie
+              <span className="border px-1">esc</span>
             </button>
             <button
               type="button"

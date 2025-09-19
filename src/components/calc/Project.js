@@ -7,6 +7,7 @@ import { LoacalPlans } from "./LoacalPlans";
 import { SelectMetrics } from "./SelectMetrics";
 import { useDispatch, useSelector } from "react-redux";
 import { setActivePlan } from "@/store/features/plans/localPlansSlice";
+import { StepsInfo } from "./StepsInfo";
 
 function getCellSize(px, w) {
   if (px >= 1024) return 70 - w; // ≥ 1024 px   → 100 px
@@ -47,9 +48,12 @@ export const Project = () => {
 
   const renderFloor = useCallback(() => {
     return (
-      <FloorPlanEditor c={cols} r={rows} cs={cellSize} active={activePlan} />
+      <div className="flex flex-col gap-4 items-center">
+        <StepsInfo />
+        <FloorPlanEditor c={cols} r={rows} cs={cellSize} active={activePlan} />
+      </div>
     );
-  }, [activePlan]);
+  }, [activePlan, rows, cols]);
 
   /* --- switch-case mapovanie --- */
 

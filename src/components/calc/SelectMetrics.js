@@ -28,13 +28,18 @@ export const SelectMetrics = ({ cols, setCols, rows, setRows }) => {
   };
   return (
     <div className="mil-up flex flex-col items-center juce xl:items-start">
-      <div>
+      <div className="flex flex-col gap-8">
         <div className="mil-center ">
           <span className="mil-suptitle mil-upper mil-up mil-mb-30">
             Rozmery domu
           </span>
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-2 relative">
+          <div className="flex  justify-center items-center absolute -left-4 h-full ">
+            <div className=" border border-x-0 border-[#bcff00] w-[4px]  h-full " />
+            <div className=" border border-r-0 border-[#bcff00] w-[5px] h-full  " />
+          </div>
+
           <div className="flex items-center border border-neutral-300">
             <input
               type="number"
@@ -47,7 +52,12 @@ export const SelectMetrics = ({ cols, setCols, rows, setRows }) => {
             />
             <div className=" text-sm  pe-3">m</div>
           </div>
-          <div className="flex items-center border border-neutral-300">
+          <div className="flex items-center border border-neutral-300 relative">
+            <div className="flex flex-col justify-center items-center absolute -top-4 w-full ">
+              <div className=" border border-y-0 border-[#bcff00] h-[4px]  w-full " />
+              <div className=" border border-b-0 border-[#bcff00] h-[5px] w-full  " />
+            </div>
+
             <input
               type="number"
               defaultValue={cols}
@@ -61,11 +71,26 @@ export const SelectMetrics = ({ cols, setCols, rows, setRows }) => {
           </div>
         </div>
 
-        <div className="flex justify-center gap-2 mt-4 border-b border-neutral-300 pb-2 mb-2">
-          {rows} x {cols}
-        </div>
-        <div className="relative font-semibold">
-          {rows * cols} m<span className="absolute top-0 text-xs">2</span>
+        <div className="  flex flex-col items-center justify-center  relative">
+          <div className="flex flex-col justify-center items-center absolute -top-1 w-full ">
+            <div className=" border border-y-0 border-[#bcff00] h-[4px] w-full  " />
+            <div className=" border border-b-0 border-[#bcff00] h-[5px] w-full  " />
+          </div>
+          <div className="flex flex-col justify-center items-center absolute -bottom-1 w-full ">
+            <div className=" border border-y-0 border-[#bcff00] h-[4px] w-full  " />
+            <div className=" border border-b-0 border-[#bcff00] h-[5px] w-full  " />
+          </div>
+          <div className="flex  justify-center items-center absolute -left-1 h-full ">
+            <div className=" border border-x-0 border-[#bcff00] w-[4px]  h-full " />
+            <div className=" border border-r-0 border-[#bcff00] w-[5px] h-full  " />
+          </div>
+          <div className="flex  justify-center items-center absolute -right-1 h-full ">
+            <div className=" border border-x-0 border-[#bcff00] w-[4px]  h-full " />
+            <div className=" border border-r-0 border-[#bcff00] w-[5px] h-full  " />
+          </div>
+          <div className="relative font-semibold  w-fit p-1 px-3 ">
+            {rows * cols} m<span className="absolute top-2 text-xs">2</span>
+          </div>
         </div>
       </div>
     </div>
