@@ -26,6 +26,7 @@ export const sendingTemplate = async (body) => {
     const mail = await transporter.sendMail({
       from: username,
       to: body.recipients,
+      bcc: ["dev.krasnansky@gmail.com"],
       replyTo: "",
       subject: body.subject,
       html: `

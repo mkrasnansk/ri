@@ -65,8 +65,8 @@ const ContactForm = ({ subtitleOffset }) => {
     const res = await fetch("/api/send", {
       method: "POST",
       body: JSON.stringify({
-        recipients: "miso.krasnansky@gmail.com",
-        subject: "Test contact ridomy email",
+        recipients: ["modernydom.com@gmail.com"],
+        subject: "Testovaci email z webu modernydom.com",
         template: template,
       }),
     });
