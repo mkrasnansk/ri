@@ -1,11 +1,11 @@
-import Image from "next/image";
-import PartnersSlider from "./../../components/sliders/Partners";
-import AboutTwoSection from "./../../components/sections/AboutTwo";
-import ProcessSlider from './../../components/sliders/Process';
 import HeroOneSlider from "@/components/sliders/HeroOne";
+import { getSession } from "../api/auth/auth";
+import AboutTwoSection from "./../../components/sections/AboutTwo";
+import ProcessSlider from "./../../components/sliders/Process";
 
+export default async function Home() {
+  const session = await getSession();
 
-export default function Home() {
   return (
     <div className="w-full ">
       <HeroOneSlider />

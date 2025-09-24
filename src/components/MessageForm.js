@@ -9,6 +9,7 @@ import {
 import { usePathname } from "next/navigation";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
+import { DotToAdmin } from "./DotToAdmin";
 
 export const MessageForm = ({ subtitleOffset = 1 }) => {
   const pathname = usePathname();
@@ -48,6 +49,7 @@ export const MessageForm = ({ subtitleOffset = 1 }) => {
       )}
     >
       <div className="row gap-2">
+        <DotToAdmin cb={setOpenMessenger} />
         <div className="col-lg-12">
           <div className="mil-input-frame mil-dark-input mil-up mil-mb-30">
             <div className="flex justify-end">
