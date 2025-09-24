@@ -36,7 +36,7 @@ export const blogPosts = [
       "<p>Náš nový firemný dizajn a logo stelesňujú základné hodnoty, na ktorých staviame – jednoduchosť, prírodné materiály a úctu k tradíciám. Vizuálna identita je vyladená tak, aby odrážala podstatu DREVOstavieb: harmonické prepojenie prírody s moderným technologickým prístupom. Na našom novom webe preto nájdete čisté línie a prehľadné usporiadanie, ktoré zdôrazňuje prirodzenú krásu dreva a predstavuje množstvo inovatívnych riešení.</p>\n" +
       "<p>DREVOstavby, tak ako náš nový dizajn, stavajú na dlhodobej udržateľnosti, funkčnosti a estetike. Spoznáte to vo farebných tónoch inšpirovaných prírodou, ako aj v interaktívnych prvkoch webu, ktoré zefektívňujú komunikáciu s vami. Drevo samo osebe vyniká izolačnými schopnosťami, zdravým vnútorným prostredím a úsporou energie, čo sa výrazne pretavilo aj do konceptu nášho rebrandingu: všetko je navrhnuté tak, aby život v dome – a na našej webovej stránke – bol pohodlný, príjemný a zároveň ohľaduplný voči prírode.</p>\n" +
       "<ul>\n" +
-      "<li>Jedinečné logo: Tri zelené domy vyjadrujú spojenie s prírodou a našu víziu zdravého bývania.</li>\n" +
+      "<li>Jedinečné logo: Dva zelené domy vyjadrujú spojenie s prírodou a našu víziu zdravého bývania.</li>\n" +
       "<li>Prehľadná webstránka: Nová štruktúra a dizajnové prvky uľahčujú orientáciu a komunikáciu – vyhľadanie informácií je jednoduché a rýchle.</li>\n" +
       "<li>Moderná identita: Čisté línie a jemné detaily.</li>\n" +
       "<li>Udržateľný prístup: Náš web i dizajn majú odrážať filozofiu dlhodobej udržateľnosti a šetrnosti k životnému prostrediu.</li>\n" +

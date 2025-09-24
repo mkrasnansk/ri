@@ -30,6 +30,31 @@ const Data = {
       description:
         "Našou špecializáciou sú nízkoenergetické drevodomy, no po dohode vieme realizovať aj murované stavby alebo kombinované riešenia podľa požiadaviek klienta.",
     },
+    {
+      title: "Kde všade staviame DREVOdomy?",
+      description:
+        "Sme hrdí na to, že naše DREVOdomy vyrastajú po celom Trenčianskom, Nitrianskom, Trnavskom a Bratislavskom kraji. Veríme, že každý región si zaslúži kvalitné, moderné a ekologické bývanie – preto sme tu, aby sme vám priniesli váš vysnívaný domov priamo tam, kde chcete žiť. Naša práca sa nekončí na hraniciach Slovenska. Vďaka európskej kvalite, rakúskemu certifikátu a bohatým skúsenostiam vám vieme priniesť váš nový domov aj priamo do Rakúska. Či už snívate o bývaní doma alebo za hranicami, s nami máte istotu, že váš DREVOdom bude spĺňať tie najvyššie štandardy kvality a pohodlia.",
+    },
+    {
+      title: "Financovanie?",
+      description:
+        "Realizujeme stavby nielen cez hypotéky, ale aj prostredníctvom Štátneho fondu rozvoja bývania a samozrejme aj pri platbe v hotovosti. Spoločne nájdeme riešenie, ktoré bude pre vás najvýhodnejšie, a radi vás prevedieme celým procesom financovania.",
+    },
+    {
+      title: "Je drevodom odolný voči požiaru?",
+      description:
+        "Moderné DREVOdomy spĺňajú všetky prísne normy protipožiarnej ochrany. Vďaka špeciálnym technológiám a kvalitným materiálom sú rovnako bezpečné ako murované stavby – a často ich aj prekonávajú.",
+    },
+    {
+      title: "Cena DREVOdomu?",
+      description:
+        "DREVOdom vás prekvapí nielen svojou kvalitou, ale aj cenou – je porovnateľná s klasickou murovanou stavbou. Rozdiel však pocítite v každodennom živote: v DREVOdome získavate vyšší štandard bývania, zdravšiu klímu a teplo domova, ktoré vám studený murovaný dom jednoducho neponúkne.",
+    },
+    {
+      title: "Životnosť?",
+      description:
+        "Správne navrhnutý a postavený DREVOdom má dlhú životnosť, porovnateľnú s inými stavebnými technológiami.",
+    },
   ],
 };
 

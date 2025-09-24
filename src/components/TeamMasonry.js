@@ -74,15 +74,17 @@ const TeamMasonry = ({ team, categories }) => {
       <div className="row mil-team-grid">
         {team.map((item, i) => (
           <div
-            className={`col-sm-6 col-lg-3 mil-grid-item mil-up ${item.category_slug}`}
+            className={`col-sm-6 col-lg-3 mil-grid-item mil-up ${[
+              ...new Set(item.categories),
+            ].join(" ")}`}
             key={`team-item-${i}`}
           >
             <Link href={`/team/${item.id}`} className="mil-team-member">
               <div className="mil-avatar mil-mb-30">
-                <img src={item.image} alt={item.name} />
+                <img src={"/img/icons/8.svg"} alt={item.fullname} />
               </div>
-              <h6 className="mil-upper mil-mb-10">{item.name}</h6>
-              <p className="mil-dark-soft">{item.role}</p>
+              <h6 className="mil-upper mil-mb-10">{item.fullname}</h6>
+              <p className="mil-dark-soft">{item.position}</p>
             </Link>
           </div>
         ))}

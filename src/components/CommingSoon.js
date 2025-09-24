@@ -44,22 +44,21 @@ export const CommingSoon = () => {
                       základy
                     </h1>
                     <p className="mil-light-soft">
-                      Už čoskoro vás čaká nezabudnuteľná skúsenosť s našou novou
-                      webovou stránkou! Vďaka vylepšenej komunikácii a novým
-                      nástrojom vám dokážeme ešte intenzívnejšie pomáhať pri
-                      ceste za vysnívaným bývaním. Tešíme sa, že budeme môcť
-                      stáť pri zrode vášho nového života v novom dome a spravíme
-                      všetko pre to, aby sa vaše sny o bývaní stali
-                      skutočnosťou.
+                      Už čoskoro vás čaká nová skúsenosť s našou webovou
+                      stránkou! Vďaka vylepšenej komunikácii a novým nástrojom
+                      vám dokážeme ešte intenzívnejšie pomáhať pri ceste za
+                      vysnívaným bývaním. Tešíme sa, že budeme môcť stáť pri
+                      zrode vášho nového života v novom dome a spravíme všetko
+                      pre to, aby sa vaše sny o bývaní stali skutočnosťou.
                     </p>
                   </div>
                 </div>
                 <div className="col-xl-5">
-                  <p className="mil-light-soft mil-timer-text mil-mb-30">
+                  {/* <p className="mil-light-soft mil-timer-text mil-mb-30">
                     Pripravujeme spustenie:
                   </p>
 
-                  <TimerModule />
+                  <TimerModule /> */}
                 </div>
               </div>
             </div>

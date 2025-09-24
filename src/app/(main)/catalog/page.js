@@ -18,7 +18,7 @@ const page = async ({ params }) => {
             >
               DREVO
             </span>
-            <span className="lowercase">domov</span>
+            <span className="lowercase ">domov</span>
           </div>
         }
         bgImage={"/img/galery/services/finance.jpg"}
