@@ -2,12 +2,11 @@
 import { messageForDev } from "@/actions/db/insert/messageForDev";
 import { cn } from "@/libs/utils";
 import {
-  ChatBubbleBottomCenterTextIcon,
   CheckIcon,
-  XMarkIcon,
+  XMarkIcon
 } from "@heroicons/react/24/outline";
 import { usePathname } from "next/navigation";
-import React, { useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { DotToAdmin } from "./DotToAdmin";
 
@@ -64,9 +63,10 @@ export const MessageForm = ({ subtitleOffset = 1 }) => {
               name="message"
               placeholder="Sem môžete písať svoje požiadavky alebo postrehy, budú zapísané v databáze s url adresou"
               className="bg-neutral-100 "
-              onChange={() => setSended(false)}
+              onChange={() => {
+                setSended(false);
+              }}
             />
-            <div>{watch("message")?.length || 0} / 500</div>
           </div>
           {errors.message && (
             <span className="col-lg-12  mil-required">Správa je povinná</span>

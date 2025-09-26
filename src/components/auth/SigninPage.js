@@ -4,8 +4,8 @@ import { useSearchParams } from "next/navigation";
 import { useCallback, useState } from "react";
 import { FcGoogle } from "react-icons/fc";
 import z from "zod";
-import AuthFeedbackMessage from "./AuthFeedBackMessage";
 import { ButtonIcon } from "../ButtonIcon";
+import AuthFeedbackMessage from "./AuthFeedBackMessage";
 
 export const signInWithEmailSchema = z.object({
   email: z.string().email(),
@@ -57,19 +57,25 @@ const SigninPage = () => {
   );
 
   return (
-    <>
+    <div className="relative w-full ">
       {/* <MetaTags title="Sign in" description="Sign in to your account" /> */}
-      <div className="flex min-h-full items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
-        <div className="w-full max-w-md space-y-8">
-          <div className="mb-2 text-center">
-            {session && (
-              <p className="text-sm text-brand">Ste prihlásený ako {session.user.name}.</p>
-            )}
+      <div className="flex  justify-center ">
+        <div className="flex flex-col gap-2 w-full max-w-md ">
+          {session && (
+            <div className="text-sm text-center text-brand">
+              Ste prihlásený ako {session.user.name}.
+            </div>
+          )}
+          <div className="flex justify-center">
             <AuthFeedbackMessage
               message={error ? error : session ? session.user.email : ""}
             />
           </div>
-
+          {session && session.role === 34 && (
+            <div className="text-sm text-center text-secondary-500 mb-4">
+              <p>Ste administrátor.</p>
+            </div>
+          )}
           <div className="flex w-full flex-col gap-3">
             {!session ? (
               <ButtonIcon
@@ -91,7 +97,7 @@ const SigninPage = () => {
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 };
 

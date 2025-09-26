@@ -8,7 +8,7 @@ const AuthFeedbackMessage = ({ message, icon = true, type = "error" }) => {
   return (
     <ShouldRender if={message}>
       <div
-        className={`flex w-full items-center gap-2  p-3 text-center text-white`}
+        className={`flex w-full items-center justify-center gap-2  p-3 text-center text-white`}
       >
         <ShouldRender if={icon && isError}>
           <BsExclamationCircleFill size={21} className="text-white" />
