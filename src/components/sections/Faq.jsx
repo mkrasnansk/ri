@@ -1,6 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { BsYoutube } from "react-icons/bs";
+import { ButtonIcon } from "../ButtonIcon";
+import Link from "next/link";
 
 // import Data from "@/data/sections/awards.json";/
 
@@ -42,6 +45,9 @@ const Data = {
     },
     {
       title: "Je drevodom odolný voči požiaru?",
+      options: {
+        yt: "https://www.youtube.com/shorts/-O2BXlReebE",
+      },
       description:
         "Moderné DREVOdomy spĺňajú všetky prísne normy protipožiarnej ochrany. Vďaka špeciálnym technológiám a kvalitným materiálom sú rovnako bezpečné ako murované stavby – a často ich aj prekonávajú.",
     },
@@ -60,6 +66,12 @@ const Data = {
 
 const FaqSection = () => {
   const [openFaq, setOpenFaq] = useState({ index: null, msg: "" });
+
+  const handleItemOption = (option) => {
+    if (option?.yt) {
+      window.open(option.yt, "_blank");
+    }
+  };
 
   return (
     <>
@@ -88,15 +100,25 @@ const FaqSection = () => {
                         href="#."
                         onClick={(e) => {
                           e.preventDefault();
-                          setOpenFaq({ index: key, msg: item.description });
+                          setOpenFaq({
+                            index: key,
+                            msg: item.description,
+                            options: item?.options ?? null,
+                          });
                         }}
                         data-src={item.image}
                       >
                         <div>
                           <span className="mil-h4">{item.title}</span>
                           {key == openFaq?.index && (
-                            <div className="fade-in bg-white  mil-mb-30 pt-4 px-4">
+                            <div
+                              onClick={() => handleItemOption(openFaq.options)}
+                              className="fade-in bg-white  mil-mb-30 pt-4 px-4"
+                            >
                               {openFaq.msg}
+                              {!!openFaq.options && (
+                                <BsYoutube className="inline mil-text-2xl mil-mr-2 text-red-600 " />
+                              )}
                             </div>
                           )}
                         </div>
