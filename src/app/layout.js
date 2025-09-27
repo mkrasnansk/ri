@@ -37,10 +37,56 @@ const sora = Sora({
 export const metadata = {
   title: {
     default: "MODERNYDOM.COM",
+    template: "%s – MODERNYDOM.COM", // stránka si môže doplniť vlastný prefix
   },
-  description: "Stavba domu na kľúč, projekty domov, inšpirácie, rady a tipy.",
-};
+  description:
+    "Staviame moderné a zdravé DREVOdomy pre rodiny, ktoré chcú kvalitné bývanie bez stresu.",
+  keywords: [
+    "moderný dom",
+    "drevodom",
+    "stavba domu",
+    "zdravé bývanie",
+    "rodinný dom",
+  ],
+  authors: [{ name: "MODERNYDOM.COM" }],
+  creator: "MODERNYDOM.COM",
+  publisher: "MODERNYDOM.COM",
 
+  openGraph: {
+    title: "MODERNYDOM.COM",
+    description:
+      "Pomáhame rodinám získať vysnívané bývanie v moderných a zdravých DREVOdomoch.",
+    url: "https://www.modernydom.com",
+    siteName: "MODERNYDOM.COM",
+    type: "website",
+    locale: "sk_SK",
+
+    images: [
+      {
+        url: "https://www.modernydom.com/formeta.png",
+        width: 1200,
+        height: 630,
+        alt: "Moderný dom",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "MODERNYDOM.COM",
+    description:
+      "Staviame moderné a zdravé DREVOdomy pre kvalitné a pokojné bývanie.",
+    creator: "@modernydom", // ak máš Twitter/X
+  },
+
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
+
+  metadataBase: new URL("https://www.modernydom.com"),
+};
 export default function RootLayout({ children }) {
   return (
     <html lang="en">

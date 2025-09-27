@@ -2,8 +2,6 @@
 
 import { useState } from "react";
 import { BsYoutube } from "react-icons/bs";
-import { ButtonIcon } from "../ButtonIcon";
-import Link from "next/link";
 
 // import Data from "@/data/sections/awards.json";/
 

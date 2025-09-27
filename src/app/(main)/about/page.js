@@ -4,6 +4,23 @@ import ServicesTwoSection from "@/components/sections/ServicesTwo";
 import CompanySlider from "@/components/sliders/Company";
 import PartnersSlider from "@/components/sliders/Partners";
 
+export const metadata = {
+  title: "O nás – MODERNYDOM.COM",
+  description:
+    "Pomáhame mladým rodinám získať ich vysnívané bývanie v moderných a zdravých drevodomoch, pričom zabezpečíme celý proces bez zbytočného stresu.",
+  openGraph: {
+    title: "O nás – MODERNYDOM.COM",
+    description:
+      "Pomáhame mladým rodinám získať ich vysnívané bývanie v moderných a zdravých drevodomoch.",
+    url: "https://www.modernydom.com/about",
+    siteName: "MODERNYDOM.COM",
+    type: "website",
+  },
+  icons: {
+    icon: "/favicon.ico",
+  },
+};
+
 const page = async (params) => {
   return (
     <>
