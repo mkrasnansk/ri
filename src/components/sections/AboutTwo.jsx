@@ -64,15 +64,26 @@ const AboutTwoSection = () => {
                   dangerouslySetInnerHTML={{ __html: Data.description }}
                 />
 
-                <Link
-                  href={Data.button.link}
-                  className="mil-link mil-upper mil-up mil-mb-30"
-                >
-                  {Data.button.label}
-                  <span className="mil-arrow">
-                    <img src="img/icons/1.svg" alt="arrow" />
-                  </span>
-                </Link>
+                <div className="flex flex-col sm:flex-row gap-4 ">
+                  <Link
+                    href={Data.button.link}
+                    className="mil-link mil-upper mil-up mil-mb-30 sm:w-1/2"
+                  >
+                    {Data.button.label}
+                    <span className="mil-arrow">
+                      <img src="img/icons/1.svg" alt="arrow" />
+                    </span>
+                  </Link>
+                  <Link
+                    href={"/projects"}
+                    className="mil-link mil-upper mil-up mil-mb-30"
+                  >
+                    {"Pozriet projekty"}
+                    <span className="mil-arrow">
+                      <img src="/img/icons/1.svg" alt="arrow" />
+                    </span>
+                  </Link>
+                </div>
 
                 <div className="row">
                   {Data.items.map((item, key) => (
