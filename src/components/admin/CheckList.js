@@ -24,6 +24,16 @@ export const CheckList = () => {
   return (
     <ScrollWraper>
       <div className="px-2 w-full  ">
+        <div className="container">
+          <div className="mil-banner-content">
+            <div className="">
+              <span
+                className="mil-suptitle mil-upper mil-light mil-up mil-mb-30"
+                dangerouslySetInnerHTML={{ __html: "Zoznam kontrolných bodov" }}
+              />
+            </div>
+          </div>
+        </div>
         <section>
           <div className="container ">
             {!!checkList?.length && (

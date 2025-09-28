@@ -6,8 +6,15 @@ import rootReducer from "./reducer";
 const persistConfig = {
   key: "root",
   storage: storage,
-  whitelist: ["localPlans"],
-  blacklist: ["modalState"],
+  whitelist: [
+    "localPlans",
+    "filtersCache",
+    "colData",
+    "paginationCache",
+    "sortsCache",
+    "select",
+  ],
+  blacklist: ["modalState", "backdrop"],
 };
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 export const store = configureStore({

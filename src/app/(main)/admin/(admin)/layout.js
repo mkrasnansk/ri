@@ -21,6 +21,14 @@ export default async function Layout({ children }) {
               Spravovať checklist
             </Link>
           </div>
+          <div className=" flex flex-col items-center justify-end ">
+            <Link
+              href="/admin/users"
+              className="mil-mini-button text-sm mil-up p-1"
+            >
+              Použivatelia
+            </Link>
+          </div>
         </div>
       )}
       {children}

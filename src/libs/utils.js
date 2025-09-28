@@ -595,3 +595,20 @@ export const generateArchive = (posts) => {
   return archive;
 };
 // END GENERATE ARCHIVE
+
+/* ------------------------------- search utils ------------------------------- */
+
+// Regex – keep only Unicode letters & digits; drop punct/trim edges; collapse gaps
+const STRIP_PUNCT = /(^[^\p{L}\p{N}]+)|([^\p{L}\p{N}]+$)|[^\p{L}\p{N}]+/gu;
+
+/**
+ * Normalizes a string for search:
+ * - to lowercase
+ * - (optionally) strips diacritics
+ * - removes punctuation and collapses to single spaces
+ */
+export const normalizeForSearch = (str, stripDia = true) => {
+  let s = str.toLowerCase();
+  if (stripDia) s = s.normalize("NFD").replace(/\p{M}/gu, "");
+  return s.replace(STRIP_PUNCT, (_, lead, trail) => (lead || trail ? "" : " "));
+};

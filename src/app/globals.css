@@ -8,17 +8,21 @@
   }
 }
 
-
-.mil-wrapper .swiper-container {
-    overflow: visible;
+input {
+  --tw-ring-shadow: 0 0 #000 !important;
 }
 
+select {
+  --tw-ring-shadow: 0 0 #000 !important;
+}
 
+.mil-wrapper .swiper-container {
+  overflow: visible;
+}
 
 ::-webkit-scrollbar {
   display: none;
 }
-
 
 .fade-in {
   opacity: 0;

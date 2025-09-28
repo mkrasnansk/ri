@@ -12,6 +12,7 @@ import { register } from "swiper/element/bundle";
 register();
 
 import { Sora } from "next/font/google";
+import CookieConsent from "@/components/CookiesConsent";
 
 const sora = Sora({
   subsets: ["latin"],
@@ -82,7 +83,6 @@ export const metadata = {
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
   },
 
   metadataBase: new URL("https://www.modernydom.com"),
@@ -99,6 +99,7 @@ export default function RootLayout({ children }) {
           </div> */}
 
           <ScrollbarProgressModule />
+          <CookieConsent />
         </div>
       </body>
     </html>

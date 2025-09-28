@@ -28,7 +28,7 @@ const AppData = {
               <div>
                 {" "}
                 Zoznam <span className=" font-bold text-[14px]">DREVO</span>
-               <span className="lowercase">domov</span>
+                <span className="lowercase">domov</span>
               </div>
             ),
             link: "/catalog",
@@ -126,6 +126,10 @@ const AppData = {
       {
         label: "Kontakt",
         link: "/contact",
+      },
+      {
+        label: "Podmienky",
+        link: "/terms",
       },
     ],
   },
