@@ -1,12 +1,13 @@
 "use client";
 import { cn } from "@/libs/utils";
+import { setActivePlan } from "@/store/features/plans/localPlansSlice";
 import { ArrowLeftIcon, ArrowRightIcon } from "@heroicons/react/24/outline";
 import { useCallback, useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { EstimatePlate } from "./EstimatePlate";
 import FloorPlanEditor from "./FloorPlanEditor";
 import { LoacalPlans } from "./LoacalPlans";
 import { SelectMetrics } from "./SelectMetrics";
-import { useDispatch, useSelector } from "react-redux";
-import { setActivePlan } from "@/store/features/plans/localPlansSlice";
 import { StepsInfo } from "./StepsInfo";
 
 function getCellSize(px, w) {
@@ -49,6 +50,11 @@ export const Project = () => {
   const renderFloor = useCallback(() => {
     return (
       <div className="flex flex-col gap-4 items-center">
+        <div className="mil-center ">
+          <span className="mil-suptitle mil-upper mil-up mil-mb-30">
+            Navrhnite si pôdorys
+          </span>
+        </div>
         <StepsInfo />
         <FloorPlanEditor c={cols} r={rows} cs={cellSize} active={activePlan} />
       </div>
@@ -97,7 +103,7 @@ export const Project = () => {
               setRows={setRows}
             />
           )}
-          {/* <div>{page === 2 && <CanvasVykres cols={cols} rows={rows} />}</div> */}
+          {page === 2 && <EstimatePlate c={cols} r={rows} />}
           <div className="overflow-auto ">
             {page === 2 && <>{renderFloor()}</>}
           </div>

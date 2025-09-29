@@ -1,4 +1,9 @@
 "use client";
+import { saveNewPlan } from "@/actions/db/insert/saveNewPlan";
+import {
+  handleOpenModal,
+  handleTemplateModal,
+} from "@/store/features/modal/modalSlice";
 import {
   removePlanByIdx,
   setActivePlan,
@@ -8,15 +13,9 @@ import {
   PencilIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
-import { useRouter } from "next/navigation";
-import React from "react";
+import { useSession } from "next-auth/react";
 import { useDispatch, useSelector } from "react-redux";
 import { EditPlanInput } from "./modal/EditPlanInput";
-import {
-  handleOpenModal,
-  handleTemplateModal,
-} from "@/store/features/modal/modalSlice";
-import { saveNewPlan } from "@/actions/db/insert/saveNewPlan";
 
 /** Náhľad – jednoduché SVG stien v mierke max 200px */
 export const PlanPreview = ({ plan }) => {
@@ -52,10 +51,11 @@ export const PlanPreview = ({ plan }) => {
 export const LoacalPlans = ({ setPage }) => {
   const plans = useSelector((state) => state.localPlans.plans);
   const dispatch = useDispatch();
-  const router = useRouter();
+
+  const { data: session } = useSession();
+
 
   const handleOpen = (idx) => {
-
     dispatch(
       setActivePlan({
         id: plans[idx].createdAt,
@@ -129,13 +129,15 @@ export const LoacalPlans = ({ setPage }) => {
             >
               <XMarkIcon className=" w-5 h-5" />
             </button>
-            <button
-              type="button"
-              className="text-center text-purple-500 hover:text-purple-800 cursor-pointer"
-              onClick={() => savePlanDefault(idx)}
-            >
-              <CloudArrowDownIcon className=" w-5 h-5" />
-            </button>
+            {!!session && session.role === 34 && (
+              <button
+                type="button"
+                className="text-center text-purple-500 hover:text-purple-800 cursor-pointer"
+                onClick={() => savePlanDefault(idx)}
+              >
+                <CloudArrowDownIcon className=" w-5 h-5" />
+              </button>
+            )}
           </div>
         </div>
       ))}

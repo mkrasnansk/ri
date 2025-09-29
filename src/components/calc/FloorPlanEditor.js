@@ -412,7 +412,7 @@ export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
   }
 
   return (
-    <div className="flex flex-col xl:flex-row gap-8 justify-center">
+    <div className="flex flex-col xl:flex-row gap-8 justify-center min-w-1/2">
       {/* Canvas */}
       <div className="">
         <div

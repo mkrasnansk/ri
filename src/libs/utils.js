@@ -612,3 +612,206 @@ export const normalizeForSearch = (str, stripDia = true) => {
   if (stripDia) s = s.normalize("NFD").replace(/\p{M}/gu, "");
   return s.replace(STRIP_PUNCT, (_, lead, trail) => (lead || trail ? "" : " "));
 };
+
+export const kalkulaciaZakladov = (options) => {
+  const {
+    dlzka, // dĺžka domu v metroch
+    sirka, // šírka domu v metroch
+    radyDT = 2, // počet radov DT
+    extraRady = 0, // rady navyše kvôli terénu
+    pristupnost = "normal", // easy | normal | tazka
+    rezerva = 0.1, // základná rezerva
+  } = options;
+
+  // Prístupnosť pridáva k základnej rezerve
+  let pristupBonus = 0;
+  switch (pristupnost) {
+    case "easy":
+      pristupBonus = 0.05;
+      break; // dobrý prístup
+    case "normal":
+      pristupBonus = 0.1;
+      break; // normál
+    case "tazka":
+      pristupBonus = 0.2;
+      break; // komplikované
+  }
+
+  // Obvod základov
+  const obvod = 2 * (dlzka + sirka);
+
+  // Počet DT na jeden rad (štandard 0.5m dĺžka)
+  const dtNaRad = obvod / 0.5;
+
+  // Celkový počet radov
+  const spoluRady = radyDT + extraRady;
+
+  // DT bez rezervy
+  const dtBezRezervy = dtNaRad * spoluRady;
+
+  // DT s rezervou a prístupnosťou
+  const dtSRezerou = Math.ceil(dtBezRezervy * (1 + rezerva + pristupBonus));
+
+  return {
+    obvod: obvod.toFixed(2) + " m",
+    dtNaRad: Math.ceil(dtNaRad) + " ks",
+    radyDT: spoluRady,
+    dtBezRezervy: Math.ceil(dtBezRezervy) + " ks",
+    dtSRezerou: dtSRezerou + " ks (s rezervou a prístupnosťou)",
+  };
+};
+
+export const kalkulaciaDosky = (options) => {
+  const {
+    dlzka, // m
+    sirka, // m
+    radyDT = 2, // štandardne 2 rady
+    extraRady = 0, // ďalšie rady kvôli terénu
+    pristupnost = "normal", // easy | normal | tazka
+    cenaZaM2 = 100, // priemerná cena €/m2 základovej dosky
+    cenaDTRad = 60, // cena €/bm za 1 rad DT
+    rezerva = 0.1, // rezerva +10 %
+  } = options;
+
+  const plocha = dlzka * sirka;
+  const obvod = 2 * (dlzka + sirka);
+
+  // základová doska
+  let cenaDoska = plocha * cenaZaM2;
+
+  // DT
+  const spoluRady = radyDT + extraRady;
+  const cenaDT = obvod * cenaDTRad * spoluRady;
+
+  // prístupnosť
+  let bonus = 0;
+  switch (pristupnost) {
+    case "easy":
+      bonus = 0.05;
+      break;
+    case "normal":
+      bonus = 0.1;
+      break;
+    case "tazka":
+      bonus = 0.25;
+      break;
+  }
+
+  // výsledok
+  let suma =
+    (cenaDoska + cenaDT) * (1 + rezerva + bonus + (plocha < 110 ? 0.1 : 0));
+
+  return {
+    plocha: plocha + " m²",
+    obvod: obvod + " m",
+    radyDT: spoluRady,
+    cenaDoska: cenaDoska.toFixed(2) + " €",
+    cenaDT: cenaDT.toFixed(2) + " €",
+    pristupnost: pristupnost,
+    spolu: suma.toFixed(2) + " €",
+  };
+};
+
+export const estimateFoundationWithExtras = (opts = {}) => {
+  const {
+    dlzka = 9,
+    sirka = 12,
+    radyDT = 1,
+    extraRady = 0,
+    pristupnost = "easy", // "easy"|"normal"|"tazka"
+    rezerva = 0.1, // 10% rezerva
+    cenaZaM2 = 100, // cena dosky (€/m2)
+    cenaDTRad = 65, // cena DT (€/bm/rad)
+    // referenčné položky z tvojho príkladu (pre 9x12)
+    ref = {
+      length: 9,
+      width: 12,
+      slabItem: 15430.2,
+      sewerItem: 561.0,
+      waterproofItem: 2227.5,
+    },
+    sewerFixed = true, // true = použijeme ref.sewerItem ako fix
+    sewerPerMeter = null, // ak zadáš, bude použitá jednotková cena €/bm
+    waterproofPerM2 = null, // ak zadáš, použije sa, inak vypočítame z ref
+  } = opts;
+
+  // základné veľkosti
+  const area = dlzka * sirka;
+  const perim = 2 * (dlzka + sirka);
+
+  // referenčné rozmery
+  const refArea = ref.length * ref.width;
+  const refPerim = 2 * (ref.length + ref.width);
+
+  // vypočítané jednotkové ceny z referencie (ak nie sú explicitne zadané)
+  const inferredWaterproofPerM2 =
+    waterproofPerM2 !== null
+      ? waterproofPerM2
+      : ref.waterproofItem / Math.max(refArea, 1);
+  const inferredSewerPerMeter =
+    sewerPerMeter !== null
+      ? sewerPerMeter
+      : ref.sewerItem / Math.max(refPerim, 1);
+
+  // 1) hlavné položky
+  const baseSlabCost =
+    area * (cenaZaM2 + (area < 100 ? 20 : area > 150 ? -10 : 0)); // cena za m2 dosky ak je plocha <100m2 +20€/m2, >150m2 -10€/m2
+
+  const slabDTcost = perim * cenaDTRad * (radyDT + extraRady); // DT cena (€/bm * m * rady)
+  // ak chceme dt ako súčasť slabItem inak používame cenaDTRad
+
+  // 2) sewer: buď fixná cena z referencie, alebo škálovaná podľa meterov
+  const sewerCost = sewerFixed ? ref.sewerItem : inferredSewerPerMeter * perim;
+
+  // 3) waterproof (izolácia) škáluje s plochou
+  const waterproofCost = inferredWaterproofPerM2 * area;
+
+  // 4) medzisúčet (pred modifikátormi)
+  const subtotal = baseSlabCost + slabDTcost + sewerCost + waterproofCost;
+
+  // 5) pristupnost -> percentny bonus (môžeš upraviť podľa reality)
+  let pristupBonus = 0;
+  if (pristupnost === "easy") pristupBonus = 0.0; // malý bonus
+  if (pristupnost === "normal") pristupBonus = 0.1; // štandard (10%)
+  if (pristupnost === "tazka") pristupBonus = 0.25; // veľký bonus (25%)
+
+  const pristupExtra = subtotal * pristupBonus;
+  const rezervaExtra = subtotal * rezerva;
+
+  const total = subtotal + pristupExtra + rezervaExtra;
+
+  // zaokrúhlenie
+  const round2 = (v) => Math.round(v * 100) / 100;
+
+  return {
+    input: {
+      dlzka: dlzka + " m",
+      sirka: sirka + " m",
+      radyDT: radyDT + " radov DT",
+      extraRady: extraRady + " extra rád",
+      pristupnost: pristupnost,
+      rezerva: rezerva + "% rezerva",
+      cenaZaM2doska: cenaZaM2 + " €/m² doska",
+      cenaDTRad: cenaDTRad + " €/bm/rad",
+    },
+    plocha: round2(area) + " m²",
+    perimeter: round2(perim) + " m",
+    units: {
+      izolaciaPerM2: round2(inferredWaterproofPerM2) + " €/m²", // cena izolácie
+      kanalizaciaPerMeter: round2(inferredSewerPerMeter) + " €/bm", // cena kanalizácie
+    },
+    breakdown: {
+      // jednotlivé položky
+      cenaDoska: round2(baseSlabCost) + " €", // cena dosky
+      cenaDT: round2(slabDTcost) + " €", // cena DT
+      cenaKanalizacia: round2(sewerCost) + " €", // kanalizácia
+      cenaIzolacia: round2(waterproofCost) + " €", // izolácia
+      medzisucet: round2(subtotal) + " €", // medzisúčet
+      pristupPercent: pristupBonus * 100 + " %", // bonus za prístupnosť v %
+      pristupCena: round2(pristupExtra) + " €", // bonus za prístupnosť v €
+      rezervaPercent: rezerva * 100 + " %", // rezerva v %
+      rezervaCena: round2(rezervaExtra) + " €", // rezerva v €
+      total: round2(total) + " €", // celkom
+    },
+  };
+};

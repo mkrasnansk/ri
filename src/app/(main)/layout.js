@@ -8,7 +8,6 @@ import { getSession } from "../api/auth/auth";
 
 export default async function HomeLayout({ children }) {
   const session = await getSession();
-
   return (
     <div>
       <Header layout={"default"} />
@@ -17,7 +16,7 @@ export default async function HomeLayout({ children }) {
           <ModalWraper>{children}</ModalWraper>
         </ReduxProvider>
         <div className="fixed z-[9999] right-8 top-32">
-          {!!session ? <MessageForm /> : <DotToAdmin cb={null} />}
+          {!!session ? <MessageForm /> : <DotToAdmin />}
         </div>
       </div>
       <Footer layout={"default"} />
