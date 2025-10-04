@@ -2234,6 +2234,39 @@ sidebar
         background-color: $accent;
     }
 }
+.mil-sidebar-search-light {
+    position: relative;
+
+    & input {
+        height: 70px;
+        width: 100%;
+        padding: 0 30px;
+        font-size: $text;
+        font-family: $font-1;
+        border: solid 1px $lt-50;
+            color: $lt-50;
+
+        &::placeholder {
+            font-size: $text;
+            font-family: $font-1;
+            color: $lt-50;
+        }
+
+        &:focus {
+            outline: inherit;
+        }
+    }
+
+    & button {
+        border: none;
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 70px;
+        height: 70px;
+        background-color: $accent;
+    }
+}
 
 /* -------------------------------------------
 

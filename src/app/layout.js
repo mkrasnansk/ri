@@ -13,6 +13,7 @@ register();
 
 import { Sora } from "next/font/google";
 import CookieConsent from "@/components/CookiesConsent";
+import Script from "next/script";
 
 const sora = Sora({
   subsets: ["latin"],
@@ -89,7 +90,7 @@ export const metadata = {
 };
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="sk">
       <body className={sora.className}>
         <div className="mil-wrapper">
           {/* <Header layout={"default"} />
@@ -101,6 +102,81 @@ export default function RootLayout({ children }) {
           <ScrollbarProgressModule />
           <CookieConsent />
         </div>
+        <Script
+          id="structured-data"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              url: "https://www.modernydom.com/",
+              name: "MODERNYDOM.COM",
+              potentialAction: {
+                "@type": "SearchAction",
+                target:
+                  "https://www.modernydom.com/search?q={search_term_string}",
+                "query-input": "required name=search_term_string",
+              },
+              hasPart: [
+                {
+                  "@type": "WebPage",
+                  url: "https://www.modernydom.com/about",
+                  name: "O nás",
+                },
+                {
+                  "@type": "WebPage",
+                  url: "https://www.modernydom.com/blog",
+                  name: "Blog",
+                },
+                {
+                  "@type": "WebPage",
+                  url: "https://www.modernydom.com/calculator",
+                  name: "Kalkulačka",
+                },
+                {
+                  "@type": "WebPage",
+                  url: "https://www.modernydom.com/catalog",
+                  name: "Katalóg",
+                },
+                {
+                  "@type": "WebPage",
+                  url: "https://www.modernydom.com/contact",
+                  name: "Kontakt",
+                },
+                {
+                  "@type": "WebPage",
+                  url: "https://www.modernydom.com/faq",
+                  name: "Často kladené otázky",
+                },
+                {
+                  "@type": "WebPage",
+                  url: "https://www.modernydom.com/news",
+                  name: "Novinky",
+                },
+                {
+                  "@type": "WebPage",
+                  url: "https://www.modernydom.com/projects",
+                  name: "Projekty",
+                },
+                {
+                  "@type": "WebPage",
+                  url: "https://www.modernydom.com/services",
+                  name: "Služby",
+                },
+                {
+                  "@type": "WebPage",
+                  url: "https://www.modernydom.com/team",
+                  name: "Tím",
+                },
+                {
+                  "@type": "WebPage",
+                  url: "https://www.modernydom.com/terms",
+                  name: "Podmienky",
+                },
+              ],
+            }),
+          }}
+        />
       </body>
     </html>
   );

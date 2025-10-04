@@ -85,6 +85,10 @@ const AppData = {
             link: "/about",
           },
           {
+            label: "Vyhľadávanie",
+            link: "/search",
+          },
+          {
             label: "Tím",
             link: "/team",
           },
