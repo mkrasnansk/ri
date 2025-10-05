@@ -7,7 +7,7 @@ import "@/styles/css/plugins/magnific-popup.css";
 import "@/styles/css/plugins/swiper.min.css";
 
 import { register } from "swiper/element/bundle";
-// register Swiper custom elements
+
 register();
 
 import CookieConsent from "@/components/CookiesConsent";
@@ -78,53 +78,11 @@ export default function RootLayout({ children }) {
   return (
     <html lang="sk">
       <Head>
-        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
         <link rel="preload" as="image" href="/img/visual/1.jpg" />
-        <link
-          rel="preconnect"
-          href="https://fonts.googleapis.com"
-          crossOrigin=""
-        />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin=""
-        />
-
-        <link
-          rel="preload"
-          as="style"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
-        />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
-          media="print"
-          onLoad="this.media='all'"
-        />
-        <link
-          rel="preload"
-          href="/_next/static/css/d880c6ac173122eb.css"
-          as="style"
-          onLoad="this.rel='stylesheet'"
-        />
-        <noscript>
-          <link
-            rel="stylesheet"
-            href="/_next/static/css/d880c6ac173122eb.css"
-          />
-        </noscript>
-
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
       </Head>
       <body className={sora.className}>
         <div className="mil-wrapper">
-          {/* <Header layout={"default"} />
-          <div id="content"> */}
           {children}
-          {/* <Footer layout={"default"} />
-          </div> */}
 
           <ScrollbarProgressModule />
           <CookieConsent />

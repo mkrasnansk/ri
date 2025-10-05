@@ -38,7 +38,7 @@ const HeroOneSlider = () => {
               fill
               sizes="100vw"
               placeholder="blur"
-              blurDataURL={"/1920_1280.png"}
+              blurDataURL={"/img/visual/1.jpg"}
               priority={key === 0}
               fetchPriority="high"
               quality={60}
