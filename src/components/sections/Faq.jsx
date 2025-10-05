@@ -18,6 +18,9 @@ const Data = {
     },
     {
       title: "Aké materiály sú použité?",
+      options: {
+        yt: "https://www.youtube.com/shorts/zn8JXm2-Kr8",
+      },
       description:
         "Používame kvalitné a overené materiály s dôrazom na trvácnosť, ekológiu a energetickú efektivitu. Najčastejšie ide o drevo, sadrokartón, minerálnu izoláciu a paropriepustné fólie.",
     },
@@ -51,11 +54,17 @@ const Data = {
     },
     {
       title: "Cena DREVOdomu?",
+      options: {
+        yt: "https://www.youtube.com/shorts/x5Hw3XVm4XA",
+      },
       description:
         "DREVOdom vás prekvapí nielen svojou kvalitou, ale aj cenou – je porovnateľná s klasickou murovanou stavbou. Rozdiel však pocítite v každodennom živote: v DREVOdome získavate vyšší štandard bývania, zdravšiu klímu a teplo domova, ktoré vám studený murovaný dom jednoducho neponúkne.",
     },
     {
       title: "Životnosť?",
+      options: {
+        yt: "https://www.youtube.com/shorts/IxtMvtyDByM",
+      },
       description:
         "Správne navrhnutý a postavený DREVOdom má dlhú životnosť, porovnateľnú s inými stavebnými technológiami.",
     },
