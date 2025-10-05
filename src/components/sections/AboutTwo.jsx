@@ -121,7 +121,10 @@ const AboutTwoSection = () => {
                 </div>
                 <div className="mil-about-counter mil-center">
                   <div className="mil-avatar mil-mb-30">
-                    <img src={Data.avatar.image} alt={Data.image.name} />
+                    <img
+                      src={Data.avatar.image}
+                      alt={Data.avatar.name ?? "avatar"}
+                    />
                   </div>
                   <h5 className="mil-upper mil-mb-10">{Data.avatar.name}</h5>
                   <p className="mil-text-sm mil-dark-soft">
