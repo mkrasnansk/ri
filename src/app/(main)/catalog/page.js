@@ -2,6 +2,7 @@ import { HIcon } from "@/components/HIcon";
 import PageBanner from "@/components/PageBanner";
 import { ScrollWraper } from "@/components/sections/ScrollWraper";
 import { services } from "@/data/services/data";
+import Image from "next/image";
 import Link from "next/link";
 
 const page = async ({ params }) => {
@@ -81,17 +82,21 @@ const page = async ({ params }) => {
                     <div className="mil-center min-h-[260px] ">
                       <div className="mil-icon  mil-mb-30 ">
                         {item.icon === 2 && (
-                          <img
+                          <Image
                             src="/img/icons/homedouble.svg"
                             alt={item.title}
                             className="w-fit h-10"
+                            width={40}
+                            height={40}
                           />
                         )}
                         {item.icon === 3 && (
-                          <img
+                          <Image
                             src="/img/icons/hometriple.svg"
                             alt={item.title}
                             className="w-fit h-10"
+                            width={40}
+                            height={40}
                           />
                         )}
 
@@ -117,7 +122,12 @@ const page = async ({ params }) => {
                       <div className="mil-divider-sm mil-mb-20" />
                       <p className="mil-service-text ">{item.short}</p>
                       <div className="mil-go-buton mil-icon mil-icon-lg mil-icon-accent-bg">
-                        <img src="/img/icons/1.svg" alt="icon" />
+                        <Image
+                          src="/img/icons/1.svg"
+                          alt="icon"
+                          width={40}
+                          height={40}
+                        />
                       </div>
                     </div>
                   </Link>

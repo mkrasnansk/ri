@@ -9,6 +9,7 @@ import { ScrollAnimation } from "./common/ScrollAnimation";
 import { ScrollWraper } from "./sections/ScrollWraper";
 import { SliderPropsModules } from "./common/SliderPropsModules";
 import { Swiper, SwiperSlide } from "swiper/react";
+import Image from "next/image";
 
 const PageBanner = ({
   pageTitle,
@@ -55,25 +56,31 @@ const PageBanner = ({
                 className="swiper-slide"
                 key={`hero-one-slider-item-${key}`}
               >
-                <img
+                <Image
                   src={item.image}
                   className="mil-bg-img "
                   alt={item.alt}
                   style={{ objectPosition: position }}
                   data-swiper-parallax-x="300"
                   data-swiper-parallax-scale="3"
+                  fill
+                  sizes="100vw"
+                  priority
                 />
               </SwiperSlide>
             ))}
           </Swiper>
         ) : (
-          <img
+          <Image
             src={bgImage}
             className="mil-bg-img mil-scale"
             data-value-1=".4"
             data-value-2="1.4"
             alt="image"
             style={{ objectPosition: "top" }}
+            fill
+            sizes="100vw"
+            priority
           />
         )}
         <div className="mil-overlay" />

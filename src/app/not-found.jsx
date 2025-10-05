@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import Header from "./../components/layout/Header";
 import { ScrollAnimation } from "@/components/common/ScrollAnimation";
+import Image from "next/image";
 
 const NotFound = () => {
   useEffect(() => {
@@ -16,8 +17,10 @@ const NotFound = () => {
       <div id="content">
         {/* 404 */}
         <section className="mil-banner mil-relative">
-          <img
+          <Image
             src="/img/covers/1920_1280_light.png"
+            width={1920}
+            height={1280}
             className="mil-bg-img mil-scale"
             data-value-1=".4"
             data-value-2="1.4"

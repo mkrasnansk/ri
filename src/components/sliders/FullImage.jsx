@@ -4,6 +4,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { SliderPropsModules } from "../common/SliderPropsModules";
 import { ScrollAnimation } from "../common/ScrollAnimation";
 import { useEffect } from "react";
+import Image from "next/image";
 
 const FullImageSlider = ({ items }) => {
   useEffect(() => {
@@ -28,7 +29,12 @@ const FullImageSlider = ({ items }) => {
                 data-swiper-parallax-scale="1.3"
               >
                 <div className="mil-image-frame bg-amber-50">
-                  <img src={item.image} alt={item.alt} className="" />
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    fill
+                    style={{ objectFit: "contain" }}
+                  />
                 </div>
               </div>
             </SwiperSlide>

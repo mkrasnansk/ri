@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import AppData from "./../../../data";
+import Image from "next/image";
 
 const Footer = () => {
   const asPath = usePathname();
@@ -53,7 +54,8 @@ const Footer = () => {
                 </span>
                 <p className="mil-text-sm mil-up mil-light-soft mil-mb-30">
                   ri house, s.r.o. <br />
-                  Kasárenská 25/2, Chrenová<br />
+                  Kasárenská 25/2, Chrenová
+                  <br />
                   949 01 - Nitra <br />
                   <a href="tel:+421901721501"> 0901 721 501</a> <br />
                   <a href="mailto:modernydom.com@gmail.com">
@@ -98,10 +100,14 @@ const Footer = () => {
           </div>
           <div className="col-lg-4">
             <Link href="/" className="mil-footer-logo mil-up mil-mb-30">
-              <img
+              <Image
                 src={AppData.footer.logo.image}
                 alt={AppData.footer.logo.alt}
-                style={{ width: "200px" }}
+                width={200}
+                height={60}
+                style={{ width: "200px", height: "auto" }}
+                quality={50}
+                
               />
             </Link>
           </div>

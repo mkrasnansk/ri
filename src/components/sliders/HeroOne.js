@@ -9,11 +9,15 @@ import Link from "next/link";
 
 import { useEffect } from "react";
 import { ScrollAnimation } from "@/components/common/ScrollAnimation";
+import Image from "next/image";
 
 const HeroOneSlider = () => {
   useEffect(() => {
     ScrollAnimation();
   }, []);
+
+  console.log(Data);
+  
 
   return (
     <section className="mil-banner">
@@ -28,13 +32,18 @@ const HeroOneSlider = () => {
             className="swiper-slide"
             key={`hero-one-slider-item-${key}`}
           >
-            <img
+            <Image
               src={item.image}
               className="mil-bg-img"
               alt={item.alt}
               style={{ objectPosition: "top" }}
               data-swiper-parallax-x="300"
               data-swiper-parallax-scale="1.3"
+              fill
+              sizes="100vw"
+              priority
+              quality={50}
+              
             />
           </SwiperSlide>
         ))}

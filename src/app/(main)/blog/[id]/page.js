@@ -5,6 +5,7 @@ import PageBannerTwo from "@/components/PageBannerTwo";
 import Sidebar from "@/components/Sidebar";
 import { blogPosts } from "@/data/posts/posts";
 import Date from "@/libs/date";
+import Image from "next/image";
 
 async function PostsDetail({ params }) {
   const { id } = await params;
@@ -44,10 +45,12 @@ async function PostsDetail({ params }) {
               <div className="mil-publication">
                 <ul className="mil-post-top mil-list mil-dark mil-mb-30">
                   <li className="mil-text-sm mil-up mil-mb-10">
-                    <img
+                    <Image
                       src={authorData.avatar}
                       alt={postData.author}
                       className="mil-pub-author"
+                      width={40}
+                      height={40}
                     />{" "}
                     {postData.author}
                   </li>
