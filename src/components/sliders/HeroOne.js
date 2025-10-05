@@ -41,7 +41,7 @@ const HeroOneSlider = () => {
               blurDataURL={"/img/visual/1.jpg"}
               priority={key === 0}
               fetchPriority="high"
-              quality={60}
+              quality={50}
               loading={key === 0 ? "eager" : "lazy"}
             />
           </SwiperSlide>

@@ -81,7 +81,7 @@ const TeamMasonry = ({ team, categories }) => {
           >
             <Link href={`/team/${item.id}`} className="mil-team-member">
               <div className="mil-avatar mil-mb-30">
-                <img src={"/img/icons/8.svg"} alt={item.fullname} />
+                <img src={"/img/icons/8.svg"} alt='SvgUser' />
               </div>
               <h6 className="mil-upper mil-mb-10">{item.fullname}</h6>
               <p className="mil-dark-soft">{item.position}</p>

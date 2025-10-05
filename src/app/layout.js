@@ -79,6 +79,22 @@ export default function RootLayout({ children }) {
     <html lang="sk">
       <Head>
         <link rel="preload" as="image" href="/img/visual/1.jpg" />
+        <link rel="preload" as="image" href="/img/visual/2.jpg" />
+        <link rel="preload" as="image" href="/img/visual/3.jpg" />
+        <link rel="preload" as="image" href="/img/visual/5.jpg" />
+        <link rel="preload" as="image" href="/img/visual/10.jpg" />
+        <link rel="preload" as="image" href="/img/visual/12.jpg" />
+
+        <link
+          rel="preconnect"
+          href="https://fonts.googleapis.com"
+          crossOrigin=""
+        />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin=""
+        />
       </Head>
       <body className={sora.className}>
         <div className="mil-wrapper">
