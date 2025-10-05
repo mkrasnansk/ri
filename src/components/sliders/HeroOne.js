@@ -2,28 +2,24 @@
 
 import { SliderPropsModules } from "@/components/common/SliderPropsModules";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Parallax, Navigation, Pagination, Autoplay } from "swiper/modules";
 
 import Data from "@/data/sliders/hero-1_visual.json";
 import Link from "next/link";
 
-import { useEffect } from "react";
 import { ScrollAnimation } from "@/components/common/ScrollAnimation";
 import Image from "next/image";
+import { useEffect } from "react";
 
 const HeroOneSlider = () => {
   useEffect(() => {
     ScrollAnimation();
   }, []);
 
-  console.log(Data);
-  
-
   return (
-    <section className="mil-banner">
+    <section className="mil-banner ">
       <Swiper
         {...SliderPropsModules.milBannerSlider}
-        className="swiper-container mil-banner-slider mil-scale"
+        className="swiper-container mil-banner-slider mil-scale min-h-[600px]"
         data-value-1=".4"
         data-value-2="1.4"
       >
@@ -41,9 +37,12 @@ const HeroOneSlider = () => {
               data-swiper-parallax-scale="1.3"
               fill
               sizes="100vw"
-              priority
-              quality={50}
-              
+              placeholder="blur"
+              blurDataURL={"/1920_1280.png"}
+              priority={key === 0}
+              fetchPriority="high"
+              quality={60}
+              loading={key === 0 ? "eager" : "lazy"}
             />
           </SwiperSlide>
         ))}

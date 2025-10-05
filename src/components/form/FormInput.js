@@ -92,7 +92,7 @@ const FileBox = React.forwardRef((props, ref) => {
 			{image2 && !image ? (
 				<div className="relative flex items-center justify-center w-full h-64 grid-cols-2 border-2 border-gray-300 border-dashed rounded-lg bg-gray-50 dark:bg-gray-700">
 					<div className="flex items-center justify-center w-full">
-						<img id="imageId" src={`${session.activeDomainUrl}/image/${initialId}`} className="w-auto h-56 " />
+						<img id="imageId" src={`${session.activeDomainUrl}/image/${initialId}`} className="w-auto h-56 " alt="Uploaded Image" />
 					</div>
 					<div className="absolute bottom-2 right-4">
 						<TrashIcon className="w-8 h-6 cursor-pointer hover:bg-slate-200 hover:rounded-lg" onClick={handleDelete} />

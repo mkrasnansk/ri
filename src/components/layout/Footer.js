@@ -13,7 +13,7 @@ const Footer = () => {
       <img
         src="/img/photo/o2.jpg"
         className="mil-bg-img mil-parallax"
-        alt="image"
+        alt="image footer"
         style={{ objectPosition: "top" }}
         data-value-1="-25%"
         data-value-2="23%"
@@ -63,39 +63,6 @@ const Footer = () => {
                   </a>
                 </p>
               </div>
-              {/* <div className="col-md-6 col-lg-6 col-xl-3">
-                <span className="mil-suptitle mil-light mil-upper mil-up mil-mb-30">
-                  Chicago
-                </span>
-                <p className="mil-text-sm mil-up mil-light-soft mil-mb-30">
-                  10233 Gaillard Lake Est <br />
-                  Suite 420 <br />
-                  Houston, TX 75169 <br />
-                  (903) 560 - 9830
-                </p>
-              </div> */}
-              {/* <div className="col-md-6 col-lg-6 col-xl-3">
-                <span className="mil-suptitle mil-light mil-upper mil-up mil-mb-30">
-                  Harriman
-                </span>
-                <p className="mil-text-sm mil-up mil-light-soft mil-mb-30">
-                  5 Harriman Woods Dr <br />
-                  Suite 702 <br />
-                  New York, NY 10926 <br />
-                  (570) 253 - 2853
-                </p>
-              </div> */}
-              {/* <div className="col-md-6 col-lg-6 col-xl-3">
-                <span className="mil-suptitle mil-light mil-upper mil-up mil-mb-30">
-                  Largo
-                </span>
-                <p className="mil-text-sm mil-up mil-light-soft mil-mb-30">
-                  1071 Donegan Rd <br />
-                  Suite 1300 <br />
-                  Florida, FL 33771 <br />
-                  (727) 223 - 5371
-                </p>
-              </div> */}
             </div>
           </div>
           <div className="col-lg-4">
@@ -107,7 +74,6 @@ const Footer = () => {
                 height={60}
                 style={{ width: "200px", height: "auto" }}
                 quality={50}
-                
               />
             </Link>
           </div>

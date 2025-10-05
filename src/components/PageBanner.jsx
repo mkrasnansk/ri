@@ -65,7 +65,12 @@ const PageBanner = ({
                   data-swiper-parallax-scale="3"
                   fill
                   sizes="100vw"
-                  priority
+                  placeholder="blur"
+                  blurDataURL={"/1920_1280.png"}
+                  priority={key === 0}
+                  fetchPriority="high"
+                  quality={60}
+                  loading={key === 0 ? "eager" : "lazy"}
                 />
               </SwiperSlide>
             ))}

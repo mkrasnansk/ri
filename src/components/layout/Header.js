@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import AppData from "./../../../data";
+import Image from "next/image";
 
 const Header = () => {
   const [toggle, setToggle] = useState(false);
@@ -29,10 +30,11 @@ const Header = () => {
       <div className="container-fluid">
         <div className="mil-top-panel-content">
           <Link href="/" className="mil-logo">
-            <img
+            <Image
               src={AppData.header.logo.image}
               alt={AppData.header.logo.alt}
-              style={{ width: "130px" }}
+              width={130}
+              height={40}
             />
           </Link>
 

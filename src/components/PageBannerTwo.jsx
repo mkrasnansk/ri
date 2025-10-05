@@ -22,6 +22,11 @@ const PageBannerTwo = ({ subTitle, title, bgImage }) => {
           style={{ objectPosition: "top" }}
           fill
           sizes="100vw"
+          placeholder="blur"
+          blurDataURL={"/1920_1280.png"}
+          priority
+          fetchPriority="high"
+          quality={60}
         />
 
         <div className="mil-overlay" />
