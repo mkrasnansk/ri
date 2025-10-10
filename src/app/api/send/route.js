@@ -1,20 +1,21 @@
 import { sendingTemplate } from "@/actions/mailer/sendingTemplate";
 
 export async function POST(request) {
-	const body = await request.json();
+  const body = await request.json();
 
-	if (!body.recipients || !body.subject || !body.template) {
-		return Response.json({ error: "Missing required fields" }, { status: 400 });
-	}
+  if (!body.recipients || !body.subject || !body.template) {
+    return Response.json({ error: "Missing required fields" }, { status: 400 });
+  }
 
-	try {
-		
-		const res = await sendingTemplate(body);
-		return Response.json(res);
-	} catch (error) {
-		console.error("Error sending email:", error);
-		return Response.json({ error }, { status: 500 });
-	}
+  try {
+    const res = await sendingTemplate(body);
+
+    // throw new Error("Failed to send email");
+    return Response.json(res);
+  } catch (error) {
+    throw new Error("Failed to send email");
+    return Response.json({ error }, { status: 500 });
+  }
 }
 
 // https://resend.com/docs/dashboard/emails/send-test-emails

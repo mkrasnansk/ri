@@ -16,8 +16,8 @@ import {
   DrawerTitle,
 } from "./Drawer";
 import { handleOpenModal } from "@/store/features/modal/modalSlice";
-// import { Notification } from "../Notification";
 import { Fragment } from "react";
+import { Toaster } from "react-hot-toast";
 
 export function Modal({ open, set, children, cb = () => null }) {
   const isDesktop = useMediaQuery("(min-width: 768px)");
@@ -57,9 +57,24 @@ export const ModalWraper = ({ children }) => {
       dispatch(handleOpenModal(isOpen));
     }
   };
+  // Set default open to false if not already set
+  const defaultOpen = false;
+  const isOpen = typeof modalOpen === "boolean" ? modalOpen : defaultOpen;
+
   return (
     <Fragment>
-      {/* <Notification open={notificationOpen} /> */}
+      <Toaster
+        position="top-left"
+        toastOptions={{
+          duration: 5000,
+          className: "",
+          style: {
+            backgroundColor: "#f4f5f2",
+            padding: 0,
+            margin: 0,
+          },
+        }}
+      />
       <Modal open={modalOpen} set={handleModal} />
       {children}
     </Fragment>

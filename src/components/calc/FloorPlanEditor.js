@@ -1,18 +1,23 @@
 "use client";
 
-import { useState, useRef, useMemo, useEffect } from "react";
+import { cn } from "@/libs/utils";
 import {
-  TrashIcon,
+  handleOpenModal,
+  handleTemplateModal,
+} from "@/store/features/modal/modalSlice";
+import { addLocalPlan } from "@/store/features/plans/localPlansSlice";
+import {
   ArrowDownTrayIcon,
-  XMarkIcon,
   ArrowUturnLeftIcon,
   ArrowUturnRightIcon,
   CloudArrowUpIcon,
+  TrashIcon,
+  XMarkIcon,
 } from "@heroicons/react/24/outline";
 import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
-import { cn } from "@/libs/utils";
-import { addLocalPlan } from "@/store/features/plans/localPlansSlice";
+import { useEffect, useMemo, useRef, useState } from "react";
+import toast from "react-hot-toast";
 import { useDispatch, useSelector } from "react-redux";
 import { useMediaQuery } from "react-responsive";
 import {
@@ -20,6 +25,7 @@ import {
   moveSvg,
   selectSvg,
 } from "../../../public/img/icons/eraser";
+import { ExportPlanEmail } from "./modal/ExportPlanEmail";
 
 /**
  * Floor‑plan editor – perimeter walls predrawn, 90° interior walls, labels, soft‑snap,
@@ -319,7 +325,48 @@ export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
     setStart(null);
   };
 
-  const exportPDF = async () => {
+  const handleOpenExportModal = () => {
+    dispatch(
+      handleTemplateModal(() => (
+        <div className="w-full md:w-[888px] p-4 ">
+          <ExportPlanEmail exportPDF={exportPDF} />
+        </div>
+      ))
+    );
+    dispatch(handleOpenModal(true));
+  };
+  const handleSend = async (base64, recipients) => {
+    const res = await fetch("/api/send", {
+      method: "POST",
+      body: JSON.stringify({
+        recipients: [recipients],
+        subject: "modernydom.com - floorplan",
+        template: `
+                  <section id="services" class="services container">
+                    <h2>Dobrý deň, posielame vám váš pôdorys.</h2>
+                  </section>
+        `,
+        attachments: [
+          {
+            filename: "floorplan.pdf",
+            content: base64.split(",")[1], // odstrániš prefix "data:application/pdf;base64,"
+            encoding: "base64",
+          },
+        ],
+      }),
+    });
+
+    const data = await res.json();
+    if (data.status !== 200) {
+      dispatch(handleOpenModal(false));
+      return { status: data.status };
+    } else {
+      dispatch(handleOpenModal(false));
+      return { status: data.status };
+    }
+  };
+
+  const exportPDF = async (e) => {
     if (!ref.current) return;
 
     /* 1️⃣ – snapshot plátna */
@@ -349,24 +396,62 @@ export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
     /* 5️⃣ – druhá strana: zoznam stien + súhrn */
     doc.addPage();
     doc.setFontSize(16);
-    doc.text("Floor-plan wall summary", margin, 40);
+    doc.text("Zoznam stien", margin, 40);
 
     doc.setFontSize(12);
-    doc.text(`Total walls: ${walls.length}`, margin, 70);
-    doc.text(`Total length: ${totalLen.toFixed(2)} m`, margin, 90);
+    // Use a default font that supports Central European characters, e.g., "helvetica"
+    // Use a font that supports Slovak (SK) characters
+    // doc.setFont("dejavusans", "normal"); // Removed due to missing SK characters in default fonts
+    // Optionally, you can use a built-in font like "helvetica" which supports most Central European characters
+    doc.text(`${walls.length} ks / ${totalLen.toFixed(2)} m`, margin, 90);
 
     const startY = 120;
     const lineH = 18;
+    // Render wall list, add new pages if needed
+    let y = startY;
+    const maxY = pageH - margin;
     walls.forEach((w, idx) => {
-      doc.text(
-        `#${idx + 1}: ${w.len.toFixed(2)} m`,
-        margin,
-        startY + idx * lineH
-      );
+      if (y > maxY) {
+        doc.addPage();
+        y = margin + 20;
+      }
+      doc.text(`# ${idx + 1}: ${w.len.toFixed(2)} m`, margin, y);
+      y += lineH;
     });
 
+    toast.promise(
+      handleSend(doc.output("datauristring"), e).then((a) => {
+        if (a?.status !== 200) {
+          throw new Error("Chyba");
+        }
+      }),
+      {
+        loading: "Odosielanie...",
+        success: <b>Odoslané!</b>,
+        error: <b>Odoslanie zlyhalo.</b>,
+      },
+      {
+        // 🧩 Tu sú štýly:
+        style: {
+          borderRadius: "10px",
+          background: "#333",
+          color: "#fff",
+          fontSize: "14px",
+          padding: "12px 16px",
+        },
+        iconTheme: {
+          success: "#bcff00", // zelená pre success ikonku
+          error: "#ef4444",
+
+          secondary: "#fff",
+        },
+        // Môžeš pridať aj iné:
+        duration: 15000,
+        position: "top-left",
+      }
+    );
     /* 6️⃣ – uložiť PDF */
-    doc.save("floorplan.pdf");
+    // doc.save("floorplan.pdf");
   };
 
   const saveToRedux = () => {
@@ -537,7 +622,7 @@ export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
             </button>
             <button
               type="button"
-              onClick={exportPDF}
+              onClick={handleOpenExportModal}
               className={cn(btn, "mil-mini-button text-gray-800")}
             >
               {" "}

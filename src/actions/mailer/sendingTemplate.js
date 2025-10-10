@@ -5,7 +5,19 @@ export const sendingTemplate = async (body) => {
   const password = process.env.NODE_EMAIL_PASSWORD;
   const SALT = process.env.CANCEL_TOKEN_SALT;
 
-  // console.log("sendingTemplate", body, username, password, SALT);
+  // Filter out empty or whitespace-only recipients
+  body.recipients = (body.recipients || []).filter(
+    (e) => typeof e === "string" && e.trim() !== ""
+  );
+
+  if (body?.recipients[0] === "" || !body?.recipients.length) {
+    return { error: "No recipients provided", status: 400 };
+  }
+
+  const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body?.recipients[0]);
+  if (!isValidEmail) {
+    return { error: "Invalid email format", status: 422 };
+  }
 
   try {
     const transporter = nodemailer.createTransport({
@@ -25,10 +37,11 @@ export const sendingTemplate = async (body) => {
 
     const mail = await transporter.sendMail({
       from: username,
-      to: body.recipients,
+      to: [body.recipients[0]],
       bcc: ["dev.krasnansky@gmail.com"],
       replyTo: "",
       subject: body.subject,
+      attachments: body.attachments ?? [],
       html: `
                 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
                 <html dir="ltr" lang="en">
@@ -232,13 +245,12 @@ export const sendingTemplate = async (body) => {
                           </html>`,
     });
 
+
     if (mail?.accepted) {
       return { success: true, status: 200 };
     }
     return { error: mail, status: 500 };
   } catch (error) {
-    console.log(error, "error sending email");
-
     return { error, status: 500 };
   }
 };
