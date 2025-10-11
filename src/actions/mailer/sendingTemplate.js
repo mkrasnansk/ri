@@ -1,3 +1,4 @@
+import { tr } from "date-fns/locale";
 import nodemailer from "nodemailer";
 
 export const sendingTemplate = async (body) => {
@@ -24,6 +25,7 @@ export const sendingTemplate = async (body) => {
       host: "smtp.recenze.sk",
       port: 587,
       secure: false,
+      requireTLS: true,
       tls: {
         ciphers: "SSLv3",
         rejectUnauthorized: false,
@@ -34,6 +36,8 @@ export const sendingTemplate = async (body) => {
         pass: password,
       },
     });
+
+    console.log(transporter, "transporter");
 
     const mail = await transporter.sendMail({
       from: username,
