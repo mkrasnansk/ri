@@ -20,21 +20,18 @@ export const sendingTemplate = async (body) => {
   }
   try {
     const transporter = nodemailer.createTransport({
-      host: "smtp.recenze.sk",
-      port: 587,
-      secure: false,
+      host: "smtp.m1.websupport.sk",
+      port: 465,
+      secure: true, // TLS
       requireTLS: true,
-      tls: {
-        ciphers: "SSLv3",
-        rejectUnauthorized: false,
-      },
       auth: {
         user: username,
         pass: password,
       },
+      tls: {
+        rejectUnauthorized: false,
+      },
     });
-
-    console.log(transporter, "transporter");
 
     const mail = await transporter.sendMail({
       from: username,
