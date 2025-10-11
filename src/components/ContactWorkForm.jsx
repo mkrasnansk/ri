@@ -4,6 +4,7 @@ import { cn } from "@/libs/utils";
 import dayjs from "dayjs";
 import { useRef, useState } from "react";
 import { HIcon } from "./HIcon";
+import toast from "react-hot-toast";
 
 const retemplate = (params) => `
 <section id="services" class="services container">
@@ -74,10 +75,10 @@ const ContactWorkForm = ({ subtitleOffset }) => {
     const data = await res.json();
     if (data.status !== 200) {
       setSubmited("x");
-      return;
+      return { status: data.status };
     } else {
       setSubmited(true);
-      return;
+      return { status: data.status };
     }
   };
 
@@ -91,9 +92,41 @@ const ContactWorkForm = ({ subtitleOffset }) => {
       message: message.current?.value ?? message.current,
       agree: agree.current?.value ?? agree.current,
     });
-    handleSend(template).then(() => {
-      setSubmited(true);
-    });
+
+    toast.promise(
+      handleSend(template).then((a) => {
+        console.log(a);
+        if (a?.status !== 200) {
+          throw new Error("Chyba");
+        } else {
+          setSubmited(true);
+        }
+      }),
+      {
+        loading: "Odosielanie...",
+        success: <b>Odoslané!</b>,
+        error: <b>Odoslanie zlyhalo.</b>,
+      },
+      {
+        // 🧩 Tu sú štýly:
+        style: {
+          borderRadius: "10px",
+          background: "#333",
+          color: "#fff",
+          fontSize: "14px",
+          padding: "12px 16px",
+        },
+        iconTheme: {
+          success: "#bcff00", // zelená pre success ikonku
+          error: "#ef4444",
+
+          secondary: "#fff",
+        },
+        // Môžeš pridať aj iné:
+        duration: 15000,
+        position: "top-left",
+      }
+    );
   };
   return (
     <section className="mil-soft-bg mil-relative">

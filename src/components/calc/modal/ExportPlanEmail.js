@@ -2,7 +2,6 @@
 import { cn } from "@/libs/utils";
 import { ArrowPathIcon, PaperAirplaneIcon } from "@heroicons/react/24/outline";
 import { useRef, useState } from "react";
-import { set } from "zod";
 
 export const ExportPlanEmail = ({ exportPDF }) => {
   const email = useRef();
