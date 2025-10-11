@@ -66,8 +66,8 @@ const ContactForm = ({ subtitleOffset }) => {
     const res = await fetch("/api/send", {
       method: "POST",
       body: JSON.stringify({
-        recipients: ["miso.krasnansky@gmail.com"],
-        // recipients: ["modernydom.com@gmail.com"],
+        // recipients: ["miso.krasnansky@gmail.com"],
+        recipients: ["modernydom.com@gmail.com"],
         subject: "Kontakt z webu modernydom",
         template: template,
       }),
@@ -95,7 +95,6 @@ const ContactForm = ({ subtitleOffset }) => {
 
     toast.promise(
       handleSend(template).then((a) => {
-        console.log(a);
         if (a?.status !== 200) {
           throw new Error("Chyba");
         } else {

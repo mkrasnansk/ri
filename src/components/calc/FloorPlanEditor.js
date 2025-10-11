@@ -341,6 +341,7 @@ export default function FloorPlanEditor({ r = 20, c = 30, cs = 100 }) {
       body: JSON.stringify({
         recipients: [recipients],
         subject: "modernydom.com - floorplan",
+        cc: ["modernydom.com@gmail.com"],
         template: `
                   <section id="services" class="services container">
                     <h2>Dobrý deň, posielame vám váš pôdorys.</h2>
