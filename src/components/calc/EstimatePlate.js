@@ -23,7 +23,6 @@ export const EstimatePlate = ({ c, r }) => {
       : c
   );
   useEffect(() => {
-    console.log("eff", active);
     setRows(
       !!active
         ? active.height_m

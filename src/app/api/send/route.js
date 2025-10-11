@@ -9,6 +9,7 @@ export async function POST(request) {
 
   try {
     const res = await sendingTemplate(body);
+    console.log("res", res);
 
     // throw new Error("Failed to send email");
     return Response.json(res);
