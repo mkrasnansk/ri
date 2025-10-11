@@ -1,7 +1,6 @@
-import { tr } from "date-fns/locale";
-import nodemailer from "nodemailer";
-
 export const sendingTemplate = async (body) => {
+  // Dynamically import nodemailer to ensure it's only loaded server-side
+  const nodemailer = (await import("nodemailer")).default;
   const username = process.env.NODE_EMAIL_USERNAME;
   const password = process.env.NODE_EMAIL_PASSWORD;
   const SALT = process.env.CANCEL_TOKEN_SALT;
@@ -19,7 +18,6 @@ export const sendingTemplate = async (body) => {
   if (!isValidEmail) {
     return { error: "Invalid email format", status: 422 };
   }
-
   try {
     const transporter = nodemailer.createTransport({
       host: "smtp.recenze.sk",
@@ -30,7 +28,6 @@ export const sendingTemplate = async (body) => {
         ciphers: "SSLv3",
         rejectUnauthorized: false,
       },
-
       auth: {
         user: username,
         pass: password,
