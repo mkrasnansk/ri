@@ -147,11 +147,11 @@ const AppData = {
     //   title: "Twitter",
     // },
     {
-      link: "https://www.instagram.com/ridomy.sk/",
+      link: "https://www.instagram.com/zivot_v_dome/",
       title: "Instagram",
     },
     {
-      link: "https://www.youtube.com/@riDOMY",
+      link: "https://www.youtube.com/@modernyDOM",
       title: "Youtube",
     },
   ],

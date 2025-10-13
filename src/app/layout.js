@@ -30,11 +30,26 @@ export const metadata = {
   description:
     "Staviame moderné a zdravé DREVOdomy pre rodiny, ktoré chcú kvalitné bývanie bez stresu.",
   keywords: [
+    "Život v dome",
+    "zivot v dome",
     "moderný dom",
     "drevodom",
     "stavba domu",
     "zdravé bývanie",
     "rodinný dom",
+    "drevodom cena",
+    "ekologický dom",
+    "montovaný dom",
+    "pasívny dom",
+    "nízkoenergetický dom",
+    "projekt domu",
+    "cenová kalkulačka",
+    "katalóg domov",
+    "cena zakladovej dosky",
+    "cena montovaného domu",
+    "zakladová doska",
+    "dom na kľúč",
+    "dom na kluc",
   ],
   authors: [{ name: "MODERNYDOM.COM" }],
   creator: "MODERNYDOM.COM",
@@ -78,6 +93,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="sk">
       <Head>
+        <meta
+          property="og:see_also"
+          content="https://www.instagram.com/zivot_v_dome"
+        />
         <link rel="preload" as="image" href="/img/visual/1.jpg" />
         <link rel="preload" as="image" href="/img/visual/2.jpg" />
         <link rel="preload" as="image" href="/img/visual/3.jpg" />
